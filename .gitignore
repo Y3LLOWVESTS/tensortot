@@ -1,0 +1,15 @@
+/target/
+/build/
+/vendor/
+/runs/
+/models/
+/cache/
+/tmp/
+*.gguf
+*.safetensors
+*.log
+.env
+.env.*
+.DS_Store
+.vscode/
+test.txt

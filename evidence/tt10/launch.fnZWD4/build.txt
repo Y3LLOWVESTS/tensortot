@@ -1,0 +1,58 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+15.7.7
+x86_64
+target_feature="adx"
+target_feature="aes"
+target_feature="avx"
+target_feature="avx2"
+target_feature="bmi1"
+target_feature="bmi2"
+target_feature="cmpxchg16b"
+target_feature="f16c"
+target_feature="fma"
+target_feature="fxsr"
+target_feature="lzcnt"
+target_feature="movbe"
+target_feature="pclmulqdq"
+target_feature="popcnt"
+target_feature="rdrand"
+target_feature="rdseed"
+target_feature="sse"
+target_feature="sse2"
+target_feature="sse3"
+target_feature="sse4.1"
+target_feature="sse4.2"
+target_feature="ssse3"
+target_feature="xsave"
+target_feature="xsavec"
+target_feature="xsaveopt"
+target_feature="xsaves"
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes
+d65527ceb01fdea91d27d4cffabc7b56738d344ccd994d1bf81d8df30b2aaee5  native/tt10/common.rs
+8e2a57ad6151389bfc51ef4c315f5cdf781dc2c096295ee9b94902082b0ca3bf  native/tt10/early_head.rs
+4da0e6928ea89f922e6116d389391fa0bb453a81e9c90d4bbb8eb6daf8e3206d  native/tt10/empty.rs
+381088706bc54ab7d01023b01d423ed01a30d7ca59681f63edabd5377fc78c4b  native/tt10/extended.rs
+910e871ec13ee318cf236aed6057379c73e63dccc63e016802be2f61b66531d7  native/tt10/fast.rs
+89f7262f99033eda3780d81edc950620d30f4292ba927fae4b8b2b04b038be67  native/tt10/gg.rs
+f0658f60b4e0432dba90257b27d2d81bf2b5e844f9eb02c8087e6a3a05f887a4  native/tt10/main.rs
+8d03cfae3d32d52283e9fc43eb5b7fd2215df078d1987bc81616e39d9f986eef  native/tt10/reference.rs
+9dfed761cd72c065520fc45d02f40da00cf52337abc7a2167d73edaf13122def  native/tt10/train.rs
+f2a73089cb8e37889886d691710474be2c127f5334922999416c5ed43c76431a  native/tt10/cases.tsv
+da39794fb3418a7b7f7f6145cae0d1d01626e45931166922affcc0821ce7687c  native/tt10/reference.sha256
+c940dac23c913c77630f4e28bd18845d3fb982f2969632188d023adbd489a56a  scripts/tt10.jq
+c0841ed9dbd1cd3c75e0bba86a3ac3ca83ffe9ea195a0317e08634ec3a8428ae  scripts/tt10.sh
+tiny=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+smol=2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d
+mode=full
+threads=4
+rows=enabled
+80aa293f2f6608ea10d5fcb2a2b53eedcc079816f4efd5fcbe99992e12a8f20a  build/tt10/lab-773518fff2c4c401604e14962a903be6ed349ae1612e589a69769d9affce3054
+4791cd319d9c763de92aa98870c695c69652a9252e415aa70896f34120f87ec0  build/tt10/rows-773518fff2c4c401604e14962a903be6ed349ae1612e589a69769d9affce3054
+0262b6bd04e1947c2e4e8d21979bd71814bf514367e4f572c0c2b2f011645047  /Applications/Ollama.app/Contents/Resources/libggml-base.1.dylib
+492e891fdba647d0bd3f90de666559b523143a7b75560db2e905ff023c91a50b  /Applications/Ollama.app/Contents/Resources/libggml-cpu-haswell.so

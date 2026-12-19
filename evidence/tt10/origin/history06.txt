@@ -1,0 +1,46 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Q4 panel roundtrip PASS | 3732480 B | setup 14.6 ms | calibration 1024 decisions in 2.10s
+TT05 | dense profile body 979.6 head 177.5 us/decision | 5x 4636 13x 12053 tok/s
+mode         tok/s  ratio  median   IDs or accepted   replies blank loop
+dense        927.1 1.000x 1.000x   192/192           6/6     0     0
+tile        1003.3 1.082x 1.053x   192/192           6/6     0     0
+q8          1431.3 1.544x 1.531x   190/192           4/6     0     0
+residual    1382.8 1.491x 1.445x   192/192           6/6     0     0
+short       1087.9 1.173x 1.168x   179/192           0/6     0     0
+q8short     1828.8 1.973x 1.941x   177/192           0/6     0     0
+scout       8288.5 8.940x 8.685x   62/192            0/6     0     3
+guard       1108.8 1.196x 1.163x   192/192           6/6     0     0
+lookup      1033.1 1.114x 1.096x   192/192           6/6     0     0
+flash      13635.5 14.707x 14.588x   62/192            0/6     0     4
+fine        1343.8 1.449x 1.406x   192/192           6/6     0     0
+suffix       740.6 0.799x 0.770x   draft 72/471      6/6     0     0
+field        782.0 0.843x 0.804x   draft 84/417      6/6     0     0
+scoutVerify   512.4 0.553x 0.531x   draft 171/1140    6/6     0     0
+flashVerify   537.8 0.580x 0.574x   draft 174/1140    6/6     0     0
+new | dense profile body 970.2 head 172.8 us/decision | 5x 4806 13x 12494 tok/s
+mode         tok/s  ratio  median   IDs or accepted   replies blank loop
+dense        961.1 1.000x 1.000x   192/192           6/6     0     0
+tile         998.7 1.039x 1.038x   192/192           6/6     0     0
+q8          1436.0 1.494x 1.495x   189/192           3/6     0     0
+residual    1404.3 1.461x 1.435x   192/192           6/6     0     0
+short       1079.1 1.123x 1.148x   171/192           0/6     0     0
+q8short     1887.4 1.964x 1.933x   168/192           0/6     0     0
+scout       8432.3 8.774x 8.568x   60/192            0/6     0     4
+guard       1126.3 1.172x 1.187x   192/192           6/6     0     0
+lookup      1008.2 1.049x 1.079x   192/192           6/6     0     0
+flash      14087.1 14.657x 14.498x   61/192            0/6     0     4
+fine        1336.2 1.390x 1.384x   192/192           6/6     0     0
+suffix       763.4 0.794x 0.798x   draft 75/426      6/6     0     0
+field        826.3 0.860x 0.857x   draft 90/333      6/6     0     0
+scoutVerify   525.1 0.546x 0.549x   draft 171/1119    6/6     0     0
+flashVerify   568.7 0.592x 0.575x   draft 174/1122    6/6     0     0
+long | dense 772.4 residual 1155.2 tok/s 1.496x | 511/512 IDs | 7/8 replies | 0 retries
+long | dense 772.4 guard 995.4 tok/s 1.289x | 511/512 IDs | 7/8 replies | 35 retries
+long | dense 772.4 fine 1174.8 tok/s 1.521x | 512/512 IDs | 8/8 replies | 0 retries
+extra | dense 860.8 residual 1206.1 tok/s 1.401x | 512/512 IDs | 8/8 replies | 0 retries
+extra | dense 860.8 guard 1026.0 tok/s 1.192x | 512/512 IDs | 8/8 replies | 43 retries
+extra | dense 860.8 fine 1192.5 tok/s 1.385x | 512/512 IDs | 8/8 replies | 0 retries
+final | dense 877.0 residual 1231.8 tok/s 1.405x | 512/512 IDs | 8/8 replies | 0 retries
+final | dense 877.0 guard 842.2 tok/s 0.960x | 512/512 IDs | 8/8 replies | 42 retries
+final | dense 877.0 fine 1220.4 tok/s 1.391x | 512/512 IDs | 8/8 replies | 0 retries
+TT06 ID checks PASS | dense, tile, lookup and verified paths | all other modes approximate

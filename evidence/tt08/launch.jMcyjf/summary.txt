@@ -1,0 +1,18 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Frozen tables | 1.31s setup including 45.7ms bound construction
+TT07 suite | 44 prompts | tok/s | vs paired control | head us/step | rows skipped | dense replies
+TeamDense    1278.3   1.000x (median 1.000x)    147.5      0.0%     44/44
+BoundDense   1459.5   1.142x (median 1.129x)     72.5     41.6%     44/44
+TeamFine     1697.9   1.000x (median 1.000x)    133.4      0.0%     44/44
+BoundFine    1955.2   1.152x (median 1.147x)     68.3     41.6%     44/44
+New 112-token cap | 8 prompts | tok/s | vs paired control | head us/step | rows skipped | dense replies
+TeamDense    1117.9   1.000x (median 1.000x)    145.3      0.0%     8/8
+BoundDense   1232.5   1.102x (median 1.095x)     73.2     41.4%     8/8
+TeamFine     1330.9   1.000x (median 1.000x)    143.1      0.0%     8/8
+BoundFine    1526.8   1.147x (median 1.128x)     71.4     41.4%     8/8
+Combined | 52 prompts | tok/s | vs paired control | head us/step | rows skipped | dense replies
+TeamDense    1234.0   1.000x (median 1.000x)    146.9      0.0%     52/52
+BoundDense   1395.3   1.131x (median 1.126x)     72.7     41.5%     52/52
+TeamFine     1588.4   1.000x (median 1.000x)    135.8      0.0%     52/52
+BoundFine    1827.1   1.150x (median 1.145x)     69.1     41.5%     52/52
+PASS | 7168 paired decisions across both bodies | 108036096 row checks | 44868608 omitted rows audited

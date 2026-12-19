@@ -1,0 +1,26 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Setup 3.31s | input IDs only | next-token tests follow dense history
+old | Rapid 115/384 on dense prefixes | guarded head 3518592 rows vs 3356288 with 256 seeds
+old | 384 decisions | winner in shortlist 350 | Flash 123 short, 126 all rows, 248 top eight | 10 guarded modes passed
+fresh | Rapid 104/384 on dense prefixes | guarded head 3525856 rows vs 3378784 with 256 seeds
+fresh | 384 decisions | winner in shortlist 365 | Flash 108 short, 109 all rows, 250 top eight | 10 guarded modes passed
+TinyStories | 18 starts x 2 runs | tok/s | vs Dense | vs TeamDense | whole replies
+Dense           867.4   1.000x   0.410x   18/18
+TeamDense      2113.3   2.436x   1.000x   18/18
+TeamFine       3438.7   3.964x   1.627x   18/18
+Flash         14831.4  17.098x   7.018x    0/18
+Wave          13862.8  15.981x   6.560x    0/18
+Memory        12965.0  14.946x   6.135x    0/18
+GuardFlash     1796.6   2.071x   0.850x   18/18
+GuardMemory    1719.1   1.982x   0.813x   18/18
+Q8             2867.0   3.305x   1.357x    7/18
+Pair           2672.5   3.081x   1.265x   17/18
+Hybrid         2757.6   3.179x   1.305x   12/18
+Replay         1247.4   1.438x   0.590x   18/18
+Stable         3245.7   3.742x   1.536x   17/18
+Front          3281.4   3.783x   1.553x   18/18
+Rapid         46277.4  53.350x  21.898x    0/18
+GuardRapid     2971.1   3.425x   1.406x   18/18
+Additional check | 4736 decisions | 66 starts | TeamFine 66, GuardRapid 66, Pair 64, Front 66, Replay 66
+Empty caches | 8 new starts including prompt time | TeamDense 1759.2 tok/s 8/8, TeamFine 2812.9 tok/s 8/8, Front 2866.3 tok/s 8/8, GuardRapid 2684.7 tok/s 8/8

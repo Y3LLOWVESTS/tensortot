@@ -1,0 +1,589 @@
+## story |  Once upon a time, there was a little girl named
+dense [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 3186, 2820, 902, 29889, 3118, 2462, 29892, 1183, 3512, 373, 263, 6686, 297, 278, 13569, 322, 4446, 263, 4802, 29892, 885]
+ Lily. She loved to play outside and explore the world around her. One day, she went on a walk in the forest and saw a big, sc
+
+tile [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 3186, 2820, 902, 29889, 3118, 2462, 29892, 1183, 3512, 373, 263, 6686, 297, 278, 13569, 322, 4446, 263, 4802, 29892, 885]
+ Lily. She loved to play outside and explore the world around her. One day, she went on a walk in the forest and saw a big, sc
+
+q8 [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 3186, 2820, 902, 29889, 3118, 2462, 29892, 1183, 3512, 373, 263, 6686, 297, 278, 13569, 322, 4446, 263, 4802, 29892, 885]
+ Lily. She loved to play outside and explore the world around her. One day, she went on a walk in the forest and saw a big, sc
+
+residual [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 3186, 2820, 902, 29889, 3118, 2462, 29892, 1183, 3512, 373, 263, 6686, 297, 278, 13569, 322, 4446, 263, 4802, 29892, 885]
+ Lily. She loved to play outside and explore the world around her. One day, she went on a walk in the forest and saw a big, sc
+
+short [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 4802, 29892, 9377, 425, 2982, 29889, 3118, 2462, 29892, 1183, 1476, 263, 528, 29891, 2217, 11199, 16246, 373, 263, 5447, 29889]
+ Lily. She loved to play outside and explore the big, wide la land. One day, she found a shy little bird sitting on a tree.
+
+q8short [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 4802, 29892, 9377, 425, 2982, 29889, 3118, 2462, 29892, 1183, 1476, 263, 528, 29891, 2217, 11199, 16246, 373, 263, 5447, 29889]
+ Lily. She loved to play outside and explore the big, wide la land. One day, she found a shy little bird sitting on a tree.
+
+scout [28846, 322, 278, 2217, 2654, 1559, 471, 1407, 9796, 29889, 1205, 769, 29892, 278, 4802, 11203, 289, 1965, 304, 7952, 3802, 322, 278, 2217, 2654, 1559, 322, 1497, 29892, 376, 29902, 674]
+ Lucy and the little red car was very happy. But then, the big dog bared to stay close and the little red car and said, "I will
+
+guard [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 3186, 2820, 902, 29889, 3118, 2462, 29892, 1183, 3512, 373, 263, 6686, 297, 278, 13569, 322, 4446, 263, 4802, 29892, 885]
+ Lily. She loved to play outside and explore the world around her. One day, she went on a walk in the forest and saw a big, sc
+
+lookup [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 3186, 2820, 902, 29889, 3118, 2462, 29892, 1183, 3512, 373, 263, 6686, 297, 278, 13569, 322, 4446, 263, 4802, 29892, 885]
+ Lily. She loved to play outside and explore the world around her. One day, she went on a walk in the forest and saw a big, sc
+
+flash [365, 2354, 3512, 304, 1708, 411, 278, 4802, 29892, 2654, 1559, 322, 1497, 29892, 376, 29902, 864, 304, 748, 304, 278, 4802, 29892, 541, 372, 471, 577, 4802, 29892, 694, 306, 864]
+ Lily went to play with the big, red car and said, "I want to go to the big, but it was so big, no I want
+
+fine [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 3186, 2820, 902, 29889, 3118, 2462, 29892, 1183, 3512, 373, 263, 6686, 297, 278, 13569, 322, 4446, 263, 4802, 29892, 885]
+ Lily. She loved to play outside and explore the world around her. One day, she went on a walk in the forest and saw a big, sc
+
+suffix [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 3186, 2820, 902, 29889, 3118, 2462, 29892, 1183, 3512, 373, 263, 6686, 297, 278, 13569, 322, 4446, 263, 4802, 29892, 885]
+ Lily. She loved to play outside and explore the world around her. One day, she went on a walk in the forest and saw a big, sc
+
+field [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 3186, 2820, 902, 29889, 3118, 2462, 29892, 1183, 3512, 373, 263, 6686, 297, 278, 13569, 322, 4446, 263, 4802, 29892, 885]
+ Lily. She loved to play outside and explore the world around her. One day, she went on a walk in the forest and saw a big, sc
+
+scoutVerify [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 3186, 2820, 902, 29889, 3118, 2462, 29892, 1183, 3512, 373, 263, 6686, 297, 278, 13569, 322, 4446, 263, 4802, 29892, 885]
+ Lily. She loved to play outside and explore the world around her. One day, she went on a walk in the forest and saw a big, sc
+
+flashVerify [365, 2354, 29889, 2296, 18012, 304, 1708, 5377, 322, 26987, 278, 3186, 2820, 902, 29889, 3118, 2462, 29892, 1183, 3512, 373, 263, 6686, 297, 278, 13569, 322, 4446, 263, 4802, 29892, 885]
+ Lily. She loved to play outside and explore the world around her. One day, she went on a walk in the forest and saw a big, sc
+
+## forest |  One day, in the forest, a little dog
+q8 [4257, 1706, 327, 1476, 263, 4802, 282, 457, 27843, 29889, 940, 471, 1407, 9796, 29889, 940, 5131, 304, 1510, 670, 7875, 29892, 577, 540, 18691, 372, 701, 411, 670, 13394, 322, 6350]
+ named Spot found a big pine cone. He was very happy. He wanted to show his friends, so he picked it up with his mouth and ran
+
+residual [4257, 1706, 327, 1476, 263, 4802, 282, 457, 27843, 29889, 940, 471, 1407, 9796, 29889, 940, 5131, 304, 1510, 670, 7875, 29892, 577, 540, 18691, 372, 701, 411, 670, 13394, 322, 6350]
+ named Spot found a big pine cone. He was very happy. He wanted to show his friends, so he picked it up with his mouth and ran
+
+short [4257, 1706, 29891, 322, 263, 4802, 11460, 4257, 4111, 892, 8743, 29889, 2688, 892, 2534, 263, 3287, 310, 2090, 29889, 1205, 769, 29892, 896, 4446, 263, 4802, 29892, 885, 1965, 11199, 29889]
+ named Spy and a big bear named Ben were playing. They were having a lot of fun. But then, they saw a big, scared bird.
+
+q8short [4257, 1706, 29891, 322, 263, 4802, 11460, 4257, 4111, 892, 8743, 29889, 2688, 892, 2534, 263, 3287, 310, 2090, 29889, 1205, 769, 29892, 896, 4446, 263, 4802, 29892, 885, 1965, 11199, 29889]
+ named Spy and a big bear named Ben were playing. They were having a lot of fun. But then, they saw a big, scared bird.
+
+scout [4257, 435, 1642, 450, 4802, 11203, 471, 1407, 9796, 29889, 450, 2217, 2654, 1559, 471, 1407, 9796, 29889, 13, 1576, 4802, 11203, 471, 577, 24173, 304, 748, 304, 278, 4802, 11203, 289]
+ named J". The big dog was very happy. The little red car was very happy.
+The big dog was so excited to go to the big dog b
+
+guard [4257, 1706, 327, 1476, 263, 4802, 282, 457, 27843, 29889, 940, 471, 1407, 9796, 29889, 940, 5131, 304, 1510, 670, 7875, 29892, 577, 540, 18691, 372, 701, 411, 670, 13394, 322, 6350]
+ named Spot found a big pine cone. He was very happy. He wanted to show his friends, so he picked it up with his mouth and ran
+
+lookup [4257, 1706, 327, 1476, 263, 4802, 282, 457, 27843, 29889, 940, 471, 1407, 9796, 29889, 940, 5131, 304, 1510, 670, 7875, 29892, 577, 540, 18691, 372, 701, 411, 670, 13394, 322, 6350]
+ named Spot found a big pine cone. He was very happy. He wanted to show his friends, so he picked it up with his mouth and ran
+
+flash [322, 4446, 263, 4802, 29892, 2654, 1559, 322, 1497, 29892, 376, 29902, 864, 304, 748, 304, 278, 4802, 29892, 372, 471, 1407, 9796, 29889, 450, 4802, 29892, 4802, 29892, 528, 719, 3578]
+ and saw a big, red car and said, "I want to go to the big, it was very happy. The big, big, shry light
+
+fine [4257, 1706, 327, 1476, 263, 4802, 282, 457, 27843, 29889, 940, 471, 1407, 9796, 29889, 940, 5131, 304, 1510, 670, 7875, 29892, 577, 540, 18691, 372, 701, 411, 670, 13394, 322, 6350]
+ named Spot found a big pine cone. He was very happy. He wanted to show his friends, so he picked it up with his mouth and ran
+
+suffix [4257, 1706, 327, 1476, 263, 4802, 282, 457, 27843, 29889, 940, 471, 1407, 9796, 29889, 940, 5131, 304, 1510, 670, 7875, 29892, 577, 540, 18691, 372, 701, 411, 670, 13394, 322, 6350]
+ named Spot found a big pine cone. He was very happy. He wanted to show his friends, so he picked it up with his mouth and ran
+
+field [4257, 1706, 327, 1476, 263, 4802, 282, 457, 27843, 29889, 940, 471, 1407, 9796, 29889, 940, 5131, 304, 1510, 670, 7875, 29892, 577, 540, 18691, 372, 701, 411, 670, 13394, 322, 6350]
+ named Spot found a big pine cone. He was very happy. He wanted to show his friends, so he picked it up with his mouth and ran
+
+scoutVerify [4257, 1706, 327, 1476, 263, 4802, 282, 457, 27843, 29889, 940, 471, 1407, 9796, 29889, 940, 5131, 304, 1510, 670, 7875, 29892, 577, 540, 18691, 372, 701, 411, 670, 13394, 322, 6350]
+ named Spot found a big pine cone. He was very happy. He wanted to show his friends, so he picked it up with his mouth and ran
+
+flashVerify [4257, 1706, 327, 1476, 263, 4802, 282, 457, 27843, 29889, 940, 471, 1407, 9796, 29889, 940, 5131, 304, 1510, 670, 7875, 29892, 577, 540, 18691, 372, 701, 411, 670, 13394, 322, 6350]
+ named Spot found a big pine cone. He was very happy. He wanted to show his friends, so he picked it up with his mouth and ran
+
+dense [4257, 1706, 327, 1476, 263, 4802, 282, 457, 27843, 29889, 940, 471, 1407, 9796, 29889, 940, 5131, 304, 1510, 670, 7875, 29892, 577, 540, 18691, 372, 701, 411, 670, 13394, 322, 6350]
+ named Spot found a big pine cone. He was very happy. He wanted to show his friends, so he picked it up with his mouth and ran
+
+tile [4257, 1706, 327, 1476, 263, 4802, 282, 457, 27843, 29889, 940, 471, 1407, 9796, 29889, 940, 5131, 304, 1510, 670, 7875, 29892, 577, 540, 18691, 372, 701, 411, 670, 13394, 322, 6350]
+ named Spot found a big pine cone. He was very happy. He wanted to show his friends, so he picked it up with his mouth and ran
+
+## boy |  Once upon a time, there was a little boy named Tom.
+short [4335, 471, 263, 1407, 15993, 8023, 29889, 940, 2337, 5429, 278, 1492, 2655, 304, 437, 29889, 3118, 2462, 29892, 4335, 3512, 304, 278, 14089, 304, 1708, 29889, 940, 4446, 263, 4802, 29892]
+ Tom was a very honest boy. He always told the right thing to do. One day, Tom went to the park to play. He saw a big,
+
+q8short [4335, 750, 263, 304, 29891, 1559, 393, 540, 18012, 1407, 1568, 29889, 3118, 2462, 29892, 4335, 29915, 29879, 304, 29891, 1559, 471, 451, 8401, 29889, 940, 471, 1407, 14610, 29889, 13, 21599]
+ Tom had a toy car that he loved very much. One day, Tom's toy car was not moving. He was very sad.
+Tom
+
+scout [450, 4802, 11203, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 13, 1576, 4802, 11203, 471, 577, 24173, 304, 748, 304, 278, 14089, 411, 902, 16823]
+ The big dog was very happy. He was very happy. He was very happy.
+The big dog was so excited to go to the park with her mom
+
+guard [4335, 471, 263, 1407, 15993, 8023, 29889, 940, 2337, 5429, 278, 8760, 322, 2360, 619, 287, 29889, 3118, 2462, 29892, 4335, 3512, 304, 278, 14089, 304, 1708, 29889, 940, 4446, 263, 4802]
+ Tom was a very honest boy. He always told the truth and never lied. One day, Tom went to the park to play. He saw a big
+
+lookup [4335, 471, 263, 1407, 15993, 8023, 29889, 940, 2337, 5429, 278, 8760, 322, 2360, 619, 287, 29889, 3118, 2462, 29892, 4335, 3512, 304, 278, 14089, 304, 1708, 29889, 940, 4446, 263, 4802]
+ Tom was a very honest boy. He always told the truth and never lied. One day, Tom went to the park to play. He saw a big
+
+flash [450, 4802, 2654, 1559, 322, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 322, 540, 750, 263, 3287, 310, 2090, 29892, 541, 769, 540, 4446, 263, 4802]
+ The big red car and was very happy. He was very happy. He was very happy and he had a lot of fun, but then he saw a big
+
+fine [4335, 471, 263, 1407, 15993, 8023, 29889, 940, 2337, 5429, 278, 8760, 322, 2360, 619, 287, 29889, 3118, 2462, 29892, 4335, 3512, 304, 278, 14089, 304, 1708, 29889, 940, 4446, 263, 4802]
+ Tom was a very honest boy. He always told the truth and never lied. One day, Tom went to the park to play. He saw a big
+
+suffix [4335, 471, 263, 1407, 15993, 8023, 29889, 940, 2337, 5429, 278, 8760, 322, 2360, 619, 287, 29889, 3118, 2462, 29892, 4335, 3512, 304, 278, 14089, 304, 1708, 29889, 940, 4446, 263, 4802]
+ Tom was a very honest boy. He always told the truth and never lied. One day, Tom went to the park to play. He saw a big
+
+field [4335, 471, 263, 1407, 15993, 8023, 29889, 940, 2337, 5429, 278, 8760, 322, 2360, 619, 287, 29889, 3118, 2462, 29892, 4335, 3512, 304, 278, 14089, 304, 1708, 29889, 940, 4446, 263, 4802]
+ Tom was a very honest boy. He always told the truth and never lied. One day, Tom went to the park to play. He saw a big
+
+scoutVerify [4335, 471, 263, 1407, 15993, 8023, 29889, 940, 2337, 5429, 278, 8760, 322, 2360, 619, 287, 29889, 3118, 2462, 29892, 4335, 3512, 304, 278, 14089, 304, 1708, 29889, 940, 4446, 263, 4802]
+ Tom was a very honest boy. He always told the truth and never lied. One day, Tom went to the park to play. He saw a big
+
+flashVerify [4335, 471, 263, 1407, 15993, 8023, 29889, 940, 2337, 5429, 278, 8760, 322, 2360, 619, 287, 29889, 3118, 2462, 29892, 4335, 3512, 304, 278, 14089, 304, 1708, 29889, 940, 4446, 263, 4802]
+ Tom was a very honest boy. He always told the truth and never lied. One day, Tom went to the park to play. He saw a big
+
+dense [4335, 471, 263, 1407, 15993, 8023, 29889, 940, 2337, 5429, 278, 8760, 322, 2360, 619, 287, 29889, 3118, 2462, 29892, 4335, 3512, 304, 278, 14089, 304, 1708, 29889, 940, 4446, 263, 4802]
+ Tom was a very honest boy. He always told the truth and never lied. One day, Tom went to the park to play. He saw a big
+
+tile [4335, 471, 263, 1407, 15993, 8023, 29889, 940, 2337, 5429, 278, 8760, 322, 2360, 619, 287, 29889, 3118, 2462, 29892, 4335, 3512, 304, 278, 14089, 304, 1708, 29889, 940, 4446, 263, 4802]
+ Tom was a very honest boy. He always told the truth and never lied. One day, Tom went to the park to play. He saw a big
+
+q8 [4335, 750, 263, 304, 29891, 1559, 393, 540, 18012, 1407, 1568, 29889, 3118, 2462, 29892, 4335, 29915, 29879, 304, 29891, 1559, 14455, 29889, 940, 471, 1407, 14610, 29889, 13, 21599, 29915, 29879]
+ Tom had a toy car that he loved very much. One day, Tom's toy car broke. He was very sad.
+Tom's
+
+residual [4335, 471, 263, 1407, 15993, 8023, 29889, 940, 2337, 5429, 278, 8760, 322, 2360, 619, 287, 29889, 3118, 2462, 29892, 4335, 3512, 304, 278, 14089, 304, 1708, 29889, 940, 4446, 263, 4802]
+ Tom was a very honest boy. He always told the truth and never lied. One day, Tom went to the park to play. He saw a big
+
+## dog |  The dog went to the water
+scout [322, 278, 2217, 2654, 1559, 322, 278, 2217, 2654, 1559, 471, 1407, 9796, 29889, 1205, 769, 29892, 278, 4802, 11203, 471, 577, 24173, 304, 748, 304, 278, 14089, 411, 902, 16823, 29889]
+ and the little red car and the little red car was very happy. But then, the big dog was so excited to go to the park with her mom.
+
+guard [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 8536, 25936, 2820, 29889, 940]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and splashed around. He
+
+lookup [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 8536, 25936, 2820, 29889, 940]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and splashed around. He
+
+flash [322, 278, 4802, 29892, 2654, 1559, 322, 1497, 29892, 376, 29902, 864, 304, 748, 304, 278, 4802, 29892, 694, 306, 674, 322, 278, 4802, 29892, 694, 306, 674, 322, 278, 4802, 29892]
+ and the big, red car and said, "I want to go to the big, no I will and the big, no I will and the big,
+
+fine [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 8536, 25936, 2820, 29889, 940]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and splashed around. He
+
+suffix [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 8536, 25936, 2820, 29889, 940]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and splashed around. He
+
+field [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 8536, 25936, 2820, 29889, 940]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and splashed around. He
+
+scoutVerify [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 8536, 25936, 2820, 29889, 940]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and splashed around. He
+
+flashVerify [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 8536, 25936, 2820, 29889, 940]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and splashed around. He
+
+dense [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 8536, 25936, 2820, 29889, 940]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and splashed around. He
+
+tile [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 8536, 25936, 2820, 29889, 940]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and splashed around. He
+
+q8 [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 8536, 25936, 2820, 29889, 940]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and splashed around. He
+
+residual [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 8536, 25936, 2820, 29889, 940]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and splashed around. He
+
+short [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 4687, 304, 577, 5172, 29889]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and started to so fast.
+
+q8short [304, 679, 777, 4094, 29889, 940, 471, 577, 24173, 29991, 940, 471, 577, 24173, 304, 367, 472, 278, 4094, 29889, 940, 6350, 322, 12500, 287, 297, 322, 4687, 304, 577, 5172, 29889]
+ to get some water. He was so excited! He was so excited to be at the water. He ran and jumped in and started to so fast.
+
+## friend |  My little friend had a red
+lookup [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 289, 20979, 408, 540, 3512, 29889, 940, 471, 577, 9796, 29889, 13, 29950]
+ ball. He was so excited to play with it. He rolled it around the house and it bounced as he went. He was so happy.
+H
+
+flash [1559, 322, 471, 577, 24173, 29991, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 322, 540, 471, 577, 24173, 322, 540, 471, 577, 24173, 29991, 940]
+ car and was so excited! He was very happy. He was very happy. He was very happy and he was so excited and he was so excited! He
+
+fine [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 289, 20979, 408, 540, 3512, 29889, 940, 471, 577, 9796, 29889, 13, 29950]
+ ball. He was so excited to play with it. He rolled it around the house and it bounced as he went. He was so happy.
+H
+
+suffix [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 289, 20979, 408, 540, 3512, 29889, 940, 471, 577, 9796, 29889, 13, 29950]
+ ball. He was so excited to play with it. He rolled it around the house and it bounced as he went. He was so happy.
+H
+
+field [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 289, 20979, 408, 540, 3512, 29889, 940, 471, 577, 9796, 29889, 13, 29950]
+ ball. He was so excited to play with it. He rolled it around the house and it bounced as he went. He was so happy.
+H
+
+scoutVerify [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 289, 20979, 408, 540, 3512, 29889, 940, 471, 577, 9796, 29889, 13, 29950]
+ ball. He was so excited to play with it. He rolled it around the house and it bounced as he went. He was so happy.
+H
+
+flashVerify [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 289, 20979, 408, 540, 3512, 29889, 940, 471, 577, 9796, 29889, 13, 29950]
+ ball. He was so excited to play with it. He rolled it around the house and it bounced as he went. He was so happy.
+H
+
+dense [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 289, 20979, 408, 540, 3512, 29889, 940, 471, 577, 9796, 29889, 13, 29950]
+ ball. He was so excited to play with it. He rolled it around the house and it bounced as he went. He was so happy.
+H
+
+tile [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 289, 20979, 408, 540, 3512, 29889, 940, 471, 577, 9796, 29889, 13, 29950]
+ ball. He was so excited to play with it. He rolled it around the house and it bounced as he went. He was so happy.
+H
+
+q8 [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 1754, 1075, 577, 9796, 29889, 940, 29081, 372, 701, 322, 1623, 278, 380]
+ ball. He was so excited to play with it. He rolled it around the house and it made him so happy. He rolled it up and down the st
+
+residual [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 289, 20979, 408, 540, 3512, 29889, 940, 471, 577, 9796, 29889, 13, 29950]
+ ball. He was so excited to play with it. He rolled it around the house and it bounced as he went. He was so happy.
+H
+
+short [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 289, 29081, 8473, 322, 8473, 29889, 940, 471, 577, 9796, 29991, 13, 29950]
+ ball. He was so excited to play with it. He rolled it around the house and it b rolled faster and faster. He was so happy!
+H
+
+q8short [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 1754, 1075, 577, 9796, 29889, 940, 29081, 372, 701, 322, 1623, 278, 380]
+ ball. He was so excited to play with it. He rolled it around the house and it made him so happy. He rolled it up and down the st
+
+scout [1559, 322, 278, 2217, 2654, 1559, 471, 1407, 9796, 29889, 450, 2217, 2654, 1559, 471, 1407, 9796, 29889, 13, 29924, 290, 1497, 29892, 376, 29902, 674, 748, 304, 278, 4802, 11203, 322]
+ car and the little red car was very happy. The little red car was very happy.
+Mom said, "I will go to the big dog and
+
+guard [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 29081, 372, 2820, 278, 3699, 322, 372, 289, 20979, 408, 540, 3512, 29889, 940, 471, 577, 9796, 29889, 13, 29950]
+ ball. He was so excited to play with it. He rolled it around the house and it bounced as he went. He was so happy.
+H
+
+## night |  One cold night the cat was
+fine [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 2147, 292, 29889, 940, 471, 577, 11220, 393, 540, 1033, 451, 4337, 29889, 940, 471, 577, 885, 1965, 29889, 13]
+ in the house. He was very cold and he was shivering. He was so cold that he could not move. He was so scared.
+
+
+suffix [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 2147, 292, 29889, 940, 471, 577, 11220, 393, 540, 1033, 451, 4337, 29889, 940, 471, 577, 885, 1965, 29889, 13]
+ in the house. He was very cold and he was shivering. He was so cold that he could not move. He was so scared.
+
+
+field [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 2147, 292, 29889, 940, 471, 577, 11220, 393, 540, 1033, 451, 4337, 29889, 940, 471, 577, 885, 1965, 29889, 13]
+ in the house. He was very cold and he was shivering. He was so cold that he could not move. He was so scared.
+
+
+scoutVerify [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 2147, 292, 29889, 940, 471, 577, 11220, 393, 540, 1033, 451, 4337, 29889, 940, 471, 577, 885, 1965, 29889, 13]
+ in the house. He was very cold and he was shivering. He was so cold that he could not move. He was so scared.
+
+
+flashVerify [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 2147, 292, 29889, 940, 471, 577, 11220, 393, 540, 1033, 451, 4337, 29889, 940, 471, 577, 885, 1965, 29889, 13]
+ in the house. He was very cold and he was shivering. He was so cold that he could not move. He was so scared.
+
+
+dense [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 2147, 292, 29889, 940, 471, 577, 11220, 393, 540, 1033, 451, 4337, 29889, 940, 471, 577, 885, 1965, 29889, 13]
+ in the house. He was very cold and he was shivering. He was so cold that he could not move. He was so scared.
+
+
+tile [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 2147, 292, 29889, 940, 471, 577, 11220, 393, 540, 1033, 451, 4337, 29889, 940, 471, 577, 885, 1965, 29889, 13]
+ in the house. He was very cold and he was shivering. He was so cold that he could not move. He was so scared.
+
+
+q8 [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 2147, 292, 29889, 940, 471, 577, 11220, 393, 540, 1033, 451, 4337, 29889, 940, 471, 577, 885, 1965, 29889, 13]
+ in the house. He was very cold and he was shivering. He was so cold that he could not move. He was so scared.
+
+
+residual [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 2147, 292, 29889, 940, 471, 577, 11220, 393, 540, 1033, 451, 4337, 29889, 940, 471, 577, 885, 1965, 29889, 13]
+ in the house. He was very cold and he was shivering. He was so cold that he could not move. He was so scared.
+
+
+short [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 29891, 29889, 940, 5131, 304, 1284, 263, 14294, 2058, 304, 8709, 29889, 940, 5148, 2820, 322, 4446, 263, 4802, 29892]
+ in the house. He was very cold and he was shy. He wanted to find a warm place to sleep. He looked around and saw a big,
+
+q8short [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 29891, 29889, 940, 5131, 304, 1284, 263, 14294, 2058, 304, 7952, 29892, 541, 540, 3282, 29915, 29873, 1073, 988, 29889]
+ in the house. He was very cold and he was shy. He wanted to find a warm place to stay, but he didn't know where.
+
+scout [1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 13, 1576, 4802, 11203, 289, 1965, 304, 7952, 3802]
+ very happy. He was very happy. He was very happy. He was very happy. He was very happy.
+The big dog bared to stay close
+
+guard [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 2147, 292, 29889, 940, 471, 577, 11220, 393, 540, 1033, 451, 4337, 29889, 940, 471, 577, 885, 1965, 29889, 13]
+ in the house. He was very cold and he was shivering. He was so cold that he could not move. He was so scared.
+
+
+lookup [297, 278, 3699, 29889, 940, 471, 1407, 11220, 322, 540, 471, 528, 2147, 292, 29889, 940, 471, 577, 11220, 393, 540, 1033, 451, 4337, 29889, 940, 471, 577, 885, 1965, 29889, 13]
+ in the house. He was very cold and he was shivering. He was so cold that he could not move. He was so scared.
+
+
+flash [1407, 885, 1965, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 322, 540, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 322, 540, 471, 577]
+ very scared. He was very happy. He was very happy. He was very happy and he was very happy. He was very happy and he was so
+
+## morning |  The cat and the dog went
+dense [363, 263, 6686, 29889, 450, 11203, 471, 1407, 6655, 322, 20654, 278, 6635, 29889, 8383, 1145, 368, 29892, 278, 11203, 4446, 263, 11199, 322, 6350, 1156, 372, 29889, 450, 11203, 521, 1463]
+ for a walk. The dog was very alert and watched the cat. Suddenly, the dog saw a bird and ran after it. The dog chased
+
+tile [363, 263, 6686, 29889, 450, 11203, 471, 1407, 6655, 322, 20654, 278, 6635, 29889, 8383, 1145, 368, 29892, 278, 11203, 4446, 263, 11199, 322, 6350, 1156, 372, 29889, 450, 11203, 521, 1463]
+ for a walk. The dog was very alert and watched the cat. Suddenly, the dog saw a bird and ran after it. The dog chased
+
+q8 [363, 263, 6686, 29889, 450, 11203, 471, 1407, 704, 287, 993, 322, 5643, 278, 6635, 29889, 2688, 17096, 322, 17096, 2745, 896, 2996, 304, 263, 4802, 5447, 29889, 450, 11203, 5131, 304]
+ for a walk. The dog was very obedient and followed the cat. They walked and walked until they came to a big tree. The dog wanted to
+
+residual [363, 263, 6686, 29889, 450, 11203, 471, 1407, 6655, 322, 20654, 278, 6635, 29889, 8383, 1145, 368, 29892, 278, 11203, 4446, 263, 11199, 322, 6350, 1156, 372, 29889, 450, 11203, 521, 1463]
+ for a walk. The dog was very alert and watched the cat. Suddenly, the dog saw a bird and ran after it. The dog chased
+
+short [363, 263, 6686, 29889, 450, 11203, 471, 1407, 6655, 322, 20654, 278, 6635, 29889, 8383, 769, 540, 4446, 263, 11199, 322, 540, 5131, 304, 4380, 372, 29889, 450, 11203, 1898, 304, 4380]
+ for a walk. The dog was very alert and watched the cat. Sud then he saw a bird and he wanted to catch it. The dog tried to catch
+
+q8short [363, 263, 6686, 29889, 450, 11203, 471, 1407, 704, 287, 28138, 322, 278, 6635, 471, 1407, 9796, 29889, 2688, 17096, 322, 17096, 2745, 896, 2996, 304, 263, 4802, 29892, 7933, 14089, 29889]
+ for a walk. The dog was very obed nicely and the cat was very happy. They walked and walked until they came to a big, green park.
+
+scout [5377, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 13, 1576, 2217, 2654, 1559]
+ outside. He was very happy. He was very happy. He was very happy. He was very happy. He was very happy.
+The little red car
+
+guard [363, 263, 6686, 29889, 450, 11203, 471, 1407, 6655, 322, 20654, 278, 6635, 29889, 8383, 1145, 368, 29892, 278, 11203, 4446, 263, 11199, 322, 6350, 1156, 372, 29889, 450, 11203, 521, 1463]
+ for a walk. The dog was very alert and watched the cat. Suddenly, the dog saw a bird and ran after it. The dog chased
+
+lookup [363, 263, 6686, 29889, 450, 11203, 471, 1407, 6655, 322, 20654, 278, 6635, 29889, 8383, 1145, 368, 29892, 278, 11203, 4446, 263, 11199, 322, 6350, 1156, 372, 29889, 450, 11203, 521, 1463]
+ for a walk. The dog was very alert and watched the cat. Suddenly, the dog saw a bird and ran after it. The dog chased
+
+flash [304, 278, 14089, 322, 278, 4802, 29892, 2654, 1559, 322, 1497, 29892, 376, 29902, 864, 304, 748, 304, 278, 4802, 29892, 694, 306, 674, 322, 278, 4802, 29892, 4802, 29892, 2654, 1559]
+ to the park and the big, red car and said, "I want to go to the big, no I will and the big, big, red car
+
+fine [363, 263, 6686, 29889, 450, 11203, 471, 1407, 6655, 322, 20654, 278, 6635, 29889, 8383, 1145, 368, 29892, 278, 11203, 4446, 263, 11199, 322, 6350, 1156, 372, 29889, 450, 11203, 521, 1463]
+ for a walk. The dog was very alert and watched the cat. Suddenly, the dog saw a bird and ran after it. The dog chased
+
+suffix [363, 263, 6686, 29889, 450, 11203, 471, 1407, 6655, 322, 20654, 278, 6635, 29889, 8383, 1145, 368, 29892, 278, 11203, 4446, 263, 11199, 322, 6350, 1156, 372, 29889, 450, 11203, 521, 1463]
+ for a walk. The dog was very alert and watched the cat. Suddenly, the dog saw a bird and ran after it. The dog chased
+
+field [363, 263, 6686, 29889, 450, 11203, 471, 1407, 6655, 322, 20654, 278, 6635, 29889, 8383, 1145, 368, 29892, 278, 11203, 4446, 263, 11199, 322, 6350, 1156, 372, 29889, 450, 11203, 521, 1463]
+ for a walk. The dog was very alert and watched the cat. Suddenly, the dog saw a bird and ran after it. The dog chased
+
+scoutVerify [363, 263, 6686, 29889, 450, 11203, 471, 1407, 6655, 322, 20654, 278, 6635, 29889, 8383, 1145, 368, 29892, 278, 11203, 4446, 263, 11199, 322, 6350, 1156, 372, 29889, 450, 11203, 521, 1463]
+ for a walk. The dog was very alert and watched the cat. Suddenly, the dog saw a bird and ran after it. The dog chased
+
+flashVerify [363, 263, 6686, 29889, 450, 11203, 471, 1407, 6655, 322, 20654, 278, 6635, 29889, 8383, 1145, 368, 29892, 278, 11203, 4446, 263, 11199, 322, 6350, 1156, 372, 29889, 450, 11203, 521, 1463]
+ for a walk. The dog was very alert and watched the cat. Suddenly, the dog saw a bird and ran after it. The dog chased
+
+## river |  One day my friend and I
+q8 [674, 505, 263, 8175, 29889, 1334, 674, 1074, 1058, 338, 278, 5172, 342, 29889, 306, 674, 5401, 3850, 13, 1576, 5121, 4083, 29892, 376, 29902, 674, 5401, 29991, 306, 674, 5401, 3850]
+ will have a race. We will see who is the fastest. I will win!"
+The friend says, "I will win! I will win!"
+
+residual [674, 505, 263, 8175, 29889, 450, 19576, 674, 679, 263, 4802, 29892, 528, 4901, 3147, 11461, 3850, 306, 340, 29991, 306, 626, 577, 24173, 29889, 306, 864, 304, 5401, 278, 3147, 11461]
+ will have a race. The winner will get a big, shiny trophy!" Iow! I am so excited. I want to win the trophy
+
+short [674, 505, 263, 8175, 29889, 450, 937, 697, 304, 278, 916, 2625, 338, 263, 4802, 282, 682, 282, 682, 282, 682, 20343, 29889, 450, 937, 697, 304, 278, 916, 2625, 338, 263]
+ will have a race. The first one to the other side is a big pink pink pink slide. The first one to the other side is a
+
+q8short [674, 505, 263, 8175, 29889, 1334, 674, 1074, 1058, 338, 278, 5172, 697, 29889, 450, 937, 697, 304, 278, 2175, 338, 278, 937, 29889, 306, 674, 367, 278, 937, 304, 278, 2175]
+ will have a race. We will see who is the fast one. The first one to the left is the first. I will be the first to the left
+
+scout [29915, 29879, 591, 748, 373, 278, 14089, 411, 902, 16823, 29889, 450, 2217, 2654, 1559, 471, 1407, 9796, 29889, 13, 1576, 2217, 2654, 1559, 471, 577, 24173, 322, 577, 278, 4802, 11203]
+'s we go on the park with her mom. The little red car was very happy.
+The little red car was so excited and so the big dog
+
+guard [674, 505, 263, 8175, 29889, 450, 19576, 674, 679, 263, 4802, 29892, 528, 4901, 3147, 11461, 3850, 306, 340, 29991, 306, 626, 577, 24173, 29889, 306, 864, 304, 5401, 278, 3147, 11461]
+ will have a race. The winner will get a big, shiny trophy!" Iow! I am so excited. I want to win the trophy
+
+lookup [674, 505, 263, 8175, 29889, 450, 19576, 674, 679, 263, 4802, 29892, 528, 4901, 3147, 11461, 3850, 306, 340, 29991, 306, 626, 577, 24173, 29889, 306, 864, 304, 5401, 278, 3147, 11461]
+ will have a race. The winner will get a big, shiny trophy!" Iow! I am so excited. I want to win the trophy
+
+flash [29915, 29879, 591, 864, 304, 748, 304, 278, 14089, 322, 278, 4802, 29892, 2654, 1559, 322, 1497, 29892, 376, 29902, 864, 304, 748, 304, 278, 4802, 29892, 694, 306, 1073, 825, 304]
+'s we want to go to the park and the big, red car and said, "I want to go to the big, no I know what to
+
+fine [674, 505, 263, 8175, 29889, 450, 19576, 674, 679, 263, 4802, 29892, 528, 4901, 3147, 11461, 3850, 306, 340, 29991, 306, 626, 577, 24173, 29889, 306, 864, 304, 5401, 278, 3147, 11461]
+ will have a race. The winner will get a big, shiny trophy!" Iow! I am so excited. I want to win the trophy
+
+suffix [674, 505, 263, 8175, 29889, 450, 19576, 674, 679, 263, 4802, 29892, 528, 4901, 3147, 11461, 3850, 306, 340, 29991, 306, 626, 577, 24173, 29889, 306, 864, 304, 5401, 278, 3147, 11461]
+ will have a race. The winner will get a big, shiny trophy!" Iow! I am so excited. I want to win the trophy
+
+field [674, 505, 263, 8175, 29889, 450, 19576, 674, 679, 263, 4802, 29892, 528, 4901, 3147, 11461, 3850, 306, 340, 29991, 306, 626, 577, 24173, 29889, 306, 864, 304, 5401, 278, 3147, 11461]
+ will have a race. The winner will get a big, shiny trophy!" Iow! I am so excited. I want to win the trophy
+
+scoutVerify [674, 505, 263, 8175, 29889, 450, 19576, 674, 679, 263, 4802, 29892, 528, 4901, 3147, 11461, 3850, 306, 340, 29991, 306, 626, 577, 24173, 29889, 306, 864, 304, 5401, 278, 3147, 11461]
+ will have a race. The winner will get a big, shiny trophy!" Iow! I am so excited. I want to win the trophy
+
+flashVerify [674, 505, 263, 8175, 29889, 450, 19576, 674, 679, 263, 4802, 29892, 528, 4901, 3147, 11461, 3850, 306, 340, 29991, 306, 626, 577, 24173, 29889, 306, 864, 304, 5401, 278, 3147, 11461]
+ will have a race. The winner will get a big, shiny trophy!" Iow! I am so excited. I want to win the trophy
+
+dense [674, 505, 263, 8175, 29889, 450, 19576, 674, 679, 263, 4802, 29892, 528, 4901, 3147, 11461, 3850, 306, 340, 29991, 306, 626, 577, 24173, 29889, 306, 864, 304, 5401, 278, 3147, 11461]
+ will have a race. The winner will get a big, shiny trophy!" Iow! I am so excited. I want to win the trophy
+
+tile [674, 505, 263, 8175, 29889, 450, 19576, 674, 679, 263, 4802, 29892, 528, 4901, 3147, 11461, 3850, 306, 340, 29991, 306, 626, 577, 24173, 29889, 306, 864, 304, 5401, 278, 3147, 11461]
+ will have a race. The winner will get a big, shiny trophy!" Iow! I am so excited. I want to win the trophy
+
+## color |  The little boy had a big red
+short [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 9679, 372, 2820, 29889, 940, 29081, 372, 577, 5172, 393, 372, 1754, 1075]
+ ball. He was so excited to play with it. He ran to the park and started to roll it around. He rolled it so fast that it made him
+
+q8short [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 9679, 372, 2820, 29889, 940, 29081, 372, 577, 5172, 393, 372, 1754, 1075]
+ ball. He was so excited to play with it. He ran to the park and started to roll it around. He rolled it so fast that it made him
+
+scout [1559, 322, 278, 2217, 2654, 1559, 471, 1407, 9796, 29889, 450, 2217, 2654, 1559, 471, 1407, 9796, 29889, 13, 29908, 29924, 290, 29892, 306, 29915, 29879, 263, 7575, 289, 289, 1965, 304]
+ car and the little red car was very happy. The little red car was very happy.
+"Mom, I's a nice b bared to
+
+guard [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 24817, 372, 29889, 940, 413, 17840, 372, 577, 2898, 393, 372, 9115, 29893]
+ ball. He was so excited to play with it. He ran to the park and started to kick it. He kicked it so hard that it flew
+
+lookup [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 24817, 372, 29889, 940, 413, 17840, 372, 577, 2898, 393, 372, 9115, 29893]
+ ball. He was so excited to play with it. He ran to the park and started to kick it. He kicked it so hard that it flew
+
+flash [1559, 322, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 322, 540, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 322, 540, 471, 577, 24173, 322, 540]
+ car and was very happy. He was very happy. He was very happy and he was very happy. He was very happy and he was so excited and he
+
+fine [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 24817, 372, 29889, 940, 413, 17840, 372, 577, 2898, 393, 372, 9115, 29893]
+ ball. He was so excited to play with it. He ran to the park and started to kick it. He kicked it so hard that it flew
+
+suffix [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 24817, 372, 29889, 940, 413, 17840, 372, 577, 2898, 393, 372, 9115, 29893]
+ ball. He was so excited to play with it. He ran to the park and started to kick it. He kicked it so hard that it flew
+
+field [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 24817, 372, 29889, 940, 413, 17840, 372, 577, 2898, 393, 372, 9115, 29893]
+ ball. He was so excited to play with it. He ran to the park and started to kick it. He kicked it so hard that it flew
+
+scoutVerify [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 24817, 372, 29889, 940, 413, 17840, 372, 577, 2898, 393, 372, 9115, 29893]
+ ball. He was so excited to play with it. He ran to the park and started to kick it. He kicked it so hard that it flew
+
+flashVerify [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 24817, 372, 29889, 940, 413, 17840, 372, 577, 2898, 393, 372, 9115, 29893]
+ ball. He was so excited to play with it. He ran to the park and started to kick it. He kicked it so hard that it flew
+
+dense [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 24817, 372, 29889, 940, 413, 17840, 372, 577, 2898, 393, 372, 9115, 29893]
+ ball. He was so excited to play with it. He ran to the park and started to kick it. He kicked it so hard that it flew
+
+tile [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 24817, 372, 29889, 940, 413, 17840, 372, 577, 2898, 393, 372, 9115, 29893]
+ ball. He was so excited to play with it. He ran to the park and started to kick it. He kicked it so hard that it flew
+
+q8 [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 24817, 372, 29889, 940, 413, 17840, 372, 577, 2898, 393, 372, 9115, 29893]
+ ball. He was so excited to play with it. He ran to the park and started to kick it. He kicked it so hard that it flew
+
+residual [8287, 29889, 940, 471, 577, 24173, 304, 1708, 411, 372, 29889, 940, 6350, 304, 278, 14089, 322, 4687, 304, 24817, 372, 29889, 940, 413, 17840, 372, 577, 2898, 393, 372, 9115, 29893]
+ ball. He was so excited to play with it. He ran to the park and started to kick it. He kicked it so hard that it flew
+
+## game |  It was time for the little
+scout [2654, 1559, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 13, 1576, 4802, 11203, 289, 1965]
+ red car was very happy. He was very happy. He was very happy. He was very happy. He was very happy.
+The big dog bared
+
+guard [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 29892, 541, 1183, 471, 884, 263, 2586, 885, 1965, 29889, 2296, 750, 2360, 1063, 304, 278, 3787, 1434, 322]
+ girl to go to the store. She was so excited to go, but she was also a bit scared. She had never been to the store before and
+
+lookup [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 29892, 541, 1183, 471, 884, 263, 2586, 885, 1965, 29889, 2296, 750, 2360, 1063, 304, 278, 3787, 1434, 322]
+ girl to go to the store. She was so excited to go, but she was also a bit scared. She had never been to the store before and
+
+flash [2654, 1559, 322, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 322, 540, 750, 263, 3287, 310, 2090, 29892, 541, 769, 540, 4446, 263, 4802, 29892, 885]
+ red car and was very happy. He was very happy. He was very happy and he had a lot of fun, but then he saw a big, sc
+
+fine [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 29892, 541, 1183, 471, 884, 263, 2586, 885, 1965, 29889, 2296, 750, 2360, 1063, 304, 278, 3787, 1434, 322]
+ girl to go to the store. She was so excited to go, but she was also a bit scared. She had never been to the store before and
+
+suffix [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 29892, 541, 1183, 471, 884, 263, 2586, 885, 1965, 29889, 2296, 750, 2360, 1063, 304, 278, 3787, 1434, 322]
+ girl to go to the store. She was so excited to go, but she was also a bit scared. She had never been to the store before and
+
+field [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 29892, 541, 1183, 471, 884, 263, 2586, 885, 1965, 29889, 2296, 750, 2360, 1063, 304, 278, 3787, 1434, 322]
+ girl to go to the store. She was so excited to go, but she was also a bit scared. She had never been to the store before and
+
+scoutVerify [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 29892, 541, 1183, 471, 884, 263, 2586, 885, 1965, 29889, 2296, 750, 2360, 1063, 304, 278, 3787, 1434, 322]
+ girl to go to the store. She was so excited to go, but she was also a bit scared. She had never been to the store before and
+
+flashVerify [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 29892, 541, 1183, 471, 884, 263, 2586, 885, 1965, 29889, 2296, 750, 2360, 1063, 304, 278, 3787, 1434, 322]
+ girl to go to the store. She was so excited to go, but she was also a bit scared. She had never been to the store before and
+
+dense [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 29892, 541, 1183, 471, 884, 263, 2586, 885, 1965, 29889, 2296, 750, 2360, 1063, 304, 278, 3787, 1434, 322]
+ girl to go to the store. She was so excited to go, but she was also a bit scared. She had never been to the store before and
+
+tile [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 29892, 541, 1183, 471, 884, 263, 2586, 885, 1965, 29889, 2296, 750, 2360, 1063, 304, 278, 3787, 1434, 322]
+ girl to go to the store. She was so excited to go, but she was also a bit scared. She had never been to the store before and
+
+q8 [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 304, 278, 3787, 29991, 2296, 750, 1063, 3063, 6375, 304, 372, 599, 4723, 1472, 29889, 13, 10401, 1183, 2355]
+ girl to go to the store. She was so excited to go to the store! She had been looking forward to it all week long.
+When she got
+
+residual [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 29892, 541, 1183, 471, 884, 263, 2586, 885, 1965, 29889, 2296, 750, 2360, 1063, 304, 278, 3787, 1434, 322]
+ girl to go to the store. She was so excited to go, but she was also a bit scared. She had never been to the store before and
+
+short [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 29892, 541, 1183, 471, 884, 263, 2586, 885, 1965, 29889, 2296, 750, 2360, 750, 263, 3787, 1434, 29889, 13]
+ girl to go to the store. She was so excited to go, but she was also a bit scared. She had never had a store before.
+
+
+q8short [7826, 304, 748, 304, 278, 3787, 29889, 2296, 471, 577, 24173, 304, 748, 304, 278, 3787, 29991, 2296, 750, 2360, 750, 577, 1568, 2090, 297, 278, 3787, 1434, 29889, 13, 10401, 1183]
+ girl to go to the store. She was so excited to go to the store! She had never had so much fun in the store before.
+When she
+
+## rain |  There was water in the
+lookup [282, 898, 29889, 319, 285, 9102, 322, 263, 9427, 892, 2381, 25217, 297, 278, 282, 898, 29889, 450, 285, 9102, 471, 1407, 9796, 322, 540, 12500, 287, 2820, 29889, 940, 471, 577]
+ pond. A frog and a fish were swimming in the pond. The frog was very happy and he jumped around. He was so
+
+flash [4802, 29892, 6501, 29892, 541, 372, 471, 263, 4802, 29892, 6501, 29892, 541, 278, 4802, 2654, 1559, 322, 278, 4802, 2654, 1559, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940]
+ big, dark, but it was a big, dark, but the big red car and the big red car was very happy. He was very happy. He
+
+fine [282, 898, 29889, 319, 285, 9102, 322, 263, 9427, 892, 2381, 25217, 297, 278, 282, 898, 29889, 450, 285, 9102, 471, 1407, 9796, 322, 540, 12500, 287, 2820, 29889, 940, 471, 577]
+ pond. A frog and a fish were swimming in the pond. The frog was very happy and he jumped around. He was so
+
+suffix [282, 898, 29889, 319, 285, 9102, 322, 263, 9427, 892, 2381, 25217, 297, 278, 282, 898, 29889, 450, 285, 9102, 471, 1407, 9796, 322, 540, 12500, 287, 2820, 29889, 940, 471, 577]
+ pond. A frog and a fish were swimming in the pond. The frog was very happy and he jumped around. He was so
+
+field [282, 898, 29889, 319, 285, 9102, 322, 263, 9427, 892, 2381, 25217, 297, 278, 282, 898, 29889, 450, 285, 9102, 471, 1407, 9796, 322, 540, 12500, 287, 2820, 29889, 940, 471, 577]
+ pond. A frog and a fish were swimming in the pond. The frog was very happy and he jumped around. He was so
+
+scoutVerify [282, 898, 29889, 319, 285, 9102, 322, 263, 9427, 892, 2381, 25217, 297, 278, 282, 898, 29889, 450, 285, 9102, 471, 1407, 9796, 322, 540, 12500, 287, 2820, 29889, 940, 471, 577]
+ pond. A frog and a fish were swimming in the pond. The frog was very happy and he jumped around. He was so
+
+flashVerify [282, 898, 29889, 319, 285, 9102, 322, 263, 9427, 892, 2381, 25217, 297, 278, 282, 898, 29889, 450, 285, 9102, 471, 1407, 9796, 322, 540, 12500, 287, 2820, 29889, 940, 471, 577]
+ pond. A frog and a fish were swimming in the pond. The frog was very happy and he jumped around. He was so
+
+dense [282, 898, 29889, 319, 285, 9102, 322, 263, 9427, 892, 2381, 25217, 297, 278, 282, 898, 29889, 450, 285, 9102, 471, 1407, 9796, 322, 540, 12500, 287, 2820, 29889, 940, 471, 577]
+ pond. A frog and a fish were swimming in the pond. The frog was very happy and he jumped around. He was so
+
+tile [282, 898, 29889, 319, 285, 9102, 322, 263, 9427, 892, 2381, 25217, 297, 278, 282, 898, 29889, 450, 285, 9102, 471, 1407, 9796, 322, 540, 12500, 287, 2820, 29889, 940, 471, 577]
+ pond. A frog and a fish were swimming in the pond. The frog was very happy and he jumped around. He was so
+
+q8 [282, 898, 29889, 319, 285, 9102, 322, 263, 9427, 892, 2381, 25217, 297, 278, 282, 898, 29889, 450, 285, 9102, 471, 1407, 9796, 322, 540, 12500, 287, 2820, 29889, 940, 471, 577]
+ pond. A frog and a fish were swimming in the pond. The frog was very happy and he jumped around. He was so
+
+residual [282, 898, 29889, 319, 285, 9102, 322, 263, 9427, 892, 2381, 25217, 297, 278, 282, 898, 29889, 450, 285, 9102, 471, 1407, 9796, 322, 540, 12500, 287, 2820, 29889, 940, 471, 577]
+ pond. A frog and a fish were swimming in the pond. The frog was very happy and he jumped around. He was so
+
+short [282, 682, 282, 682, 4094, 29889, 319, 2217, 7826, 4257, 365, 2354, 5131, 304, 1708, 297, 278, 4094, 29889, 2296, 3512, 304, 278, 282, 682, 4094, 322, 4687, 304, 1708, 29889, 2296]
+ pink pink water. A little girl named Lily wanted to play in the water. She went to the pink water and started to play. She
+
+q8short [282, 682, 282, 682, 4094, 29889, 319, 2217, 7826, 4257, 365, 2354, 5131, 304, 1708, 297, 278, 4094, 29889, 2296, 4433, 902, 16823, 1357, 565, 1183, 1033, 748, 297, 278, 282, 682]
+ pink pink water. A little girl named Lily wanted to play in the water. She asked her mommy if she could go in the pink
+
+scout [14089, 322, 278, 2217, 2654, 1559, 322, 278, 2217, 2654, 1559, 471, 1407, 9796, 29889, 1205, 769, 29892, 278, 4802, 11203, 289, 1965, 304, 7952, 3802, 322, 278, 2217, 2654, 1559, 29915]
+ park and the little red car and the little red car was very happy. But then, the big dog bared to stay close and the little red car'
+
+guard [282, 898, 29889, 319, 285, 9102, 322, 263, 9427, 892, 2381, 25217, 297, 278, 282, 898, 29889, 450, 285, 9102, 471, 1407, 9796, 322, 540, 12500, 287, 2820, 29889, 940, 471, 577]
+ pond. A frog and a fish were swimming in the pond. The frog was very happy and he jumped around. He was so
+
+## home |  A little girl went to the
+fine [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 2580, 701, 278, 11979, 672, 29889, 1932, 1183, 2355, 304]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climbed up the ladder. When she got to
+
+suffix [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 2580, 701, 278, 11979, 672, 29889, 1932, 1183, 2355, 304]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climbed up the ladder. When she got to
+
+field [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 2580, 701, 278, 11979, 672, 29889, 1932, 1183, 2355, 304]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climbed up the ladder. When she got to
+
+scoutVerify [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 2580, 701, 278, 11979, 672, 29889, 1932, 1183, 2355, 304]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climbed up the ladder. When she got to
+
+flashVerify [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 2580, 701, 278, 11979, 672, 29889, 1932, 1183, 2355, 304]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climbed up the ladder. When she got to
+
+dense [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 2580, 701, 278, 11979, 672, 29889, 1932, 1183, 2355, 304]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climbed up the ladder. When she got to
+
+tile [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 2580, 701, 278, 11979, 672, 29889, 1932, 1183, 2355, 304]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climbed up the ladder. When she got to
+
+q8 [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 2580, 701, 278, 11979, 672, 29889, 1932, 1183, 2355, 304]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climbed up the ladder. When she got to
+
+residual [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 2580, 701, 278, 11979, 672, 29889, 1932, 1183, 2355, 304]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climbed up the ladder. When she got to
+
+short [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 287, 701, 278, 380, 332, 4518, 2246, 29889, 2296, 471]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climed up the sturdy top. She was
+
+q8short [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 287, 701, 278, 380, 332, 4518, 2246, 29889, 2296, 471]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climed up the sturdy top. She was
+
+scout [14089, 411, 1075, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 13, 1576, 4802, 11203, 289, 1965, 304, 7952]
+ park with him. He was very happy. He was very happy. He was very happy. He was very happy.
+The big dog bared to stay
+
+guard [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 2580, 701, 278, 11979, 672, 29889, 1932, 1183, 2355, 304]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climbed up the ladder. When she got to
+
+lookup [14089, 29889, 2296, 4446, 263, 4802, 20343, 322, 1183, 5131, 304, 748, 373, 372, 29889, 2296, 6350, 304, 278, 20343, 322, 10784, 2580, 701, 278, 11979, 672, 29889, 1932, 1183, 2355, 304]
+ park. She saw a big slide and she wanted to go on it. She ran to the slide and climbed up the ladder. When she got to
+
+flash [3787, 322, 278, 4802, 2654, 1559, 322, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 322, 540, 471, 1407, 9796, 29889, 940, 471, 1407, 9796, 322, 540]
+ store and the big red car and was very happy. He was very happy. He was very happy and he was very happy. He was very happy and he
+

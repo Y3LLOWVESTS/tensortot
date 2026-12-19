@@ -1,0 +1,8 @@
+version: 1.2.0-dev (build 1, commit 3ea58b123)
+built with AppleClang 21.0.0.21000099 for Darwin x86_64
+1e836702a97a48c08b9c98f528d4dbc00062b832cd1d99a3a142fd1f0e3c1407  /Applications/Ollama.app/Contents/Resources/llama-server
+496d9ce8fce45ffe03917ba4ee5f08a04058e2ca4ac7bf687881044ae3af2862  scripts/tt09-stock.sh
+dec301d574a166102d84ab04ce0a31076a343f167f6b8d2b8fd6748ff65ba134  scripts/tt09-compare.jq
+CPU 4 threads | 1 slot | 128 context | no cache reuse | raw IDs | temperature 0 | seed 42
+tiny=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+smol=2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d

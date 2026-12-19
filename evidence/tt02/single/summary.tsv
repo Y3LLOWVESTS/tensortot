@@ -1,0 +1,4 @@
+case	ids	stop	TT01_tok_s	TT02_tok_s	paired_median_x	min_x	max_x
+story	64	limit	383.06	470.23	1.254	1.177	1.254
+forest	64	limit	388.20	464.97	1.203	1.187	1.204
+boy	64	limit	386.44	462.82	1.190	1.173	1.232

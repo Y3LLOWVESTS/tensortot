@@ -1,0 +1,44 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+15.7.7
+x86_64
+target_feature="adx"
+target_feature="aes"
+target_feature="avx"
+target_feature="avx2"
+target_feature="bmi1"
+target_feature="bmi2"
+target_feature="cmpxchg16b"
+target_feature="f16c"
+target_feature="fma"
+target_feature="fxsr"
+target_feature="lzcnt"
+target_feature="movbe"
+target_feature="pclmulqdq"
+target_feature="popcnt"
+target_feature="rdrand"
+target_feature="rdseed"
+target_feature="sse"
+target_feature="sse2"
+target_feature="sse3"
+target_feature="sse4.1"
+target_feature="sse4.2"
+target_feature="ssse3"
+target_feature="xsave"
+target_feature="xsavec"
+target_feature="xsaveopt"
+target_feature="xsaves"
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes | threads=4
+c760975c152f1918eba4868b30461b7d33ded9ca4c90cfe8278d0e55eda2de31  scripts/tt09-long.sh
+7de4cd7910184c4623fc1089fc5a1e0326df5fd440ccdfee2719cfcab8ef9bc7  native/tt09/long/group.rs
+b1c198bfca3c29a03181a0a2b82292581a77774a55904fd15d73ef9f99b98b35  native/tt09/long/main.rs
+3958f908241621e1cb7795f93987b969df984aacbc0a7f32000e61453a13cd70  native/tt09/field.rs
+a645b6b0a34034a536514321bc69487fa55e76ecb0a0d3f5084141cc649baf31  native/tt09/compact.rs
+47f83853817c7d3b83313670961e3a3a4044e225aa5d7d1b5b6757a01c238e7c  native/tt09/trial.rs
+e38f14ba73bdfa6e31bced555e2b91ab547d8600547d7a00b6ef8f93d9f4ff29  native/tt09/reference.sha256
+smol=2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d

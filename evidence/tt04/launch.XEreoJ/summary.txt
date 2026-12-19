@@ -1,0 +1,14 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Exact 768 tokens/arm | TT03 807.7 fast-pick 831.2 byte-body 859.4 suffix 676.5 tok/s | 6144000 bit-equal scores + IDs PASS
+Paired median vs TT03 1.014x / 1.048x / 0.817x | suffix accepted 16/320 in 44 rounds | boy gap 0.020344
+Body +2612736 bytes, setup 16.2 ms | free incumbent rows excludable after 0/6/8 blocks 0.00% / 75.49% / 99.96%
+Ideal m=16 only | previous 1.818x joint 1.972x vs serial | joint 10x budget -8.53 ms | rollback PASS
+Field | 384 calibration positions | fresh two-group update error and changed IDs
+L0 | best pair 75.8% 10/48 | mapped+repair 72.9% 16/48 | PCA+repair 73.0% 19/48
+L5 | best pair 74.3% 15/48 | mapped+repair 55.5% 21/48 | PCA+repair 55.2% 20/48
+L2 | best pair 82.9% 10/48 | mapped+repair 83.5% 10/48 | PCA+repair 83.5% 10/48
+tiny | row savings estimate with map 42.52% of matrix bytes | aligned duplicate body codes 0/186624
+smol | row savings estimate with map 0.00% of matrix bytes | aligned duplicate body codes 0/2592000
+FFN operator only | dense 84.27 vs mapped+2 17.38 us | approximate, excluded from decode
+Native boy after 15 IDs | next 750 vs Rust 471
+SmolLM2 native screen | ngram 155 / stock 141 tok/s, IDs match

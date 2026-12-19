@@ -1,0 +1,17 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Tiny | 1.24s setup | 60 starts | 884736 B extra striped keys
+BoundDense       1319.6 tok/s | control | dense 60/60
+StripeDense      1694.8 tok/s | 1.284x median 1.311x faster 54/60 | dense 60/60
+BoundFine        1722.3 tok/s | control | dense 60/60
+StripeFine       2866.5 tok/s | 1.664x median 1.612x faster 60/60 | dense 60/60
+TeamStripeFine   3108.9 tok/s | 1.805x median 1.750x faster 59/60 | dense 60/60
+TeamDirectFine   3096.9 tok/s | 1.798x median 1.693x faster 59/60 | dense 60/60
+TeamStripeDense  1812.8 tok/s | 1.374x median 1.346x faster 56/60 | dense 60/60
+Tiny | 1200 state + new KV + full head audits, 3 frozen prefixes
+tiny | optimistic row exclusions | norm=0.00% spiral=0.00% shuffled=0.00% mean=0.00% paired=0.00% learned=0.00% (0.07s probe)
+Smol | 1.25s setup (386 ms layouts) | matrix bytes 184909824 / 157925376 / 128646144 | 107937792 symmetric weights
+TeamBase           96.5 tok/s | control | dense 12/12
+SymByte           100.2 tok/s | 1.039x median 1.037x faster 10/12 | dense 12/12
+SplitFive          94.6 tok/s | 0.980x median 0.973x faster 4/12 | dense 12/12
+Smol | 196608 score positions checked bitwise per candidate + KV + hidden
+smol | optimistic row exclusions | norm=0.00% spiral=0.00% shuffled=0.00% mean=0.00% paired=0.00% learned=0.00% (0.43s probe)

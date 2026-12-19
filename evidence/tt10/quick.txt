@@ -1,0 +1,29 @@
+TT10 | runs/tt10/launch.QXNWdk | run
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Setup 3.27s | input IDs only | next-token tests follow dense history
+old | Rapid 115/384 on dense prefixes | guarded head 3518592 rows vs 3356288 with 256 seeds
+old | 384 decisions | winner in shortlist 350 | Flash 123 short, 126 all rows, 248 top eight | 10 guarded modes passed
+fresh | Rapid 104/384 on dense prefixes | guarded head 3525856 rows vs 3378784 with 256 seeds
+fresh | 384 decisions | winner in shortlist 365 | Flash 108 short, 109 all rows, 250 top eight | 10 guarded modes passed
+TinyStories | 18 starts x 1 runs | tok/s | vs Dense | vs TeamDense | whole replies
+Dense           777.3   1.000x   0.461x   18/18
+TeamDense      1687.6   2.171x   1.000x   18/18
+TeamFine       2874.7   3.698x   1.703x   18/18
+Flash         13706.6  17.633x   8.122x    0/18
+Wave          11899.0  15.307x   7.051x    0/18
+Memory         9924.3  12.767x   5.881x    0/18
+GuardFlash     1533.7   1.973x   0.909x   18/18
+GuardMemory    1449.6   1.865x   0.859x   18/18
+Q8             2986.5   3.842x   1.770x    7/18
+Pair           2736.1   3.520x   1.621x   17/18
+Hybrid         2855.2   3.673x   1.692x   12/18
+Replay         1148.2   1.477x   0.680x   18/18
+Stable         3003.7   3.864x   1.780x   17/18
+Front          2949.5   3.794x   1.748x   18/18
+Rapid         46172.5  59.398x  27.360x    0/18
+GuardRapid     2630.1   3.383x   1.558x   18/18
+Additional check | 64 decisions | 1 starts | TeamFine 1, GuardRapid 1, Pair 0, Front 1, Replay 1
+Saved llama.cpp | smol long | RawFloat 0/4, RawHalf 0/4
+Saved llama.cpp | smol standard | RawFloat 3/6, RawHalf 3/6
+Saved llama.cpp | tiny standard | Dense 2/6, Front 2/6, GuardFlash 2/6, GuardRapid 2/6, Pair 2/6, RawFloat 1/6, RawHalf 4/6, Replay 2/6

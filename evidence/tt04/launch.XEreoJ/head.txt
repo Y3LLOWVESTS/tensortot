@@ -1,0 +1,4 @@
+byte_body_bytes=6718464 packed_plus_scales_bytes=4105728 setup_incl_decoder_ms=16.241
+prefix=0 rows=0 of 361728 upper_saved_code_pct=0.0000
+prefix=6 rows=273084 of 361728 upper_saved_code_pct=25.1648
+prefix=8 rows=361581 of 361728 upper_saved_code_pct=11.1066

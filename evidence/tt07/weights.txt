@@ -1,0 +1,5 @@
+0262b6bd04e1947c2e4e8d21979bd71814bf514367e4f572c0c2b2f011645047  /Applications/Ollama.app/Contents/Resources/libggml-base.dylib
+kind 6 | 78077952 weights equal
+kind 8 | 29859840 weights equal
+kind 12 | 14155776 weights equal
+kind 14 | 12386304 weights equal

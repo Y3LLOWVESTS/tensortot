@@ -1,0 +1,49 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+15.7.7
+x86_64
+target_feature="adx"
+target_feature="aes"
+target_feature="avx"
+target_feature="avx2"
+target_feature="bmi1"
+target_feature="bmi2"
+target_feature="cmpxchg16b"
+target_feature="f16c"
+target_feature="fma"
+target_feature="fxsr"
+target_feature="lzcnt"
+target_feature="movbe"
+target_feature="pclmulqdq"
+target_feature="popcnt"
+target_feature="rdrand"
+target_feature="rdseed"
+target_feature="sse"
+target_feature="sse2"
+target_feature="sse3"
+target_feature="sse4.1"
+target_feature="sse4.2"
+target_feature="ssse3"
+target_feature="xsave"
+target_feature="xsavec"
+target_feature="xsaveopt"
+target_feature="xsaves"
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes
+5398700642673b89e0156631720936dcfe80cd24873699a03ad22fee3abf7d6c  scripts/tt09.sh
+c9c0468dba5c8e46b84c77fdcde95fc9e2074ab2db015d8cbf612fb591e55b4c  native/tt09/attention.rs
+a645b6b0a34034a536514321bc69487fa55e76ecb0a0d3f5084141cc649baf31  native/tt09/compact.rs
+3958f908241621e1cb7795f93987b969df984aacbc0a7f32000e61453a13cd70  native/tt09/field.rs
+0f68b6370c2c9f1228b02efcf60f272625626d694241e9ae7a41a333b13ee4bc  native/tt09/main.rs
+8a081c0c1310ebdcf04c074b2b239260785b16b0cd703a2653baec03b84ed007  native/tt09/readout.rs
+47f83853817c7d3b83313670961e3a3a4044e225aa5d7d1b5b6757a01c238e7c  native/tt09/trial.rs
+e38f14ba73bdfa6e31bced555e2b91ab547d8600547d7a00b6ef8f93d9f4ff29  native/tt09/reference.sha256
+tiny=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+smol=2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d
+mode=full
+threads=4
+a1bf59e08d6aa1665700de0a9b0c809ef64ae1c05af800fedbc605cca2f2ba0f  build/tt09/lab-e93dc6d4519e49a07f5fd07ba5aac7431de5692ecad09c122eff12487a6e70bc

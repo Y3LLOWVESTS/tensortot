@@ -1,0 +1,35 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+Intel(R) Core(TM) i5-8257U CPU @ 1.40GHz
+15.7.7
+fbed2cc345972357005ce52fe748da6e961f3d8e
+4cba272d1eca23962627bc56e7e74aa1a01b8bc93f00fa8020f044690155000c  src/blocks.rs
+619b2356f30ceab5a1798d97835fff8cf3ba550501f30a0ba19feace956f9ca3  src/gguf.rs
+9562fc65b3f4eca33de547987eb69b67856f10bdc87c514271468ed8129ba98a  src/vision.rs
+51a298ee6e65e7269913730fdbb681c51d15f492a44c151541b026922405c63b  native/tt04/src/anchor.rs
+6f2b073a386ddd505ecb0c1b05304dd657a33e37ddcbe08489d37a7ca75a0473  native/tt04/src/basis.rs
+b64d93666e2b8855c84db5cce8d5f41aa505edb86b5e8fa67800ff499dae99ef  native/tt04/src/exact.rs
+3ef8359fabb3c6ca8d73838368e6819a3e9700cab1318898602dab6c16f1e494  native/tt04/src/expanded.rs
+2ab74414d7bb9d35b01741727c5af68fb6336e85f264cc39cdb42c180bf79102  native/tt04/src/field.rs
+3a534e22ac7df2ae3cb2412534f0236181405a1edbf88e01300983619e9ebfcb  native/tt04/src/fused.rs
+8a74a745cf8512b567368bb13cfa6d171172008815cc42802d6db241f36675c7  native/tt04/src/joint.rs
+d5db5cdf9347dc93f05b121f0a69ca986d12cbabb1557261e218b1eb85fc1fd7  native/tt04/src/main.rs
+0c102d971431c59a51ff03e6ef00297513e0da55284cd5253cb31696b10ce64d  native/tt04/src/packed.rs
+30132fd6dce17feaa59751f41e5f94c2ad43216cafa0b7cb1e2a50b232660ce8  native/tt04/src/panel.rs
+eddfeba1058afa858aec415a48705ef5d41660e08046ae633b94531028e96714  native/tt04/src/paths.rs
+4a849bee79d5dfc2f0a5667470ba833b06ca9f723584662771081ca8d542b1f6  native/tt04/src/shared.rs
+4ef5c3920393176265e318546cc94c2f3c64d5948d13761f31cc351c9d6cedf1  native/tt04/src/transfer.rs
+826bb02702564acb642ae9e1cc77865c696f101480186e6418d0eb3162a53add  native/tt04/baseline/model.rs
+f09bbe47800c4bd0d638458cadb9f24b8a4d598afd136eb1f254ffc589617644  native/tt04/baseline/projection.rs
+3488dd1b6ed77b5920aea511ee6d81be3da692f0478367cf8fd03418586848b2  native/tt04/ids.sha256
+abfabcddce42de764e26577e9f2e70e4f426633da59b7c5b983c4d1e97ae8ed7  native/tt04/native.sh
+03e34344073cea9f5ada4869a9e458ea1575498a943ab4a31bcfd742f0e7aea4  scripts/tt04.sh
+mode=all
+6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04  models/stories15M-q4_0.gguf
+2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d  models/SmolLM2-135M-Instruct-Q4_K_M.gguf
+1e836702a97a48c08b9c98f528d4dbc00062b832cd1d99a3a142fd1f0e3c1407  /Applications/Ollama.app/Contents/Resources/llama-server

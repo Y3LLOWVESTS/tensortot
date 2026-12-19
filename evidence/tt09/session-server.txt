@@ -1,0 +1,3 @@
+llama.cpp smol standard | 6 starts | 107.8 server tok/s | SplitFive 3/6, SymByte 3/6, TeamBase 3/6 | first mismatch {"case":"smol0","mode":"TeamBase","matched":false,"first":{"position":15,"native":4147,"rust":4957}}
+llama.cpp smol long | 4 starts | 128.7 server tok/s | GroupSerial 0/4, GroupTeam 0/4, LongSymByte 0/4 | first mismatch {"case":"long0","mode":"LongSymByte","matched":false,"first":{"position":15,"native":4147,"rust":4957}}
+llama.cpp tiny standard | 6 starts | 1007 server tok/s | BoundDense 2/6, BoundFine 2/6, StripeDense 2/6, StripeFine 2/6, TeamDirectFine 2/6, TeamStripeDense 2/6, TeamStripeFine 2/6 | first mismatch {"case":"boy","mode":"BoundDense","matched":false,"first":{"position":2,"native":750,"rust":471}}

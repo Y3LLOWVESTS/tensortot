@@ -1,0 +1,67 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+TinyStories | 3732480 B packed | setup and calibration 2.87s
+short | 12 starts | 384 decisions | 5x 3772 13x 9808 tok/s
+mode           tok/s   pooled median    IDs or drafts   replies loops
+Dense          754.4  1.000x 1.000x   384/384         12/12   0
+Fine          1217.0  1.613x 1.444x   384/384         12/12   0
+Reuse         1166.6  1.546x 1.364x   384/384         12/12   0
+Hierarchy     1179.6  1.564x 1.395x   384/384         12/12   0
+Adaptive      1167.3  1.547x 1.373x   384/384         12/12   0
+TeamBase      1131.1  1.499x 1.354x   384/384         12/12   0
+TeamTile      1226.5  1.626x 1.479x   384/384         12/12   0
+TeamDense     1303.6  1.728x 1.582x   384/384         12/12   0
+TeamFine      1770.0  2.346x 2.132x   384/384         12/12   0
+TeamPair      1988.6  2.636x 2.321x   384/384         12/12   0
+TeamQ8        2105.4  2.791x 2.517x   379/384         7/12   0
+Cert           723.2  0.959x 0.855x   384/384         12/12   0
+Lookup         902.1  1.196x 1.069x   384/384         12/12   0
+Flash        13160.7  17.445x 15.819x   123/384         0/12   8
+Stage1       12002.3  15.909x 14.264x   126/384         0/12   8
+Stage2       11794.9  15.634x 13.501x   124/384         0/12   8
+Anchor        4228.2  5.604x 4.929x   133/384         0/12   1
+Wave         12409.7  16.449x 14.239x   124/384         0/12   9
+Shuffle      12406.3  16.445x 14.539x   126/384         0/12   7
+Recover      11843.2  15.698x 13.628x   127/384         0/12   8
+Verified       527.1  0.699x 0.604x   366/2208        12/12   0
+TeamVerify     604.6  0.801x 0.708x   366/2208        12/12   0
+TeamFlash    15354.8  20.353x 18.277x   123/384         0/12   8
+Cert | 16.78% of head blocks omitted including fallback work
+Long includes long, extra and final
+long | 24 starts | 1536 decisions | 5x 4355 13x 11324 tok/s
+mode           tok/s   pooled median    IDs or drafts   replies loops
+Dense          871.0  1.000x 1.000x   1536/1536       24/24   2
+Fine          1189.2  1.365x 1.361x   1536/1536       24/24   2
+Reuse         1133.7  1.302x 1.303x   1536/1536       24/24   2
+Hierarchy     1160.4  1.332x 1.315x   1535/1536       23/24   3
+Adaptive      1138.2  1.307x 1.297x   1535/1536       23/24   3
+TeamBase      1122.4  1.289x 1.306x   1536/1536       24/24   2
+TeamTile      1248.8  1.434x 1.514x   1536/1536       24/24   2
+TeamDense     1359.5  1.561x 1.561x   1536/1536       24/24   2
+TeamFine      1654.2  1.899x 1.941x   1536/1536       24/24   2
+TeamPair      1827.9  2.099x 2.098x   1535/1536       23/24   2
+TeamQ8        1898.5  2.180x 2.192x   1508/1536       6/24   0
+fresh | 8 starts | 768 decisions | 5x 3678 13x 9562 tok/s
+mode           tok/s   pooled median    IDs or drafts   replies loops
+Dense          735.5  1.000x 1.000x   768/768         8/8   1
+Fine           951.3  1.293x 1.396x   768/768         8/8   1
+Reuse          934.7  1.271x 1.305x   768/768         8/8   1
+Hierarchy      931.2  1.266x 1.273x   768/768         8/8   1
+Adaptive       970.8  1.320x 1.341x   768/768         8/8   1
+TeamBase       924.9  1.257x 1.263x   768/768         8/8   1
+TeamTile       994.6  1.352x 1.459x   768/768         8/8   1
+TeamDense     1045.0  1.421x 1.444x   768/768         8/8   1
+TeamFine      1375.5  1.870x 1.887x   768/768         8/8   1
+TeamPair      1405.6  1.911x 1.893x   768/768         8/8   1
+TeamQ8        1412.6  1.921x 1.941x   759/768         2/8   2
+Overall | 44 starts | 2688 positions | Dense 797.3 | TT06 Fine 1134.8 tok/s
+Dense arithmetic | TeamDense 1257.5 tok/s | 1.577x dense | 1.108x TT06 Fine
+All replies and IDs matched | TeamFine 1616.7 tok/s | 2.028x dense | 1.425x TT06 Fine
+H SmolLM2-135M | 30 layers | raw completions | setup and checks 0.99s
+H Dense     61.82 tok/s 1.000x | 64 outputs | 4/4 replies
+H Residual  65.11 tok/s 1.053x | 64 outputs | 4/4 replies
+H Fine      62.45 tok/s 1.010x | 64 outputs | 4/4 replies
+H TeamBase  92.98 tok/s 1.504x | 64 outputs | 4/4 replies
+H TeamPair  96.19 tok/s 1.556x | 64 outputs | 4/4 replies
+H TeamQ8    98.49 tok/s 1.593x | 64 outputs | 1/4 replies
+TT07 complete | dense controls and verified replies passed | approximate modes are empirical

@@ -1,0 +1,2 @@
+TinyStories | Rust CPU, 1 thread | 576 tokens per mode | 6144000 scores bit-equal | IDs and stops PASS
+TT01 385.89 tok/s | TT02 465.98 tok/s | 1.208x | head setup 24.74 ms

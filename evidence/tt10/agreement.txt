@@ -1,0 +1,3 @@
+Saved llama.cpp | smol long | RawFloat 0/4, RawHalf 0/4
+Saved llama.cpp | smol standard | RawFloat 3/6, RawHalf 3/6
+Saved llama.cpp | tiny standard | Dense 2/6, Front 2/6, GuardFlash 2/6, GuardRapid 2/6, Pair 2/6, RawFloat 1/6, RawHalf 4/6, Replay 2/6

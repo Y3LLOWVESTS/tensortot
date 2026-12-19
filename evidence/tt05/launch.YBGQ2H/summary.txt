@@ -1,0 +1,16 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+FFN alone, 6 layers | dense 79.10 mapped+2 17.75 us | 4.46x | extra arrays 8066616 B for five banks
+Calibration + fits + operator screen 2.38s
+Mode         tok/s  pooled  median  same-prefix IDs  identical replies   blank  loop
+dense        770.7  1.000x  1.000x  192/192          6/6                 0      0
+mapped2      1096.3  1.422x  1.411x  38/192           0/6                 1      2
+mapped0      1259.4  1.634x  1.705x  25/192           0/6                 0      4
+mapped6      839.5  1.089x  1.048x  50/192           0/6                 0      1
+middle2      897.7  1.165x  1.216x  65/192           0/6                 0      0
+last2        643.0  0.834x  1.025x  131/192          0/6                 0      2
+orbit2       946.2  1.228x  1.416x  18/192           0/6                 0      5
+shuffle2     1170.4  1.519x  1.402x  19/192           0/6                 0      6
+signed2      1182.9  1.535x  1.430x  36/192           0/6                 0      4
+pca2         1037.1  1.346x  1.382x  38/192           0/6                 0      3
+verified4    184.3  0.239x  0.232x  draft 114/1797   6/6                 0      0
+Dense and verified4 IDs PASS | all other arms approximate

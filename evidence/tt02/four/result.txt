@@ -1,0 +1,2 @@
+TinyStories | Rust CPU, TT01 serial vs TT02 4 partitions | 576 tokens per mode | 6144000 scores bit-equal | IDs and stops PASS
+TT01 389.51 tok/s | TT02 647.75 tok/s | 1.663x | head setup 20.25 ms

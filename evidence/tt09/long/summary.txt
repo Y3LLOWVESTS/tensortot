@@ -1,0 +1,4 @@
+LongSymByte        78.4 tok/s | control | dense 4/4
+GroupSerial        92.8 tok/s | 1.184x median 1.155x faster 4/4 | dense 4/4
+GroupTeam         100.6 tok/s | 1.283x median 1.245x faster 4/4 | dense 4/4
+Long | 8 final state audits | reference column uses the extended SymByte control

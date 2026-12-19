@@ -1,0 +1,1 @@
+Repair | 7808 decisions on Dense histories | 106 starts | Mixed 105 Paired 106 Fence 104 Guard 106 | 439 retries | full head, no speed claim

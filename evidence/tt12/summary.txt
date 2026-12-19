@@ -1,0 +1,34 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Distillation | 4096 steps from 64 separate starts | 443 distinct winners | frozen
+Fit 10.79s | 4 threads | batch one
+Dense    786.3 tok/s   1.00x Dense   0.46x TeamDense  18/18
+TeamDense   1716.2 tok/s   2.18x Dense   1.00x TeamDense  18/18
+TeamFine   2987.7 tok/s   3.80x Dense   1.74x TeamDense  18/18
+Tandem   2964.6 tok/s   3.77x Dense   1.73x TeamDense  18/18
+Mixed   3101.2 tok/s   3.94x Dense   1.81x TeamDense  18/18
+Band4   1795.6 tok/s   2.28x Dense   1.05x TeamDense  18/18
+Band7   1739.0 tok/s   2.21x Dense   1.01x TeamDense  18/18
+Combined   3324.7 tok/s   4.23x Dense   1.94x TeamDense  18/18
+Rapid  46866.0 tok/s  59.61x Dense  27.31x TeamDense  0/18
+Rank  45318.3 tok/s  57.64x Dense  26.41x TeamDense  0/18
+Fold  63200.1 tok/s  80.38x Dense  36.82x TeamDense  0/18
+Context  62753.4 tok/s  79.81x Dense  36.56x TeamDense  0/18
+Orbit  49067.8 tok/s  62.41x Dense  28.59x TeamDense  0/18
+Shuffle  49249.0 tok/s  62.64x Dense  28.70x TeamDense  0/18
+Wide  13672.5 tok/s  17.39x Dense   7.97x TeamDense  0/18
+Exit3   4978.8 tok/s   6.33x Dense   2.90x TeamDense  0/18
+Exit5   3227.6 tok/s   4.11x Dense   1.88x TeamDense  0/18
+Blend   3517.9 tok/s   4.47x Dense   2.05x TeamDense  18/18
+novel | best matching Combined 3437.1 tok/s | 8/8
+cold | best matching Blend 3532.4 tok/s | 16/16
+extended | best matching Blend 3479.1 tok/s | 48/48
+warm | 256 vs full on same estimate 288 vs 290 | layers 1 to 6 [300, 300, 331, 384, 522, 768]
+warm | 768 fixed decisions | in list 643 | Rapid 219 Rank 307 Fold 286 Context 294 Orbit 303 Shuffle 303 | Orbit +50 -33
+Head | 6735072 visited | Q8 rows four 207805 seven 197183 | 11575296 total | TeamFine body 296.9 us + head 86.5 us | Tandem body 272.2 us
+novel | 256 vs full on same estimate 180 vs 182 | layers 1 to 6 [205, 209, 225, 263, 335, 512]
+novel | 512 fixed decisions | in list 423 | Rapid 142 Rank 208 Fold 189 Context 207 Orbit 200 Shuffle 207 | Orbit +37 -26
+Head | 4547424 visited | Q8 rows four 139373 seven 131461 | 7716864 total | TeamFine body 300.7 us + head 88.1 us | Tandem body 276.6 us
+53.342x gate | NOT MET
+75.9837x gate | NOT MET
+All 90 starts matched | Dense TeamDense TeamFine Tandem Band4 Band7 Combined

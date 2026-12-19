@@ -1,0 +1,19 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+15.7.7
+x86_64
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes
+tiny=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+1e6e1d8a651019af2ff6ade051189e1e46d15a078683156a22f408dfc9f919d3  native/tt12/base.sha256
+8ab8b6edbbec7447b98bc17c9427d2d617c1070926aea71fb6167f5e8756576a  native/tt12/body/dual.rs
+4da2eea1cd480ff9313d9140b9b3c2cd8c7a17521f6591e00c0644c81b77fef1  native/tt12/head/bands.rs
+c7bd68ba74120d27886fb07cf9af653a44d91791cce487f4f30047b9ec5bad67  native/tt12/repair/fence.rs
+87000193ef5ec2ceefffbf71d50970696f3062a2f2ce20e84f28440410570c25  native/tt12/repair/main.rs
+d32340aef014f8643e73bf9e3dfe6dd4b0c690d0ff2ad10ecbe83e291f88577d  native/tt12/repair/starts.tsv
+cf0aa323bb11f91408f499d0dd8ad47d1771faecf3979135fbfa9455949095d9  scripts/tt12-repair.sh
+5bea062c87811df39f340f5124c335a86cbaaeb50e977c4ecce977e08f4f7b9a  build/tt12/repair-983bd909bb4ee092c94b7d829be5d185754189994256b8e3431cc2131d671249

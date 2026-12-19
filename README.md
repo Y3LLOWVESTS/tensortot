@@ -1,4 +1,5 @@
 # tensortot
+>check NOTES.MD for latest results and instructions 
 
 **Experimental Rust inference engine for faster local language models.**
 

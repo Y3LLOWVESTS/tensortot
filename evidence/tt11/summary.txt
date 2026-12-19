@@ -1,0 +1,27 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Distillation | 4096 steps from 64 separate starts | 443 distinct winners | frozen
+Setup 6.47s | 4 threads | batch one
+warm dense prefixes | 768 steps | Rapid 219 correct, 191 unavailable, 358 ranked wrong | score gap >=3 wrong 27/68
+Reproject narrow/all 220 / 235 | Larger 269 | Winners 288 | Rank 307 (coverage 643) | Fold 286 | Rapid top eight 457
+fresh dense prefixes | 512 steps | Rapid 139 correct, 144 unavailable, 229 ranked wrong | score gap >=3 wrong 26/52
+Reproject narrow/all 139 / 154 | Larger 176 | Winners 206 | Rank 211 (coverage 450) | Fold 187 | Rapid top eight 299
+Dense    823.4 tok/s    1.00x  18/18  pairs 0/0
+TeamDense   1723.2 tok/s    2.09x  18/18  pairs 0/0
+TeamFine   2984.6 tok/s    3.62x  18/18  pairs 0/0
+Rapid  48038.4 tok/s   58.34x  0/18  pairs 0/0
+Larger  46039.4 tok/s   55.91x  0/18  pairs 0/0
+Rank  46972.5 tok/s   57.05x  0/18  pairs 0/0
+Fold  62566.4 tok/s   75.98x  0/18  pairs 0/0
+Select   1650.5 tok/s    2.00x  18/18  pairs 88/126
+TwinRapid   1436.3 tok/s    1.74x  18/18  pairs 336/1170
+TwinRank   1485.5 tok/s    1.80x  18/18  pairs 414/1094
+Route   1610.9 tok/s    1.96x  18/18  pairs 56/66
+Bigram   1672.9 tok/s    2.03x  18/18  pairs 86/104
+Offline perfect pairs | 2052.1 tok/s | 2.49x Dense | 53.342x needs 43922.8 tok/s
+cold | 8 starts, 512 outputs | five verifiers match Dense | TwinRank 1518.9 tok/s
+confirm dense prefixes | 512 steps | Rapid 132 correct, 117 unavailable, 263 ranked wrong | score gap >=3 wrong 21/49
+Reproject narrow/all 132 / 155 | Larger 159 | Winners 176 | Rank 210 (coverage 446) | Fold 193 | Rapid top eight 291
+confirm | 8 starts, 512 outputs | five verifiers match Dense | TwinRank 1634.2 tok/s
+extended | 48 starts, 3968 outputs | five verifiers match Dense | TwinRank 1495.9 tok/s
+53x vs paired Rust Dense | NOT MET

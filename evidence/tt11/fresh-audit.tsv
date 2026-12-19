@@ -1,0 +1,9 @@
+case	steps	covered256	rapid	inside_wrong	outside	rescore256	rescoreAll	larger	coveredRank	rank	top8	gap3	gap3_wrong	bigram	adjacent_hits	winners	fold	fold_same_rank
+unseen0	64	45	12	33	19	12	14	13	56	20	36	2	0	15	1	16	16	51
+unseen1	64	45	20	25	19	20	20	27	58	29	34	9	7	27	7	32	25	51
+unseen2	64	45	13	32	19	13	17	17	58	24	36	12	6	19	3	21	22	44
+unseen3	64	43	19	24	21	19	21	24	53	26	38	7	4	27	8	31	28	57
+unseen4	64	50	16	34	14	16	18	22	57	25	42	3	2	21	4	24	21	48
+unseen5	64	46	14	32	18	14	14	31	59	39	38	7	2	29	3	32	32	43
+unseen6	64	45	19	26	19	19	22	14	48	15	32	8	2	16	5	17	12	54
+unseen7	64	49	26	23	15	26	28	28	61	33	43	4	3	29	13	33	31	55

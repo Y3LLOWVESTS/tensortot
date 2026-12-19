@@ -1,0 +1,3 @@
+# TT02 • Intel Mac with AVX2
+Run bash run.sh for four dispatch partitions or PARTS=1 bash run.sh for serial. Optional first argument selects the frozen GGUF. Requires Rust and macOS. Outputs go to a fresh temporary directory.
+Each invocation compares against TT01 with row reuse. Three alternating repetitions per prompt. Decode excludes prefill and setup. Each audit compares final hidden states, full scores and greedy choices. Archived single run predates adding dispatch and removing unused dense head storage. Four uses the included runner. Parallel partitions are scheduled by macOS. Timing excludes model preparation. No change to the field or sampler.

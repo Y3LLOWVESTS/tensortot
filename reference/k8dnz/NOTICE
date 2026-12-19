@@ -1,0 +1,32 @@
+K8DNZ
+Copyright 2026 Stevan White
+
+K8DNZ is an experimental deterministic algorithmic data-compression and codec
+research project.
+
+The project was conceived, initiated, directed, architected, integrated,
+tested, and maintained under the leadership of Stevan White. Stevan White is
+the project creator and principal human author, designer, maintainer,
+integrator, and final decision-maker.
+
+ChatGPT, provided by OpenAI, supplied the overwhelming majority of the
+AI-assisted development support. Grok, provided by xAI, and Gemini, provided
+by Google, supplied smaller and more limited amounts of additional assistance.
+That assistance included software drafting, implementation planning, code
+generation, debugging, review, documentation, test design, architectural
+analysis, and refinement.
+
+AI-generated or AI-assisted material was development input. It may have been
+accepted, modified, combined, tested, rejected, or rewritten. The human
+maintainer retained final responsibility for project direction, integration,
+testing, and publication. No AI provider reviewed, certified, sponsored,
+guaranteed, or endorsed K8DNZ, and no AI provider is represented as a
+copyright owner, maintainer, legal guarantor, or project sponsor.
+
+Third-party software, datasets, test corpora, assets, and other materials, if
+present, remain subject to their respective licenses, notices, terms, and
+attribution requirements.
+
+This NOTICE is informational and attributional only. It does not modify the
+MIT License or Apache License 2.0, and it does not impose additional license
+restrictions.

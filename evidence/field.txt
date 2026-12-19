@@ -1,0 +1,3 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+designed_field shape=768x128 waves=16 bends=424 dense_products=98304 direct_products=1992 scores_equal=768
+designed_i64 ns_per_projection dense=[40739, 44898, 41523, 39697, 40481, 41211] bank=[3414, 3298, 3334, 3309, 3336, 3372] bends=[3145, 3136, 3205, 3167, 3177, 3132] inputs=8

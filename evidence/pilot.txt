@@ -1,0 +1,11 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+designed_field shape=768x128 waves=16 bends=424 dense_products=98304 direct_products=1992 scores_equal=768
+vocab output.weight role=explicit shape=32000x288 offset=5912288 unique=15072 raw=9792000 packed_plus_map=4676032 dot_checks=32000
+layers matrices=42 bytes=3359232 repeat_rows=0
+q4_0 blocks=186624 mask_checks=186624 dyadic_sum=94920954032 same_col_code_repeats=0 knots=5332470/5598720 sparse_winners=0
+fit gate0_dev codes=1024 simple=[2898, 2898, 2894] wave=[2877, 2865, 2860] perm=[2908, 2891, 2870] k4_nz=908 k4_max=9 k4_num_nz=1024 k4_terms=18 k4_bytes_est=1986 raw=576
+fit gate0_check codes=1024 simple=[2831, 2843, 2824] wave=[2816, 2815, 2798] perm=[2798, 2771, 2786] k4_nz=901 k4_max=10 k4_num_nz=1024 k4_terms=24 k4_bytes_est=2002 raw=576
+fit gate5 codes=98304 simple=[271266, 270986, 270122] wave=[268697, 267146, 265889] perm=[269001, 267388, 266420] k4_nz=86705 k4_max=10 k4_num_nz=98274 k4_terms=2154 k4_bytes_est=191860 raw=55296
+vocab token_embd.weight role=possible_tied shape=49152x576 offset=1785952 unique=49141 raw=30081024 packed_plus_map=30172596 dot_checks=49152
+layers matrices=210 bytes=73446912 repeat_rows=0
+fit smol_gate0_window codes=98304 simple=[269537, 269105, 268250] wave=[267376, 265749, 264530] perm=[267215, 265538, 264689] k4_nz=86306 k4_max=11 k4_num_nz=98278 k4_terms=2083 k4_bytes_est=190707 raw=55296

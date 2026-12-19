@@ -1,0 +1,6 @@
+TT03 setup including second decoder 15.78 ms
+story TT02 651.40 fused 775.29 TT03 779.92
+forest TT02 688.42 fused 812.06 TT03 880.78
+boy TT02 599.17 fused 752.34 TT03 837.69
+576 tokens/arm | TT02 644.23 fused 779.12 TT03 830.72 tok/s | 1.289x | 6144000 scores bit-equal + IDs PASS
+Separate TT03 profile (us/token) body 983.6 head+pick 161.7

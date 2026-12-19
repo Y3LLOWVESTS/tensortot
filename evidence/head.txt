@@ -1,0 +1,3 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+rust_q8_integer ns_per_projection dense=[9199934, 9247958, 9247862, 9539240, 9511393] packed_and_expand=[4336521, 4313531, 4387273, 4635735, 4347281] pack_once_ns=15929946
+paired_speed_milli=2121 min=2057 max=2187 inputs=8 all_scores_equal=true

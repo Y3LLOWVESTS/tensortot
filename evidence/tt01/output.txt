@@ -1,0 +1,15 @@
+story
+Prompt:  Once upon a time, there was a little girl named
+Output:  Lily. She loved to play outside and explore the world around her. One day, she went on a walk in the forest and saw a big, scary bear. She was scared and didn't know what to do.
+Suddenly, she heard a voice behind her. It was her
+
+forest
+Prompt:  One day, in the forest, a little dog
+Output:  named Spot found a big pine cone. He was very happy. He wanted to show his friends, so he picked it up with his mouth and ran to find them.
+Spot found his friends, a cat and a bird, and showed them the big pine cone. They all wanted to play with
+
+boy
+Prompt:  Once upon a time, there was a little boy named Tom.
+Output:  Tom was a very honest boy. He always told the truth and never lied. One day, Tom went to the park to play. He saw a big, red ball and wanted to play with it.
+Tom tried to pick up the ball, but it was too big for him. He tried and tried,
+

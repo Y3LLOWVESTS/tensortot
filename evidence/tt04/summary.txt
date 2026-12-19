@@ -1,0 +1,12 @@
+TT04 first development measurements, Intel Mac, Rust 1.96.1, separate exact and field launches
+Exact 768 tokens per arm | TT03 885.0 fast-pick 840.5 byte-body 877.1 suffix 708.3 tok/s
+6,144,000 bit-equal scores in the untimed audit. All timed IDs matched the 3 frozen 64-token responses.
+Median paired ratios vs TT03 1.003x 1.000x 0.815x | suffix 16 accepted of 320 proposed in 44 rounds
+Byte-body +2,612,736 bytes, setup incl. second decoder 12 ms | boy gap +0.020344
+Ideal verification only, m=16 | previous 1.772x joint 1.871x | 10x budget -7.97 ms | rollback passed
+Fresh evaluation | two groups, update relative error and changed decisions
+Layer 0 | best pair 75.8% 10/48 | mapped 72.9% 16/48 | PCA 73.0% 19/48
+Layer 5 | best pair 74.3% 15/48 | mapped 55.5% 21/48 | PCA 55.2% 20/48
+Layer 2 | best pair 82.9% 10/48 | mapped 83.5% 10/48 | PCA 83.5% 10/48
+Native screen blocked at private socket bind. No native comparison or transfer result credited.
+Keep TT03 for generation. No exact replacement or model-wide compression demonstrated.

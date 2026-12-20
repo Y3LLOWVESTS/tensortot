@@ -1,0 +1,19 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+15.7.7
+x86_64
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes
+tiny=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+b1e2293a072e20521d8a49ec2924505dafc219072f83a4aa6173125d01cbef47  native/tt17/base.sha256
+73d5cb64cc70c9f8b483912d034ad9518d3969b318a81e0072ff48c260d60265  native/tt17/bench.rs
+14ad7738dc6787e061b7890426fb802bc4b91ab12a669d4889e04d7359f3ff8d  native/tt17/main.rs
+0b0ff2176a7f6f7d5f3220606e6af7819945c5448d339ff524348c77f46614ab  native/tt17/relay/audit.rs
+c6a181a6ffccc85906592c6e456caa994a1e6fe2ad612d54fa7ceb6abe6fde00  native/tt17/relay/cache.rs
+2ccd0a6185f746483171b2b145881ad76c1d1a8badffd6a032e1cf4d3ef34f31  scripts/tt17.sh
+threads=4 mode=full warm_repeats=2
+e83abff3b48b8433dd7cc07a9f50c0b83340cee1f8d799ffe04dbd638ee6c11f  build/tt17/lab-fee10298f598b3a190b9ee9f7b87b02f26a51e391c15e3c6ae98e758d0db1a2b

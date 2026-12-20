@@ -1,0 +1,25 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Distillation | 4096 steps from 64 separate starts | 443 distinct winners | frozen
+TT16 | 300 observed tokens with repeats | 9863168 bytes per field | tail max 24.7091
+Fit 11.95s | 4 threads | batch one
+Compiled head | 1536 rows | empirical cutoff 3.7518
+Compile matrices and search tables 0.051s
+Dense    804.4 tok/s   1.00x Dense   0.53x TeamDense  18/18
+TeamDense   1516.8 tok/s   1.89x Dense   1.00x TeamDense  18/18
+Simd   3780.4 tok/s   4.70x Dense   2.49x TeamDense  18/18
+Fold  50456.3 tok/s  62.73x Dense  33.27x TeamDense  0/18
+Orbit 367872.2 tok/s 457.34x Dense 242.53x TeamDense  0/18
+Twin  48506.3 tok/s  60.30x Dense  31.98x TeamDense  0/18
+Relay20  93171.0 tok/s 115.83x Dense  61.43x TeamDense  0/18
+Relay55  69687.9 tok/s  86.64x Dense  45.94x TeamDense  0/18
+Relay95  56280.8 tok/s  69.97x Dense  37.11x TeamDense  0/18
+novel | best matching Simd 3658.8 tok/s | 16/16
+cold | best matching Simd 3923.9 tok/s | 16/16
+extended | best matching Simd 3948.9 tok/s | 48/48
+holdout | best matching Simd 2967.4 tok/s | 16/16
+warm | 768 cache writes verified | Fold 286 Orbit 275 Twin 305 | Relay [300, 307, 306]
+previous | 768 cache writes verified | Fold 261 Orbit 309 Twin 337 | Relay [329, 335, 335]
+new | 768 cache writes verified | Fold 290 Orbit 270 Twin 293 | Relay [287, 293, 293]
+88x gate | NOT MET
+All 114 starts matched | Dense TeamDense Simd

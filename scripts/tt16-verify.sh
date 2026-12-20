@@ -27,6 +27,7 @@ for batch in tt15 tt16; do
         }' "$d/$g-rates.tsv" "$d/$g.tsv"
     done
     awk -F '\t' 'FNR>1&&$3==0{n[$2]++;m[$2]+=$6}END{for(i in n){if(n[i]!=106)exit 1;if(m[i]==106)print i}}' "$d"/{warm,cold,extended,novel,holdout}.tsv | LC_ALL=C sort | tr '\n' ' '
-    echo "| $batch verified across 106 starts"
+    echo "| $batch timings checked across 106 starts"
 done
-awk -F '\t' 'NR>1{if($2!=768||$9-$10!=$8-$5||$5>$3||$6>$4||$8>$4||$11>$4)exit 1}END{if(NR!=3)exit 1}' "$d/audit.tsv"
+awk -F '\t' 'NR>1{if($2!=768||($10-$11)!=($9-$5)||$5>$3||$6>$4||$7>$4||$8>$4||$9>$4||$12>$4)exit 1}END{if(NR!=3)exit 1}' "$d/audit.tsv"
+echo 'TT16 | audit counts consistent'

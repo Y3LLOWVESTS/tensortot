@@ -1,0 +1,4 @@
+story | layers ["▁named", "▁guess", "ink", "▁Tim", "▁L", "▁L"] | before last FFN "▁L" | margin 3.490
+forest | layers ["▁dog", "▁dog", "▁dog", "▁named", "▁named", "▁named"] | before last FFN "▁named" | margin 1.695
+boy | layers [".", "!", "▁The", "▁It", "▁He", "▁Tom"] | before last FFN "▁Tom" | margin 0.694
+24 decisions | layers [0, 1, 6, 9, 12, 24] | before last FFN 17 | windows [7, 12, 17, 17, 23] | self only per layer [18, 14, 16, 16, 14, 17]

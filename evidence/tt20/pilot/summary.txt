@@ -1,0 +1,13 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+QK | 21504 paired rotation checks | max difference 0.0000019 | 16777216 bytes per map
+Teacher | 16384 decisions | 256 starts | 725 labels
+Fit 23.32s | 4 threads | batch one
+Dense    924.4 tok/s   1.00x Dense   0.42x TeamDense  3/3
+TeamDense   2192.5 tok/s   2.37x Dense   1.00x TeamDense  3/3
+Simd   3802.3 tok/s   4.11x Dense   1.73x TeamDense  3/3
+Prune 374553.8 tok/s 405.16x Dense 170.84x TeamDense  0/3
+Native 356955.6 tok/s 386.13x Dense 162.81x TeamDense  0/3
+Orbit 443166.2 tok/s 479.38x Dense 202.13x TeamDense  0/3
+Shift 456022.3 tok/s 493.29x Dense 208.00x TeamDense  0/3
+Same history | n 96 Prune 30 Native 31 Orbit 34 Shift 32 Compact off union 37

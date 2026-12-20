@@ -137,3 +137,23 @@ small approximation, and this initial screen does not establish that
 more capacity can or cannot recover the teacher. Full validation has
 not been opened. Exhaustive mode remains available to scan the longer
 grid.
+
+### Expanded screen (two short resumptions)
+
+Two 12-second search windows after the first fast screen completed another
+553 configurations, for 585 total, including all 576 unguarded configurations.
+Their full row and ID evidence is archived under evidence/tt24/expanded.
+486 measured at or above 600× raw; 576 reached 53× raw. No candidate
+qualified at 53× or above. The best fixed-history ranking was 561/1,264
+(44.38%). At width 64 the same ranker covered 1,187/1,264 (93.91%) at
+811.30×, so 626 decisions had the correct token available but misranked.
+At width 32 it reached 1,453.89× with 1,149/1,264 coverage.
+The largest raw rate was 6,292,596 IDs/s, 9,977.02× against that
+resumption's own Dense timing, not useful faithful generation.
+Timings were collected on different sessions with fresh measured
+baselines (not a single pooled benchmark); the comparable quantities
+are the individual measured ratios and fixed-history counts. Remaining
+207 configurations are guarded variants. These can be run with the
+exhaustive command; on a new checkout the search starts fresh and
+reproduces the teacher and reference data. The historical 585 results
+are evidence, not pre-populated live session results.

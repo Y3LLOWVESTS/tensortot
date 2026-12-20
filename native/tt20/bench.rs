@@ -1,8 +1,8 @@
 use super::*;
 use Mode::*;
 #[derive(Debug, Clone, Copy, PartialEq)]
-enum Mode {Dense, TeamDense, Simd, Prune, Native, Orbit, Shift, Compact}
-const MODES:&[Mode]=&[Dense,TeamDense,Simd,Prune,Native,Orbit,Shift,Compact];
+enum Mode {Dense, TeamDense, Simd, Prune, Native, Orbit, Shift, More, Recall, Lens, Agree, Margin, Compact}
+const MODES:&[Mode]=&[Dense,TeamDense,Simd,Prune,Native,Orbit,Shift,More,Recall,Lens,Agree,Margin,Compact];
 #[derive(Default)]
 struct Trial {
     ids: Vec<usize>,
@@ -33,6 +33,7 @@ struct Test<'a> {
     packed: Option<compiler::PackedOrbit>,
     samples: Vec<(String, Vec<usize>, Vec<usize>)>,
     head: &'a Head,
+    roster:head::Roster,
     bands: head::Bands,
     student:Option<&'a distill::Student>,
     plan: model::Plan,
@@ -50,7 +51,7 @@ impl Test<'_> {
             Dense => l.dense.step(t, k),
             TeamDense => l.exact(t, k),
 
-            Simd => l
+            Simd|Lens|Agree|Margin => l
                 .panels
                 .step15::<4, P>(t, k, &l.first, &l.tiles, &self.plan, cost),
             _ => unreachable!(),
@@ -58,7 +59,7 @@ impl Test<'_> {
     }
     fn draft(&self,m:Mode,p:&[usize],trail:&compiler::Trail)->(usize,bool){
         if m==Compact{return self.compact(p,trail);}
-        let i=match m{Prune=>0,Native=>1,Orbit=>2,Shift=>3,_=>unreachable!()};
+        let i=match m{Prune=>0,Native=>1,Orbit=>2,Shift=>3,More=>4,Recall=>5,_=>unreachable!()};
         (self.predictors[i].fast::<true>(p,self.tables).0,false)
     }
     fn fast(&self,m:Mode,c:&Case)->Trial{
@@ -74,15 +75,19 @@ impl Test<'_> {
             if t==2{break;}
             past.push(t);
         }
-        Trial{ns:start.elapsed().as_nanos(),visited:ids.len()*if m==Compact{512}else{self.predictors[0].size()},replay,ids,..Trial::default()}
+        Trial{ns:start.elapsed().as_nanos(),visited:ids.len()*if m==Compact{512}else{self.predictors[if matches!(m,More|Recall){5}else{0}].size()},replay,ids,..Trial::default()}
     }
     fn decode(&mut self,l:&mut Lab,m:Mode,c:&Case,pre:Option<&Cache>)->Trial{
-        if matches!(m,Prune|Native|Orbit|Shift|Compact){return self.fast(m,c);}
+        if matches!(m,Prune|Native|Orbit|Shift|More|Recall|Compact){return self.fast(m,c);}
         let warm = pre.map(Cache::fork);
         let mut ids = Vec::with_capacity(c.limit);
         let start = Instant::now();
         team::set(m != Dense);
         let mut k = warm.unwrap_or_else(Cache::new);
+        let mut past=Vec::new();
+        let active=matches!(m,Lens|Agree|Margin);
+        if active{past.extend_from_slice(&c.p);}
+        let (mut replay,mut pairs,mut draft_ns)=(0,0,0);
         let (mut exact, mut visited) = (0, 0);
         let mut cost = [0; 6];
         if pre.is_none() {
@@ -98,6 +103,12 @@ impl Test<'_> {
             let mark = Instant::now();
             let y = self.body::<false>(l, m, t, &mut k, &mut cost);
             body_ns += mark.elapsed().as_nanos();
+            let guess=if matches!(m,Agree|Margin){
+                let a=Instant::now();
+                let id=self.predictors[5].fast::<true>(&past,self.tables).0;
+                draft_ns+=a.elapsed().as_nanos();
+                id
+            }else{usize::MAX};
             let mark = Instant::now();
             t = match m {
                 Dense => {
@@ -111,6 +122,16 @@ impl Test<'_> {
                     visited += l.bound.scanned;
                     id
                 }
+                _ if active=>{
+                   let (id,gap,rows)=self.roster.peek(self.head,&l.h,&y,&past);
+                   exact+=rows;visited+=rows;
+                   if m==Lens|| (id==guess && (m==Agree || gap>=2.0)) {id}
+                   else{
+                      replay+=1;
+                      let z=self.bands.pick::<true,false>(&mut l.bound,self.head,&l.h,&y);
+                      exact+=self.bands.survivors;visited+=self.bands.touched;pairs+=(z!=id) as usize;z
+                   }
+                }
                 _ => {
                     let id = self
                         .bands
@@ -121,6 +142,7 @@ impl Test<'_> {
                 }
             };
             head_ns += mark.elapsed().as_nanos();
+            if active{past.push(t);}
             ids.push(t);
             if t == 2 {
                 break;
@@ -132,7 +154,7 @@ impl Test<'_> {
             ns: start.elapsed().as_nanos(),
             exact,
             visited,
-            start_ns,
+            replay,pairs,draft_ns,start_ns,
             body_ns,
             head_ns,
             ..Trial::default()
@@ -312,34 +334,34 @@ impl Test<'_>{
     }
     
     fn audit(&self,out:&Path){
-        let mut log=String::from("case\tn\tprune\tnative\torbit\tshift\tcompact\tunion\n");
-        let mut sums=[0usize;7];
+        let mut log=String::from("case\tn\tprune\tnative\torbit\tshift\tmore\trecall\tcompact\tunion\n");
+        let mut sums=[0usize;9];
         for (name,input,ids) in &self.samples{
             let mut p=input.clone();
             let mut trail=compiler::Trail::new(&p[..p.len()-1]);
-            let mut counts=[0usize;7];
+            let mut counts=[0usize;9];
             for &gold in ids{
                 trail.push(*p.last().unwrap());
                 counts[0]+=1;
                 let mut any=false;
-                for (j,m) in [Prune,Native,Orbit,Shift,Compact].into_iter().enumerate(){
+                for (j,m) in [Prune,Native,Orbit,Shift,More,Recall,Compact].into_iter().enumerate(){
                     if m==Compact&&self.student.is_none(){continue;}
                     let id=self.draft(m,&p,&trail).0;
                     counts[1+j]+=(id==gold) as usize;
                     any|=id==gold;
                 }
-                counts[6]+=any as usize;p.push(gold);
+                counts[8]+=any as usize;p.push(gold);
             }
             log.push_str(name);
             for (j,n) in counts.iter().enumerate(){sums[j]+=n;write!(log,"\t{n}").unwrap();}
             log.push('\n');
         }
-        println!("Same history | n {} Prune {} Native {} Orbit {} Shift {} Compact {} union {}",sums[0],sums[1],sums[2],sums[3],sums[4],if self.student.is_some(){sums[5].to_string()}else{"off".into()},sums[6]);
+        println!("Same history | n {} Prune {} Native {} Orbit {} Shift {} More {} Recall {} Compact {} union {}",sums[0],sums[1],sums[2],sums[3],sums[4],sums[5],sums[6],if self.student.is_some(){sums[7].to_string()}else{"off".into()},sums[8]);
         fs::write(out.join("audit.tsv"),log).unwrap();
     }
 }
 pub fn run(l:&mut Lab,student:Option<&distill::Student>,head:&Head,out:&Path,reps:usize,groups:[&[Case];7],mode:&str,predictors:&[branch::Branch],tables:&model::Address){
- let mut t=Test{student,head,predictors,tables,plan:model::Plan::new(&l.dense),bands:head::Bands::new(&l.bound),samples:Vec::new(),packed:student.map(|x|x.fields.pack19())};
+ let mut t=Test{student,head,predictors,tables,roster:head::Roster::new(head,&l.h,&l.fit.order,predictors[5].vocabulary()),plan:model::Plan::new(&l.dense),bands:head::Bands::new(&l.bound),samples:Vec::new(),packed:student.map(|x|x.fields.pack19())};
  let mut all=vec![(true,f64::INFINITY);MODES.len()];
  for (idx,(name,cases)) in ["warm","cold","novel","extended","holdout","extra","blind"].into_iter().zip(groups).enumerate(){
     let (name,cases)=if mode=="micro"{("micro",&cases[..3])}else{(name,cases)};

@@ -1,0 +1,22 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+15.7.7
+x86_64
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes
+tiny=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+a24c417e38fae05b2d950f115ca191abcb64157e63661ddb4492f9a2e0762871  native/tt20/base.sha256
+ba4e833e1241202d23e44189db01fe922dd20299b63bf1cef1fc5799787b4852  native/tt20/bench.rs
+6f18e62b8419dba2eb7fce1c0314596e14cc54533a641873ced25b605bf53090  native/tt20/main.rs
+67f12b49ac0a9df214c52c138a7e6a20db230fceee6199c6f9a23d55e92f59bb  native/tt20/probe.rs
+58ddfdd8906aadbb903d2eeadcab861e5347434260ce44e48ecbb10c43374378  native/tt20/field/address.rs
+47272bccc09c0c45440e83b18f3ceca83a779aea1d85ce2d40f1554407d18270  native/tt20/field/learner.rs
+f0b8c0348620e799455be2e9580bd5d1f10e6c140a5172a1db0899fef8545704  native/tt20/probe/trace.rs
+717250f0da55d38519f6d4cba431f904afd073d91f6ea36a9e9cad93d5116329  native/tt20/repair/roster.rs
+584b6aa65225fc29d94c239845c91c7246c85d400306d3c7adfe3f7ccc17fcae  scripts/tt20.sh
+threads=4 mode=micro warm_repeats=1
+f44fa27145ea859528c8b6369cd59b5d6bbb3357d332defbb4df51a3c991bb5e  build/tt20/main-f9eb3521fe4ca160820ec30f8612713fc0ec6b19d964d92ca880bcff8d1eb1ef

@@ -60,7 +60,7 @@ pub struct Branch {
     labels: Vec<usize>,
     short: Vec<[(u16, i16); 4]>,
 }
-pub struct Lessons{ data:Vec<(Vec<usize>,usize)>,labels:Vec<usize>,pub tables:model::Address }
+pub struct Lessons{ split:usize,small:usize, data:Vec<(Vec<usize>,usize)>,labels:Vec<usize>,pub tables:model::Address }
 impl Lessons{
     pub fn collect(l:&mut Lab,v:&[&str],cases:&[Case])->Self{
         let mut data = Vec::new();
@@ -68,9 +68,13 @@ impl Lessons{
         let mut index = vec![usize::MAX; 32000];
         let mut starts = 0;
         team::set(true);
-        for intro in ["One day a", "There was a", "A little", "One morning a"] {
+        let mut split=0;
+        let mut small=0;
+        for batch in 0..2{
+        let intros=if batch==0 {["One day a", "There was a", "A little", "One morning a"]} else {["One night a","One cold day a","A happy","One morning my"]};
+        for intro in intros {
             for what in ["boy", "dog", "cat", "bird", "girl", "man", "fish", "friend"] {
-                for end in [
+                let ends=if batch==0 {[
                     "went to",
                     "saw the",
                     "found the",
@@ -79,9 +83,10 @@ impl Lessons{
                     "had a",
                     "went down",
                     "was in",
-                ] {
+                ]}else{["named","had a little","was in a big","and a little","was happy","sat under","went with","saw my"]};
+                for end in ends {
                     let mut p = words(v, &format!("{intro} {what} {end}"));
-                    assert!(cases.iter().all(|c| c.p != p), "TT19 training overlap");
+                    assert!(cases.iter().all(|c| c.p != p), "TT20 training overlap");
                     starts += 1;
                     let mut kv = prefix(&l.dense, &p);
                     for _ in 0..64 {
@@ -100,17 +105,22 @@ impl Lessons{
                 }
             }
         }
+        if batch==0 {split=data.len();small=labels.len();}
+        }
         let mut counts=vec![0usize;32000];
-        for (p,_) in &data{counts[*p.last().unwrap()]+=1;}
+        for (p,_) in &data[..split]{counts[*p.last().unwrap()]+=1;}
         let tables=l.dense.addresses(&counts);
         team::set(false);
         println!("Teacher | {} decisions | {starts} starts | {} labels",data.len(),labels.len());
-        Lessons{data,labels,tables}
+        Lessons{split,small,data,labels,tables}
     }
     pub fn train(&self,mode:usize)->Branch{
-        let labels=self.labels.clone();
-        let data:Vec<_>=self.data.iter().map(|(p,g)|(addressed(p,&self.tables,mode),*g)).collect();
-        assert!(labels.len() <= 1024);
+        let expanded=mode>=4;
+        let mode=mode%4;
+        let labels=if expanded{self.labels.clone()}else{self.labels[..self.small].to_vec()};
+        let n=if expanded{self.data.len()}else{self.split};
+        let data:Vec<_>=self.data[..n].iter().map(|(p,g)|(addressed(p,&self.tables,mode),*g)).collect();
+        assert!(labels.len() <= 2048);
         // Averaged multiclass margin updates. Unobserved output features cost
         // no space during fitting. Compilation keeps K largest signed votes.
         let mut weights = vec![BTreeMap::<usize, (i32, i64)>::new(); B];
@@ -170,6 +180,7 @@ impl Lessons{
     }
 }
 impl Branch{
+    pub fn vocabulary(&self)->&[usize]{&self.labels}
     pub fn size(&self) -> usize {
         self.labels.len()
     }
@@ -188,7 +199,7 @@ fn addressed(p:&[usize],tables:&model::Address,mode:usize)->Features{
 impl Branch{
     pub fn fast<const SHORT: bool>(&self, p:&[usize],tables:&model::Address) -> (usize, i32) {
         use std::arch::x86_64::*;
-        let mut y = [0i32; 1024];
+        let mut y = [0i32; 2048];
         let f=addressed(p,tables,self.mode);
         for j in f {
             if SHORT {

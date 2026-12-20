@@ -36,6 +36,7 @@ mod head {
     include!("../tt11/distill/direct.rs");
     include!("../tt12/head/bands.rs");
     include!("../tt16/decode/rim.rs");
+    include!("repair/roster.rs");
 }
 mod standard {
     include!("../tt04/src/shared.rs");
@@ -441,7 +442,7 @@ fn main() {
     }
     train::reject_overlap(&all, &v);
     let lessons=branch::Lessons::collect(&mut lab,&v,&all);
-    let predictors:Vec<_>=(0..4).map(|i|lessons.train(i)).collect();
+    let predictors:Vec<_>=[0,1,2,3,4,6].into_iter().map(|i|lessons.train(i)).collect();
     fresh.extend(confirm);
     let student=(a[4]=="full").then(||distill::train_more(&mut lab,&head,&v,&all));
     println!("Fit {:.2}s | 4 threads | batch one",start.elapsed().as_secs_f64());

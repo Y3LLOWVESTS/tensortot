@@ -1,0 +1,21 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Distillation | 4096 steps from 64 separate starts | 443 distinct winners | frozen
+TT16 | 300 observed tokens with repeats | 9863168 bytes per field | tail max 24.7091
+Fit 12.34s | 4 threads | batch one
+Compiled head | 1536 rows | empirical cutoff 3.7518
+Compile matrices and search tables 0.052s
+Dense    686.1 tok/s   1.00x Dense   0.47x TeamDense  18/18
+TeamDense   1469.7 tok/s   2.14x Dense   1.00x TeamDense  18/18
+Simd   2925.9 tok/s   4.26x Dense   1.99x TeamDense  18/18
+Orbit 407180.7 tok/s 593.44x Dense 277.04x TeamDense  0/18
+Echo 420700.2 tok/s 613.15x Dense 286.24x TeamDense  0/18
+novel | best matching Simd 3703.3 tok/s | 16/16
+cold | best matching Simd 3642.0 tok/s | 16/16
+extended | best matching Simd 3044.4 tok/s | 48/48
+holdout | best matching Simd 3725.1 tok/s | 16/16
+group	n	orbit	echo	saved	lost	outside	seen_outside	recovered_outside
+warm	768	275	280	18	13	68	15	3
+holdout	1536	579	678	121	22	117	47	20
+88x gate | NOT MET
+All 114 starts matched | Dense TeamDense Simd

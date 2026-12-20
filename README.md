@@ -39,7 +39,7 @@ See the [TT18 timings](evidence/tt18/warm-rates.tsv), [TT18 audit](evidence/tt18
 
 ### Inspect the saved measurements
 
-Use a checkout containing TT21B. Confirm the revision includes `scripts/tt21b.sh` before running the latest experiments. Run the following from a new parent directory if cloning. Researchers with an existing checkout can start at the first Bash command from its root.
+Use a checkout containing TT22. Confirm the revision includes `scripts/tt22.sh` before running the latest experiments. Run the following from a new parent directory if cloning. Researchers with an existing checkout can start at the first Bash command from its root.
 
 ```bash
 git clone https://github.com/Y3LLOWVESTS/tensortot.git
@@ -52,7 +52,7 @@ bash scripts/tt20d-report.sh
 
 The repository check exports HEAD into a temporary directory, compares source paths and contents with the local checkout, and checks the experiment entry points and pinned dependencies. It detects uncommitted source. The report recomputes throughput and agreement from the saved tables. Neither step runs the model. The portable source export omits documentation, evidence, checksums and TSV inputs by design. Use Git for reproduction.
 
-### Requirements for TT18 through TT21B
+### Requirements for TT18 through TT22
 
 - An Intel Mac running x86_64 macOS with AVX2 and FMA. The archived TT19 build used macOS 15.7.7, Rust 1.96.1 and four CPU threads where supported. The runner checks the target features. A native Apple Silicon build is outside this benchmark.
 - Bash, Git, the macOS command line tools, `rustc`, `shasum`, `awk`, `tar` and `curl` for download. Use `xcode-select --install` if the command line tools are missing. Install Rust with rustup if necessary. No GPU, running server, Ollama or separate K8DNZ checkout is needed for these runs.
@@ -69,6 +69,16 @@ printf '%s  %s\n' 6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a
 ```
 
 If the model is already available, skip the download and point `TINY_GGUF` at its absolute path. When the variable is unset, the runner checks `models/` and then `$HOME/Downloads/`. A failed digest check means the file needs to be replaced with the pinned checkpoint.
+
+### TT22 · Paired fields and six-layer timing
+
+[TT22](native/tt22/README.md) screens the feed-forward and attention calculations on small prompt sets. On 39 distinct starts Fine matched all 39 at 3,545 tokens/s, 5.00× Dense and 2.32× TeamDense. Spin produced 4,100 tokens/s with 35 matches. The timing pool includes development prompts and seven historical precision failures. The speed gain in Fine came from the attention implementation. The evolving field that replaced feed-forward projections missed all eight development replies.
+
+```bash
+bash scripts/tt22-report.sh pooled
+bash scripts/tt22.sh stress
+bash scripts/tt22-verify.sh latest stress
+```
 
 ### TT21 focused context experiments
 

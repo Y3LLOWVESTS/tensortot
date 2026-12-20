@@ -1,0 +1,20 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes
+mode=blind model=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+4768c7e046f6600d6c2a84df56c62df81ceef7c8a3925029ab7525be7d29c0f7  native/tt21/base.sha256
+07c28582be0c8d05fefedddf33a0b7c851ba037fc6b3489c2656b2a8d0dc88a5  native/tt21/data.sha256
+22981175261b1441afd20e5841dd4e5cb5dba247d5615d114e1d067112ffd0a9  native/tt22/body.rs
+38bdff14050e9ba81d13158e9f8e8c40c2c68441ccd4e1e104b2575e23c279ed  native/tt22/curvature.rs
+af4c9abfc96cacc489b8e5b6d2bd3c682210e53795de5d9d5761d40a9b22f695  native/tt22/main.rs
+b77149bc7f6fde84341a301ceef0f1b4ff50aebb2539f8ab89aa6733365e8c89  native/tt22/pairs.rs
+91ff2c283191c010670f527469e1beaaf3b53d32f133d4ce96cfd978eea69c04  native/tt22/phase.rs
+bb7b2ee0b6eac5b4db813a047fc3f9b4691e289e8c7d166efed00690a8ea53f5  native/tt22/study.rs
+314c4f8426b299e3876897006fdf88362d4d330fe83190bf6d533bda11401c6c  native/tt22/waves.rs
+6e73d4db7afc30571cc4184362c55dc82c76adfed27c0742603d656235587ca5  scripts/tt22.sh
+8e28f26807664b4a53bef8dcd4f95357057a1a7ef03cbf3940461a28a6424216  scripts/tt21-prepare.sh

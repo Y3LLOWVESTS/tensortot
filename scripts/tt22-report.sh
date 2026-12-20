@@ -2,8 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 case "${1:-saved}" in
-    saved) dirs=(evidence/tt22/{probe,check,refine,curve,confirm,fresh}) ;;
-    probe|check|refine|curve|confirm|fresh) dirs=("$(cat "runs/tt22/$1")") ;;
+    saved) dirs=(evidence/tt22/{probe,check,refine,curve,confirm,fresh,stress}) ;;
+    probe|check|refine|curve|confirm|fresh|stress) dirs=("$(cat "runs/tt22/$1")") ;;
     *) exit 2 ;;
 esac
 for d in "${dirs[@]}"; do

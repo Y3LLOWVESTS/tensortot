@@ -13,7 +13,7 @@ td=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
 [[ -f "$model" && "$(shasum -a 256 < "$model" | cut -d ' ' -f1)" == "$td" ]] || { echo 'Set TINY_GGUF to the pinned stories15M-q4_0.gguf.' >&2; exit 1; }
 shasum -a 256 -qc native/tt21/base.sha256
 mode="${1:-probe}"
-case "$mode" in probe|check|refine|curve|confirm|fresh) ;; *) exit 2 ;; esac
+case "$mode" in probe|check|refine|curve|confirm|fresh|stress) ;; *) exit 2 ;; esac
 mkdir -p runs/tt22 build/tt22
 if [[ ! -f runs/tt21/teacher ]]; then bash scripts/tt21-prepare.sh; fi
 cache="$(cat runs/tt21/teacher)"

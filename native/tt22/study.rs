@@ -235,7 +235,7 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
         &[
             Dense, TeamDense, Simd, Orbit, Flow, Scramble, Two, Joint, Spin, Duet, Triple, Anchor,
         ]
-    } else if matches!(mode, "confirm" | "fresh" | "curve") {
+    } else if matches!(mode, "confirm" | "fresh" | "curve" | "stress") {
         &[
             Dense, TeamDense, Simd, Two, Spin, Fine, Ramp, Bend, Cubic, Safe,
         ]
@@ -247,6 +247,16 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
     };
     for (i, original) in all.iter().enumerate() {
         let take = match mode {
+            "stress" => matches!(
+                original.label.as_str(),
+                "unseen2"
+                    | "novel4"
+                    | "prior-new0"
+                    | "unseen3"
+                    | "prior-extra1"
+                    | "prior-final6"
+                    | "fresh4"
+            ),
             "probe" => i < 3,
             "fresh" => original.set == "fresh",
             "check" | "refine" | "curve" => original.set == "dev",
@@ -259,7 +269,9 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
         let c = Case {
             label: original.label.clone(),
             p: original.p.clone(),
-            limit: if matches!(mode, "confirm" | "fresh") {
+            limit: if mode == "stress" {
+                original.limit
+            } else if matches!(mode, "confirm" | "fresh") {
                 48
             } else {
                 32
@@ -311,7 +323,7 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
                     assert_eq!(a, &b.ids);
                 }
                 trace(l, &c, gold, &maps, &mut metrics, &mut cost);
-                if matches!(mode, "curve" | "confirm" | "fresh") {
+                if matches!(mode, "curve" | "confirm" | "fresh" | "stress") {
                     team::set(true);
                     for (&m, r) in modes.iter().zip(&trials).skip(2) {
                         let mut kv = Cache::new();

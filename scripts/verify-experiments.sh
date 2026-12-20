@@ -27,4 +27,5 @@ bash scripts/tt20d-verify.sh
 bash scripts/tt21-verify.sh
 bash scripts/tt22-verify.sh
 bash scripts/tt23-verify.sh
-echo "TT01-TT23 | $(wc -l < committed | tr -d ' ') source and build files match HEAD | checked archived inputs ${commit:0:12}"
+bash scripts/verify-tt24.sh
+echo "TT01-TT24 | $(wc -l < committed | tr -d ' ') source and build files match HEAD | checked archived inputs ${commit:0:12}"

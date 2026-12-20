@@ -1,0 +1,20 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+TT24 field fit | 32705 teacher decisions | contextual rows 49902
+Dense 672.8 tok/s | budgets 53x 28.046us | 88x 16.891us | 600x 2.477us
+32 configurations | autonomous generation plus separate reference-history audit
+f0-w4-n4-b4-r0 suffix-route | 5675730 tok/s 8436.5x | draft hits 538 cover 831 | 0/15 replies
+f1-w4-n4-b4-r0 subject-route | 5553678 tok/s 8255.1x | draft hits 473 cover 757 | 0/15 replies
+f2-w4-n4-b4-r0 wave-route | 6091073 tok/s 9053.8x | draft hits 470 cover 764 | 0/15 replies
+f3-w4-n4-b4-r0 suffix-blend | 2655250 tok/s 3946.8x | draft hits 535 cover 875 | 0/15 replies
+f4-w4-n4-b4-r0 context-blend | 2251873 tok/s 3347.2x | draft hits 514 cover 900 | 0/15 replies
+f5-w4-n4-b4-r0 phase-blend | 2224229 tok/s 3306.1x | draft hits 502 cover 879 | 0/15 replies
+f6-w4-n4-b4-r0 wide-residual | 1900789 tok/s 2825.4x | draft hits 527 cover 906 | 0/15 replies
+f7-w4-n4-b4-r0 all-fields | 1154992 tok/s 1716.8x | draft hits 520 cover 932 | 0/15 replies
+f0-w32-n4-b4-r200 suffix-route | 1593 tok/s 2.4x | draft hits 538 cover 1126 | 0/15 replies
+f0-w32-n4-b4-r1001 suffix-route | 1240 tok/s 1.8x | draft hits 538 cover 1126 | 15/15 replies
+f4-w32-n4-b4-r1001 context-blend | 1533 tok/s 2.3x | draft hits 516 cover 1156 | 15/15 replies
+f7-w32-n4-b4-r1001 all-fields | 1437 tok/s 2.1x | draft hits 523 cover 1167 | 15/15 replies
+f10-w32-n4-b4-r1001 gradient-readout | 1444 tok/s 2.1x | draft hits 495 cover 1154 | 15/15 replies
+No 53x / 88x / 600x exact stress gate met.
+New trials 32 | search 14.0s

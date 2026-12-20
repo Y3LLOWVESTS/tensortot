@@ -345,3 +345,14 @@ The TT19 full run leaves 1.92 microseconds per token at the 600× goal. Simd spe
 A successful acceleration must improve measured committed-token throughput while preserving the reference token sequence. Improvements in isolated kernels, acceptance rates and raw arithmetic counts remain useful research evidence, with their own measurement boundaries.
 
 TT05 covers six short prompts, 192 reference decisions and three timing rotations per prompt. Its measurements exclude calibration and prompt processing. Results apply to this pinned model and workload. General language quality, larger checkpoints, other hardware and parity with Ollama require independent experiments.
+
+### TT24 — high-range search
+
+The TT24 research engine independently evaluates compact recurrent field
+and residual ranking candidates at 53×, 88× and 600× Dense throughput.
+Run `bash scripts/tt24.sh fast horizon-v1` for the focused screen or
+`bash scripts/tt24.sh exhaustive horizon-v1 28800` for the resumable
+expanded grid. See [TT24 working principles and reproduction](native/tt24/README.md)
+and [first high-range screen](evidence/tt24/fast/summary.txt).
+Its fast candidate rates are **not faithful Dense-equivalent inference**;
+the archived screen produced no complete-match high-range winner.

@@ -1,0 +1,10 @@
+# TT20B experiment · Relative copy actions and near winners
+
+Run `bash scripts/tt20b.sh full` and `bash scripts/tt20b-report.sh latest` under the [TT20 requirements](../../tt20/README.md). Inspect `audit.tsv` for fixed-history counts. Group TSV files record independently generated replies and work counts.
+
+- **Pointer** replaces a teacher label with a backward offset if that label occurs at most 128 times in training and occurs among the last 16 IDs. The nearest occurrence wins. This encoded 1,253 of 32,768 training decisions as copy actions. A predicted offset outside the available history resolves to the last ID. A copy can refer to a rare word that ordinary classification cannot emit.
+- **Near** fits a fixed vocabulary on the same 512 teacher trajectories before touching evaluation outputs. It ranks all distinct rows that won first, then other rows by their smallest deficit to a winner. It samples every second teacher decision with zero-based even index, checks all 16,384 resulting full winners and resolves equal deficits by row index. The training deficits at 1,536, 2,048, 3,072 and 4,096 rows were 1.67, 2.64, 4.30 and 5.87. All four rosters additionally score earlier request IDs that they would otherwise omit. The original [roster code](../../tt20/repair/roster.rs) scores the actual six-layer state.
+- **Cross** accepts Near2048 only if Pointer agrees and the gap between the top two restricted rows is at least 2. Otherwise it repeats the projection with TT12's bounded search. The 8,868 full searches changed 72 choices. Five entire replies still diverged.
+- **Proof** uses Pointer's proposed ID as a candidate for [seeded search](../../tt20/repair/README.md). All six layers and the bounded vocabulary search run every time. The name refers to checking the choice against competing rows. This implementation has empirical Dense equivalence on this benchmark, with no claim of universal numerical identity.
+
+TT20D reuses the ranking code with the stricter teacher and uses a wider vote predictor in place of Pointer.

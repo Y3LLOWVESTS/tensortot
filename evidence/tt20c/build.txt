@@ -1,0 +1,16 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+15.7.7
+x86_64
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes
+tiny=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+0cb69d3ca4cece37afa56dd5414971dc18f3aa2edbd6d380542f91f6cf4910eb  native/tt20c/base.sha256
+6541a33876be7bfc3d4129358aec2b33153b9671e11237211a6a1521a5bb80e9  native/tt20c/diagnose.rs
+b6e0060b93b00db9568783a4b85ba02087f5239fa678a999708ec89ab1f98518  native/tt20c/main.rs
+82f585c6a218ddd7ceead9a2248bd17fc271b4b7d5683332abd7d01e83a28c2a  evidence/tt20b/ids.sha256
+722a16c629d50ecdccff14c3b7de150cdc4d26daddbebea55bed5ca4a4a5f516  scripts/tt20c.sh

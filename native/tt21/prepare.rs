@@ -188,6 +188,8 @@ mod context;
 mod field21;
 #[cfg(tt21)]
 mod screen;
+#[cfg(tt21)]
+mod topics;
 mod fold {
     include!("../tt11/fold/mod.rs");
     include!("../tt12/field/residual.rs");
@@ -445,6 +447,47 @@ fn main() {
             set: c.set,
         });
     }
+    // Minimal pairs used only in the first-decision intervention.
+    let mut paired = Vec::new();
+    for (i, tail) in [
+        "went to the river and saw a bird",
+        "sat under the tree with a little dog",
+        "went to the river with the red ball",
+        "had a little dog and a black cat",
+        "went to the house and saw a friend",
+        "was happy with a fish in the water",
+        "had a red ball and a green boat",
+        "saw a white cat by the little house",
+    ]
+    .iter()
+    .enumerate()
+    {
+        for subject in ["boy", "girl"] {
+            let mut p = words(&v, &format!("A little {subject} {tail}"));
+            assert_eq!(v[29889], ".");
+            p.push(29889);
+            assert!(p.len() >= 13 && all.iter().all(|c| c.p != p));
+            paired.push(Case {
+                label: format!("pair-{i}-{subject}"),
+                p,
+                limit: 1,
+                set: "paired",
+            });
+        }
+    }
+    for pair in paired.chunks_exact(2) {
+        assert_eq!(&pair[0].p[4..], &pair[1].p[4..]);
+        assert_ne!(pair[0].p[3], pair[1].p[3]);
+    }
+    let count = all.len();
+    for c in &paired {
+        all.push(Case {
+            label: c.label.clone(),
+            p: c.p.clone(),
+            set: c.set,
+            limit: c.limit,
+        });
+    }
     train::reject_overlap(&all, &v);
     let dense = Fused::new(&m);
     let mut panels = Fused::new(&m);
@@ -480,7 +523,7 @@ fn main() {
         bound,
     };
     fresh.extend(confirm);
-    assert_eq!(all.len(), 152);
+    assert_eq!(count, 152);
     let sets: [&[Case]; 9] = [
         &cases, &fresh, &novel, &more, &hold, &new_cases, &blind, &unseen, &test,
     ];
@@ -507,7 +550,7 @@ fn main() {
             fs::read_to_string(cache.join("prompts.tsv")).unwrap(),
             prompts
         );
-        screen::run(&mut lab, &head, &all, sets, cache, out, &a[4]);
+        screen::run(&mut lab, &head, &v, &paired, &all, sets, cache, out, &a[4]);
         return;
     }
     fs::write(out.join("prompts.tsv"), prompts).unwrap();

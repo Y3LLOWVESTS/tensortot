@@ -1,5 +1,6 @@
 use super::*;
 use crate::field21::{Carry, Field, Motion};
+use crate::topics::Topics;
 use context::Memory;
 use std::hint::black_box;
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
@@ -16,6 +17,11 @@ enum Mode {
     Decay,
     Spin,
     Mix,
+    Gate,
+    Dual,
+    Topic,
+    Link,
+    Broad,
 }
 use Mode::*;
 
@@ -23,13 +29,17 @@ struct Draft<'a> {
     recall: &'a branch::Branch,
     tables: &'a model::Address,
     memory: &'a Memory,
+    topics: &'a Topics,
     decay: &'a Field,
     spin: &'a Field,
+    gate: &'a Field,
 }
 #[derive(Default)]
 struct History {
     suffix: usize,
+    anchor: usize,
     carry: Carry,
+    other: Carry,
     tokens: Vec<usize>,
 }
 impl Draft<'_> {
@@ -37,8 +47,17 @@ impl Draft<'_> {
         if !matches!(m, Recall | Wide) {
             h.suffix = self.memory.update(h.suffix, t);
         }
+        if matches!(m, Topic | Link) {
+            self.topics.remember(&mut h.anchor, t, h.tokens.len());
+        }
         match m {
             Decay => self.decay.advance(&mut h.carry, t),
+            Gate | Dual | Link | Broad => {
+                self.gate.advance(&mut h.carry, t);
+                if m == Dual {
+                    self.decay.advance(&mut h.other, t);
+                }
+            }
             Spin | Mix => self.spin.advance(&mut h.carry, t),
             _ => {}
         }
@@ -58,12 +77,42 @@ impl Draft<'_> {
         match m {
             Recall => self.recall.fast::<true>(&h.tokens, self.tables).0,
             Wide => self.recall.fast::<false>(&h.tokens, self.tables).0,
-            Decay | Spin | Mix => {
-                let model = if m == Decay { self.decay } else { self.spin };
+            Topic | Link | Broad => {
+                let rows = self.topics.entries(h.anchor, &h.tokens);
+                if rows.is_empty() {
+                    return self.memory.scores(h.suffix, 4)[0].0;
+                }
+                if m == Topic {
+                    return rows[0].0;
+                }
+                let mut winner = rows[0].0;
+                let mut best = f32::NEG_INFINITY;
+                for &(id, bias) in rows {
+                    let score = bias + self.gate.adjustment(&h.carry, id);
+                    if score > best {
+                        best = score;
+                        winner = id;
+                    }
+                }
+                winner
+            }
+            Decay | Spin | Mix | Gate | Dual => {
+                let model = if m == Decay {
+                    self.decay
+                } else if matches!(m, Gate | Dual) {
+                    self.gate
+                } else {
+                    self.spin
+                };
                 let mut peak = f32::NEG_INFINITY;
                 let mut token = 0;
                 for &(id, n) in self.memory.scores(h.suffix, 1) {
                     let mut score = ((n + 1) as f32).ln() + model.adjustment(&h.carry, id);
+                    if m == Dual {
+                        score += 0.5
+                            * (self.decay.adjustment(&h.other, id)
+                                - model.adjustment(&h.carry, id));
+                    }
                     if m == Mix {
                         let k = self
                             .memory
@@ -149,6 +198,8 @@ fn original(
 pub fn run(
     l: &mut Lab,
     head: &Head,
+    v: &[&str],
+    paired: &[Case],
     all: &[Case],
     sets: [&[Case]; 9],
     cache: &Path,
@@ -161,7 +212,11 @@ pub fn run(
     let memory = Memory::fit(&samples);
     let decay = Field::train(&samples, &memory, Motion::Decay);
     let spin = Field::train(&samples, &memory, Motion::Orbit);
+    let gate = Field::train(&samples, &memory, Motion::Gate);
+    let topics = Topics::fit(&samples, v);
     let draft = Draft {
+        topics: &topics,
+        gate: &gate,
         decay: &decay,
         spin: &spin,
         recall: &recall,
@@ -172,6 +227,7 @@ pub fn run(
     let mut bands = head::Bands::new(&l.bound);
     let (cases, limit) = match mode {
         "probe" => (&sets[0][..3], 32),
+        "pairs" => (paired, 1),
         "dev" => (sets[7], 32),
         "test" => (sets[8], 48),
         _ => unreachable!(),
@@ -183,8 +239,10 @@ pub fn run(
     );
     let mut results=String::from("case\tmode\treps\tns\toutput\tmatch\tfirst\tdecisions\thit\tfixed\tbroke\tbase_first_fixed\tprefix\n");
     let mut raw = String::new();
+    let mut audit=String::from("case\tsteps\tinside16\tfirst_absent\tgate_hits\tlast8_hits\tolder_helped\tolder_hurt\tinside64\tinside_topic\n");
     let modes = [
-        Dense, TeamDense, Simd, Recall, Wide, Last, Pair, Four, Eight, Decay, Spin, Mix,
+        Dense, TeamDense, Simd, Recall, Wide, Last, Pair, Four, Eight, Decay, Spin, Mix, Gate,
+        Dual, Topic, Link, Broad,
     ];
     for (i, case) in cases.iter().enumerate() {
         let c = Case {
@@ -212,6 +270,46 @@ pub fn run(
         }
         let truth = &bench[0].2;
         assert_eq!(truth, &bench[1].2);
+        let mut h = draft.init(&c, Gate);
+        let mut inside = 0;
+        let mut broad = 0;
+        let mut local = 0;
+        let mut anchor = 0;
+        for (pos, &id) in c.p.iter().enumerate() {
+            topics.remember(&mut anchor, id, pos);
+        }
+        let mut absent = 0;
+        let mut gate_hits = 0;
+        let mut truncated_hits = 0;
+        let mut helped = 0;
+        let mut hurt = 0;
+        for (idx, &target) in truth.iter().enumerate() {
+            broad += usize::from(topics.entries(0, &h.tokens).iter().any(|e| e.0 == target));
+            local += usize::from(
+                topics
+                    .entries(anchor, &h.tokens)
+                    .iter()
+                    .any(|e| e.0 == target),
+            );
+            topics.remember(&mut anchor, target, h.tokens.len());
+            let covered = memory.scores(h.suffix, 1).iter().any(|e| e.0 == target);
+            inside += usize::from(covered);
+            if !covered && absent == 0 {
+                absent = idx + 1;
+            }
+            let mut recent = History::default();
+            for &id in &h.tokens[h.tokens.len().saturating_sub(8)..] {
+                draft.push(&mut recent, Gate, id);
+            }
+            let full = draft.next(&h, Gate) == target;
+            let short = draft.next(&recent, Gate) == target;
+            gate_hits += usize::from(full);
+            truncated_hits += usize::from(short);
+            helped += usize::from(full && !short);
+            hurt += usize::from(short && !full);
+            draft.push(&mut h, Gate, target);
+        }
+        writeln!(audit,"{}\t{}\t{inside}\t{absent}\t{gate_hits}\t{truncated_hits}\t{helped}\t{hurt}\t{broad}\t{local}",c.label,truth.len()).unwrap();
         let mut base = draft.init(&c, Recall);
         let baseline: Vec<_> = truth
             .iter()
@@ -258,6 +356,7 @@ pub fn run(
             writeln!(raw, "{}\t{m:?}\t{:?}\t{}\t{ids:?}", c.label, c.p, c.limit).unwrap();
         }
     }
+    fs::write(out.join("coverage.tsv"), audit).unwrap();
     fs::write(out.join("trials.tsv"), results).unwrap();
     fs::write(out.join("output.ids"), raw).unwrap();
 }

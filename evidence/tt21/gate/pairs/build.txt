@@ -1,0 +1,20 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes --cfg tt21
+mode=pairs model=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+4768c7e046f6600d6c2a84df56c62df81ceef7c8a3925029ab7525be7d29c0f7  native/tt21/base.sha256
+07c28582be0c8d05fefedddf33a0b7c851ba037fc6b3489c2656b2a8d0dc88a5  native/tt21/data.sha256
+ce5c539814b17d4d303191e77f98b1f30b3369e6be7a4d830b691f1b459e381c  native/tt21/cached.rs
+c2247e547eb535f60b3f7958658e445ab6d036832dfa7723b3f74bc9cda680d8  native/tt21/context.rs
+9a92e2b5653a84c5fc3f79dea9fcc02c930e6495dc80358d06bf4c5023d49481  native/tt21/field21.rs
+7e018a0ecb47f1b15550b66cd1e11919969b8f358e0f5a97ca7cef6dfcf56685  native/tt21/prepare.rs
+4347a34fdbc6fa023b9adf662012520c9427f2731dfb21f620f03e8a6d2e5a7c  native/tt21/screen.rs
+fa52e89bfbd8766d7ab134e8dea54a37b1abdc8b3c7a127806d69a5acaa98b66  native/tt21/teacher.rs
+e5769d96ab88b40f922b78f88b944337ccc96e3bc49e24568743dcfded3c9a8e  native/tt21/topics.rs
+b9a346ec61cdbe118051c6b323a356400283c111020e674b7fb0f0f6179afede  scripts/tt21.sh
+8e28f26807664b4a53bef8dcd4f95357057a1a7ef03cbf3940461a28a6424216  scripts/tt21-prepare.sh

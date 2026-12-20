@@ -10,6 +10,7 @@ type Row = [f32; N];
 pub enum Motion {
     Decay,
     Orbit,
+    Gate,
 }
 #[derive(Clone)]
 struct Weights {
@@ -47,6 +48,7 @@ pub struct Field {
     weights: Vec<Token>,
     even: Row,
     odd: Row,
+    retain: Option<Vec<Weights>>,
 }
 #[derive(Clone)]
 pub struct Carry {
@@ -99,7 +101,7 @@ impl Field {
             let step = angle(1).wrapping_sub(angle(0));
             let phase = match motion {
                 Motion::Decay => 0,
-                Motion::Orbit => step
+                Motion::Orbit | Motion::Gate => step
                     .wrapping_mul([0, 1, 2, 4, 8, 16, 25, 36][p / 4])
                     .wrapping_add(if p >= 4 { 2 * U } else { 0 }),
             };
@@ -109,26 +111,41 @@ impl Field {
             } else {
                 (side(phase), side(phase.wrapping_sub(H / 2)))
             };
-            let f = decay / (x * x + y * y).sqrt();
+            let f = (if matches!(motion, Motion::Gate) {
+                1.0
+            } else {
+                decay
+            }) / (x * x + y * y).sqrt();
             even[2 * p] = x * f;
             even[2 * p + 1] = x * f;
             odd[2 * p] = -y * f;
             odd[2 * p + 1] = y * f;
         }
+        let retain = matches!(motion, Motion::Gate).then(|| {
+            vec![
+                Weights {
+                    v: std::array::from_fn(|i| [0.15, 0.61, 0.88, 0.975][(i / 2) % 4]),
+                    acc: [0.03; N]
+                };
+                n
+            ]
+        });
         Self {
             slot: slots,
             weights,
             even,
             odd,
+            retain,
         }
     }
     #[inline]
     pub fn advance(&self, h: &mut Carry, t: usize) {
         let w = &self.weights[self.slot[t]];
         let mut next = [0.; N];
+        let retention = self.retain.as_ref().map(|a| &a[self.slot[t]].v);
         for i in 0..N {
             let r = self.even[i] * h.prior[i] + self.odd[i] * h.prior[i ^ 1];
-            next[i] = w.write.v[i] + r;
+            next[i] = w.write.v[i] + r * retention.map_or(1., |a| a[i]);
             h.feature[i] = w.read.v[i] * r;
         }
         h.prior = next;
@@ -223,10 +240,25 @@ impl Field {
                     let w = &mut model.weights[model.slot[rows[j].0]];
                     let mut d_read = [0.; N];
                     let mut through = [0.; N];
+                    let mut d_keep = [0.; N];
+                    let keep = model.retain.as_mut().map(|a| &mut a[model.slot[rows[j].0]]);
                     for i in 0..N {
-                        let r = saved[j].prior[i] - w.write.v[i];
+                        let r = if j == 0 {
+                            0.
+                        } else {
+                            model.even[i] * saved[j - 1].prior[i]
+                                + model.odd[i] * saved[j - 1].prior[i ^ 1]
+                        };
                         d_read[i] = grad[j][i] * r;
-                        through[i] = future[i] + grad[j][i] * w.read.v[i];
+                        d_keep[i] = future[i] * r;
+                        through[i] = future[i] * keep.as_ref().map_or(1., |a| a.v[i])
+                            + grad[j][i] * w.read.v[i];
+                    }
+                    if let Some(k) = keep {
+                        k.update(&d_keep, 1., eta);
+                        for val in &mut k.v {
+                            *val = val.clamp(0., 0.997);
+                        }
                     }
                     w.read.update(&d_read, 1., eta);
                     w.write.update(&future, 1., eta);

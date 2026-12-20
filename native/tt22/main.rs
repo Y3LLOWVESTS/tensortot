@@ -195,6 +195,28 @@ fn main() {
             set: "fresh",
         });
     }
+    for (i, text) in [
+        "My little dog saw the sun",
+        "One cold morning the water was",
+        "There was a little bird and my",
+        "My friend had a cat named",
+        "A man and a girl sat on",
+        "The bird was very happy and",
+        "One day my little fish went",
+        "The red sun was hot and the",
+    ]
+    .iter()
+    .enumerate()
+    {
+        let p = words(&v, text);
+        assert!(all.iter().all(|c| c.p != p));
+        all.push(Case {
+            label: format!("ridge-{i}"),
+            p,
+            limit: 64,
+            set: "blind",
+        });
+    }
     let start = Instant::now();
     train::reject_overlap(&all, &v);
     let dense = Fused::new(&m);

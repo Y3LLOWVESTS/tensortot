@@ -27,6 +27,12 @@ pub enum Mode {
     Cubic,
     Fine,
     Safe,
+    Q2,
+    O2,
+    G2,
+    D2,
+    Att2,
+    Ffn2,
 }
 use Mode::*;
 fn fit(l: &Lab, cache: &Path, all: &[Case]) -> Vec<Map> {
@@ -231,7 +237,11 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
     let mut cost = [0; 6];
     let mut steps = 0;
     let mut metrics = std::array::from_fn(|_| Metrics::default());
-    let modes: &[Mode] = if mode == "refine" {
+    let modes: &[Mode] = if matches!(mode, "isolate" | "blind") {
+        &[
+            Dense, TeamDense, Simd, Fine, Spin, Q2, O2, G2, D2, Att2, Ffn2,
+        ]
+    } else if mode == "refine" {
         &[
             Dense, TeamDense, Simd, Orbit, Flow, Scramble, Two, Joint, Spin, Duet, Triple, Anchor,
         ]
@@ -247,7 +257,8 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
     };
     for (i, original) in all.iter().enumerate() {
         let take = match mode {
-            "stress" => matches!(
+            "blind" => original.set == "blind",
+            "stress" | "isolate" => matches!(
                 original.label.as_str(),
                 "unseen2"
                     | "novel4"
@@ -269,7 +280,7 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
         let c = Case {
             label: original.label.clone(),
             p: original.p.clone(),
-            limit: if mode == "stress" {
+            limit: if matches!(mode, "stress" | "isolate" | "blind") {
                 original.limit
             } else if matches!(mode, "confirm" | "fresh") {
                 48
@@ -323,7 +334,10 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
                     assert_eq!(a, &b.ids);
                 }
                 trace(l, &c, gold, &maps, &mut metrics, &mut cost);
-                if matches!(mode, "curve" | "confirm" | "fresh" | "stress") {
+                if matches!(
+                    mode,
+                    "curve" | "confirm" | "fresh" | "stress" | "isolate" | "blind"
+                ) {
                     team::set(true);
                     for (&m, r) in modes.iter().zip(&trials).skip(2) {
                         let mut kv = Cache::new();

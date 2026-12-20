@@ -34,7 +34,20 @@ impl Fused<'_> {
             let paired = matches!(mode, Joint | Duet | Anchor | Triple);
             let spin = matches!(
                 mode,
-                Spin | Duet | Anchor | Triple | Ramp | Bend | Cubic | Fine | Safe
+                Spin | Duet
+                    | Anchor
+                    | Triple
+                    | Ramp
+                    | Bend
+                    | Cubic
+                    | Fine
+                    | Safe
+                    | Q2
+                    | O2
+                    | G2
+                    | D2
+                    | Att2
+                    | Ffn2
             );
             let qkv = if let (0, Some((_, p))) = (l, entry) {
                 *p
@@ -43,7 +56,7 @@ impl Fused<'_> {
                 match mode {
                     Anchor if l < 3 => tandem::<3, { 3 * D }>(&layer.q, &u),
                     Byte => tandem::<1, { 3 * D }>(&layer.q, &u),
-                    Two | Joint | Spin | Duet | Anchor | Ramp | Bend | Cubic => {
+                    Two | Joint | Spin | Duet | Anchor | Ramp | Bend | Cubic | Q2 | Att2 => {
                         tandem::<2, { 3 * D }>(&layer.q, &u)
                     }
                     _ => tandem::<3, { 3 * D }>(&layer.q, &u),
@@ -104,7 +117,7 @@ impl Fused<'_> {
 
             let a = match mode {
                 Byte => tandem::<1, D>(&layer.o, &tmp[..D]),
-                Two | Joint | Spin | Duet | Anchor | Ramp | Bend | Cubic => {
+                Two | Joint | Spin | Duet | Anchor | Ramp | Bend | Cubic | O2 | Att2 => {
                     tandem::<2, D>(&layer.o, &tmp[..D])
                 }
                 _ => tandem::<3, D>(&layer.o, &tmp[..D]),
@@ -138,7 +151,7 @@ impl Fused<'_> {
                 } else {
                     let g = if mode == Byte {
                         tandem::<1, { 2 * F }>(&layer.gate, &u)
-                    } else if second {
+                    } else if second || matches!(mode, G2 | Ffn2) {
                         tandem::<2, { 2 * F }>(&layer.gate, &u)
                     } else {
                         tandem::<3, { 2 * F }>(&layer.gate, &u)
@@ -154,7 +167,7 @@ impl Fused<'_> {
                 lap(4);
                 if mode == Byte {
                     tandem::<1, D>(&layer.down, &hidden)
-                } else if second {
+                } else if second || matches!(mode, D2 | Ffn2) {
                     tandem::<2, D>(&layer.down, &hidden)
                 } else {
                     tandem::<3, D>(&layer.down, &hidden)

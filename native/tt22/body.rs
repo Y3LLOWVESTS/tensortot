@@ -31,26 +31,33 @@ impl Fused<'_> {
         }
         for (l, layer) in self.0.layers.iter().enumerate() {
             let b = l * MAX;
+            let paired = matches!(mode, Joint | Duet | Anchor | Triple);
+            let spin = matches!(mode, Spin | Duet | Anchor | Triple);
             let qkv = if let (0, Some((_, p))) = (l, entry) {
                 *p
             } else {
                 let u = norm(&x, &layer.an);
                 match mode {
+                    Anchor if l < 3 => tandem::<3, { 3 * D }>(&layer.q, &u),
                     Byte => tandem::<1, { 3 * D }>(&layer.q, &u),
-                    Two => tandem::<2, { 3 * D }>(&layer.q, &u),
+                    Two | Joint | Spin | Duet | Anchor => tandem::<2, { 3 * D }>(&layer.q, &u),
                     _ => tandem::<3, { 3 * D }>(&layer.q, &u),
                 }
             };
             lap(0);
             let mut q: State = qkv[..D].try_into().unwrap();
             let mut key: State = qkv[D..D * 2].try_into().unwrap();
-            for v in [&mut q, &mut key] {
-                for (j, z) in v
-                    .chunks_exact_mut(H)
-                    .flat_map(|a| a.chunks_exact_mut(2).enumerate())
-                {
-                    let (s, c) = self.0.rot[t][j];
-                    (z[0], z[1]) = (z[0] * c - z[1] * s, z[0] * s + z[1] * c);
+            if spin {
+                rotary(&mut q, &mut key, &self.0.rot[t]);
+            } else {
+                for v in [&mut q, &mut key] {
+                    for (j, z) in v
+                        .chunks_exact_mut(H)
+                        .flat_map(|a| a.chunks_exact_mut(2).enumerate())
+                    {
+                        let (s, c) = self.0.rot[t][j];
+                        (z[0], z[1]) = (z[0] * c - z[1] * s, z[0] * s + z[1] * c);
+                    }
                 }
             }
             kv.key[b + t] = key;
@@ -58,14 +65,22 @@ impl Fused<'_> {
             let mut tmp = [0.; 8 * H];
             if t < 15 {
                 for (i, h) in tmp[..D].chunks_exact_mut(H).enumerate() {
-                    attend::<false>(&q, kv, b, t, tiles, i, h);
+                    if spin {
+                        lanes(&q, kv, b, t, i, h);
+                    } else {
+                        attend::<false>(&q, kv, b, t, tiles, i, h);
+                    }
                 }
             } else {
                 crate::split(&mut tmp, |start, part| {
                     for (j, h) in part.chunks_exact_mut(H).enumerate() {
                         let i = start / H + j;
                         if i < 6 {
-                            attend::<false>(&q, kv, b, t, tiles, i, h);
+                            if spin {
+                                lanes(&q, kv, b, t, i, h);
+                            } else {
+                                attend::<false>(&q, kv, b, t, tiles, i, h);
+                            }
                         }
                     }
                 });
@@ -74,7 +89,7 @@ impl Fused<'_> {
 
             let a = match mode {
                 Byte => tandem::<1, D>(&layer.o, &tmp[..D]),
-                Two => tandem::<2, D>(&layer.o, &tmp[..D]),
+                Two | Joint | Spin | Duet | Anchor => tandem::<2, D>(&layer.o, &tmp[..D]),
                 _ => tandem::<3, D>(&layer.o, &tmp[..D]),
             };
             for i in 0..D {
@@ -83,6 +98,7 @@ impl Fused<'_> {
             lap(2);
             let u = norm(&x, &layer.fnorm);
             let predicted = match mode {
+                Flow | Scramble => Some(fields[l].live(mode, &u, &mut memory.prev[l], t)),
                 Orbit | Shuffled | Linear => Some(fields[l].estimate(mode, &u)),
                 LastWave if l == 5 => Some(fields[l].estimate(Orbit, &u)),
                 Replay | Slope => memory.predict(l, tok, &u, mode),
@@ -92,16 +108,25 @@ impl Fused<'_> {
                 lap(3);
                 y
             } else {
-                let second = matches!(mode, Two | Feed) || (mode == Late && l >= 3);
-                let g = if mode == Byte {
-                    tandem::<1, { 2 * F }>(&layer.gate, &u)
-                } else if second {
-                    tandem::<2, { 2 * F }>(&layer.gate, &u)
+                let second = matches!(mode, Two | Feed | Spin | Joint | Duet | Anchor)
+                    || (mode == Late && l >= 3);
+                let hidden = if paired {
+                    if second {
+                        paired_gate::<2>(&layer.gate, &u)
+                    } else {
+                        paired_gate::<3>(&layer.gate, &u)
+                    }
                 } else {
-                    tandem::<3, { 2 * F }>(&layer.gate, &u)
+                    let g = if mode == Byte {
+                        tandem::<1, { 2 * F }>(&layer.gate, &u)
+                    } else if second {
+                        tandem::<2, { 2 * F }>(&layer.gate, &u)
+                    } else {
+                        tandem::<3, { 2 * F }>(&layer.gate, &u)
+                    };
+                    lap(3);
+                    activate(&g)
                 };
-                lap(3);
-                let hidden = activate(&g);
                 lap(4);
                 if mode == Byte {
                     tandem::<1, D>(&layer.down, &hidden)

@@ -1,0 +1,7 @@
+component	steps	ns
+qkv	342	10776000
+attention	342	11550712
+output	342	5716128
+gate_up	342	19608452
+activation	342	2017546
+down	342	14932391

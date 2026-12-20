@@ -15,10 +15,17 @@ pub enum Mode {
     Two,
     Feed,
     Late,
+    Flow,
+    Scramble,
+    Joint,
+    Spin,
+    Duet,
+    Triple,
+    Anchor,
 }
 use Mode::*;
 fn fit(l: &Lab, cache: &Path, all: &[Case]) -> Vec<Map> {
-    let mut data: [Vec<(State, State)>; 6] = std::array::from_fn(|_| Vec::new());
+    let mut data: [Vec<(State, State, State, usize)>; 6] = std::array::from_fn(|_| Vec::new());
     let raw = fs::read_to_string(cache.join("teacher.tsv")).unwrap();
     team::set(true);
     for line in raw.lines().step_by(16) {
@@ -31,6 +38,7 @@ fn fit(l: &Lab, cache: &Path, all: &[Case]) -> Vec<Map> {
             .collect();
         let mut k = Cache::new();
         let mut h = History::default();
+        let mut previous = [[0.; 288]; 6];
         for &id in &p[..p.len() - 1] {
             l.panels.evolve::<false>(
                 id,
@@ -41,11 +49,12 @@ fn fit(l: &Lab, cache: &Path, all: &[Case]) -> Vec<Map> {
                 &[],
                 &mut h,
                 &mut [0; 6],
-                |_, _, _| {},
+                |j, x, _| previous[j] = *x,
             );
         }
         for step in seq.take(20) {
             assert!(all.iter().all(|c| !p.starts_with(&c.p)));
+            let tick = p.len() - 1;
             l.panels.evolve::<false>(
                 *p.last().unwrap(),
                 &mut k,
@@ -55,7 +64,10 @@ fn fit(l: &Lab, cache: &Path, all: &[Case]) -> Vec<Map> {
                 &[],
                 &mut h,
                 &mut [0; 6],
-                |j, x, y| data[j].push((*x, *y)),
+                |j, x, y| {
+                    data[j].push((*x, *y, previous[j], tick));
+                    previous[j] = *x;
+                },
             );
             p.push(step.split(',').next().unwrap().parse().unwrap());
         }
@@ -136,7 +148,7 @@ fn squared(x: &State, y: &State) -> f64 {
 #[derive(Default)]
 struct Metrics {
     power: f64,
-    error: [f64; 4],
+    error: [f64; 6],
     same_power: f64,
     same_error: f64,
     repeated: usize,
@@ -152,9 +164,10 @@ fn trace(
     let mut kv = Cache::new();
     let mut mem = History::default();
     let mut prev = [[0.; 288]; 6];
+    let mut last = [[[0.; 288]; 6]; 2];
     let mut repeated = std::collections::BTreeMap::new();
     team::set(true);
-    for &t in c.p.iter().chain(ids.iter().take(ids.len() - 1)) {
+    for (tick, &t) in c.p.iter().chain(ids.iter().take(ids.len() - 1)).enumerate() {
         l.panels.evolve::<false>(
             t,
             &mut kv,
@@ -172,6 +185,9 @@ fn trace(
                 prev[j] = *y;
                 for (i, mode) in [Orbit, Shuffled, Linear].into_iter().enumerate() {
                     d.error[i + 1] += squared(y, &maps[j].estimate(mode, x));
+                }
+                for (i, m) in [Flow, Scramble].into_iter().enumerate() {
+                    d.error[i + 4] += squared(y, &maps[j].live(m, x, &mut last[i][j], tick));
                 }
                 if let Some(last) = repeated.insert((t, j), *y) {
                     d.same_power += power;
@@ -208,14 +224,23 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
     let mut cost = [0; 6];
     let mut steps = 0;
     let mut metrics = std::array::from_fn(|_| Metrics::default());
-    let modes: &[Mode] = &[
-        Dense, TeamDense, Simd, Replay, Slope, Orbit, Shuffled, Linear, LastWave, Byte, Two, Feed,
-        Late,
-    ];
+    let modes: &[Mode] = if matches!(mode, "refine" | "confirm") {
+        &[
+            Dense, TeamDense, Simd, Orbit, Flow, Scramble, Two, Joint, Spin, Duet, Triple, Anchor,
+        ]
+    } else if mode == "fresh" {
+        &[Dense, TeamDense, Simd, Two, Duet, Triple, Anchor]
+    } else {
+        &[
+            Dense, TeamDense, Simd, Replay, Slope, Orbit, Shuffled, Linear, LastWave, Byte, Two,
+            Feed, Late,
+        ]
+    };
     for (i, original) in all.iter().enumerate() {
         let take = match mode {
             "probe" => i < 3,
-            "check" => original.set == "dev",
+            "fresh" => original.set == "fresh",
+            "check" | "refine" => original.set == "dev",
             "confirm" => original.set == "test",
             _ => false,
         };
@@ -225,7 +250,11 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
         let c = Case {
             label: original.label.clone(),
             p: original.p.clone(),
-            limit: if mode == "confirm" { 48 } else { 32 },
+            limit: if matches!(mode, "confirm" | "fresh") {
+                48
+            } else {
+                32
+            },
             set: original.set,
         };
         let mut prior = Vec::new();
@@ -277,8 +306,9 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
             }
         }
     }
-    let mut audit =
-        String::from("layer\tsteps\tprevious\torbit\tshuffle\tlinear\trepeats\tsame_id\n");
+    let mut audit = String::from(
+        "layer\tsteps\tprevious\torbit\tshuffle\tlinear\tflow\tscramble\trepeats\tsame_id\n",
+    );
     for (i, d) in metrics.iter().enumerate() {
         write!(audit, "{}\t{}", i + 1, steps).unwrap();
         for e in d.error {

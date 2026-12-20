@@ -23,6 +23,7 @@ mod model {
     include!("../tt15/body/vector.rs");
     include!("../tt15/body/step.rs");
     include!("body.rs");
+    include!("pairs.rs");
     include!("../tt18/relay/cache.rs");
     include!("../tt20/field/address.rs");
 }
@@ -121,10 +122,12 @@ struct Lab<'a> {
     tiles: model::Stripes,
     bound: head::Envelope,
 }
+mod curvature;
 #[path = "../tt16/field/fit.rs"]
 mod distill;
 #[path = "../tt16/field/mod.rs"]
 mod field;
+mod phase;
 mod study;
 mod waves;
 mod fold {
@@ -149,7 +152,7 @@ fn main() {
     let raw = fs::read(&a[1]).unwrap();
     let v = model::vocab(&raw);
     let cache = Path::new(&a[3]);
-    let all: Vec<Case> = fs::read_to_string(cache.join("prompts.tsv"))
+    let mut all: Vec<Case> = fs::read_to_string(cache.join("prompts.tsv"))
         .unwrap()
         .lines()
         .map(|line| {
@@ -167,6 +170,30 @@ fn main() {
         })
         .collect();
     assert_eq!(all.len(), 152);
+    phase::check();
+    curvature::audit(&m, out);
+    for (i, text) in [
+        "The little fish saw a big red",
+        "My friend went to the water",
+        "A bird sat on my little",
+        "The boy had a friend named",
+        "The little cat went with the",
+        "The big dog and the girl went",
+        "My little friend found a small",
+        "A girl saw the sun and",
+    ]
+    .iter()
+    .enumerate()
+    {
+        let p = words(&v, text);
+        assert!(all.iter().all(|c| c.p != p));
+        all.push(Case {
+            label: format!("wave-{i}"),
+            p,
+            limit: 48,
+            set: "fresh",
+        });
+    }
     let start = Instant::now();
     train::reject_overlap(&all, &v);
     let dense = Fused::new(&m);

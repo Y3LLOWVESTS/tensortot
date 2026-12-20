@@ -55,71 +55,120 @@ struct Votes {
     score: [i16; K],
 }
 pub struct Branch {
-    mode:usize,
+    mode: usize,
     votes: Vec<Votes>,
     labels: Vec<usize>,
     short: Vec<[(u16, i16); 4]>,
 }
-pub struct Lessons{ split:usize,small:usize, data:Vec<(Vec<usize>,usize)>,labels:Vec<usize>,pub tables:model::Address }
-impl Lessons{
-    pub fn collect(l:&mut Lab,v:&[&str],cases:&[Case])->Self{
+pub struct Lessons {
+    split: usize,
+    small: usize,
+    data: Vec<(Vec<usize>, usize)>,
+    labels: Vec<usize>,
+    pub tables: model::Address,
+}
+impl Lessons {
+    pub fn collect(l: &mut Lab, v: &[&str], cases: &[Case]) -> Self {
         let mut data = Vec::new();
         let mut labels = Vec::new();
         let mut index = vec![usize::MAX; 32000];
         let mut starts = 0;
         team::set(true);
-        let mut split=0;
-        let mut small=0;
-        for batch in 0..2{
-        let intros=if batch==0 {["One day a", "There was a", "A little", "One morning a"]} else {["One night a","One cold day a","A happy","One morning my"]};
-        for intro in intros {
-            for what in ["boy", "dog", "cat", "bird", "girl", "man", "fish", "friend"] {
-                let ends=if batch==0 {[
-                    "went to",
-                    "saw the",
-                    "found the",
-                    "sat on",
-                    "was very",
-                    "had a",
-                    "went down",
-                    "was in",
-                ]}else{["named","had a little","was in a big","and a little","was happy","sat under","went with","saw my"]};
-                for end in ends {
-                    let mut p = words(v, &format!("{intro} {what} {end}"));
-                    assert!(cases.iter().all(|c| c.p != p), "TT20 training overlap");
-                    starts += 1;
-                    let mut kv = prefix(&l.dense, &p);
-                    for _ in 0..64 {
-                        let x = l.exact(*p.last().unwrap(), &mut kv);
-                        let gold = l.bound.pick(&x);
-                        if index[gold] == usize::MAX {
-                            index[gold] = labels.len();
-                            labels.push(gold);
+        let mut split = 0;
+        let mut small = 0;
+        for batch in 0..2 {
+            let intros = if batch == 0 {
+                ["One day a", "There was a", "A little", "One morning a"]
+            } else {
+                ["One night a", "One cold day a", "A happy", "One morning my"]
+            };
+            for intro in intros {
+                for what in ["boy", "dog", "cat", "bird", "girl", "man", "fish", "friend"] {
+                    let ends = if batch == 0 {
+                        [
+                            "went to",
+                            "saw the",
+                            "found the",
+                            "sat on",
+                            "was very",
+                            "had a",
+                            "went down",
+                            "was in",
+                        ]
+                    } else {
+                        [
+                            "named",
+                            "had a little",
+                            "was in a big",
+                            "and a little",
+                            "was happy",
+                            "sat under",
+                            "went with",
+                            "saw my",
+                        ]
+                    };
+                    for end in ends {
+                        let mut p = words(v, &format!("{intro} {what} {end}"));
+                        assert!(cases.iter().all(|c| c.p != p), "TT20 training overlap");
+                        starts += 1;
+                        let mut kv = prefix(&l.dense, &p);
+                        for _ in 0..64 {
+                            let x = l.exact(*p.last().unwrap(), &mut kv);
+                            let gold = l.bound.pick(&x);
+                            if index[gold] == usize::MAX {
+                                index[gold] = labels.len();
+                                labels.push(gold);
+                            }
+                            data.push((p.clone(), index[gold]));
+                            if gold == 2 {
+                                break;
+                            }
+                            p.push(gold);
                         }
-                        data.push((p.clone(), index[gold]));
-                        if gold == 2 {
-                            break;
-                        }
-                        p.push(gold);
                     }
                 }
             }
+            if batch == 0 {
+                split = data.len();
+                small = labels.len();
+            }
         }
-        if batch==0 {split=data.len();small=labels.len();}
+        let mut counts = vec![0usize; 32000];
+        for (p, _) in &data[..split] {
+            counts[*p.last().unwrap()] += 1;
         }
-        let mut counts=vec![0usize;32000];
-        for (p,_) in &data[..split]{counts[*p.last().unwrap()]+=1;}
-        let tables=l.dense.addresses(&counts);
+        let tables = l.dense.addresses(&counts);
         team::set(false);
-        println!("Teacher | {} decisions | {starts} starts | {} labels",data.len(),labels.len());
-        Lessons{split,small,data,labels,tables}
+        println!(
+            "Teacher | {} decisions | {starts} starts | {} labels",
+            data.len(),
+            labels.len()
+        );
+        Lessons {
+            split,
+            small,
+            data,
+            labels,
+            tables,
+        }
     }
-    pub fn train(&self,mode:usize)->Branch{
-        let expanded=mode>=4;
-        let mode=mode%4;
-        let labels=if expanded{self.labels.clone()}else{self.labels[..self.small].to_vec()};
-        let n=if expanded{self.data.len()}else{self.split};
-        let data:Vec<_>=self.data[..n].iter().map(|(p,g)|(addressed(p,&self.tables,mode),*g)).collect();
+    pub fn train(&self, mode: usize) -> Branch {
+        let expanded = mode >= 4;
+        let mode = mode % 4;
+        let labels = if expanded {
+            self.labels.clone()
+        } else {
+            self.labels[..self.small].to_vec()
+        };
+        let n = if expanded {
+            self.data.len()
+        } else {
+            self.split
+        };
+        let data: Vec<_> = self.data[..n]
+            .iter()
+            .map(|(p, g)| (addressed(p, &self.tables, mode), *g))
+            .collect();
         assert!(labels.len() <= 2048);
         // Averaged multiclass margin updates. Unobserved output features cost
         // no space during fitting. Compilation keeps K largest signed votes.
@@ -173,34 +222,37 @@ impl Lessons{
             .map(|v| std::array::from_fn(|i| (v.id[i], v.score[i])))
             .collect();
         Branch {
-            mode,votes,
+            mode,
+            votes,
             labels,
             short,
         }
     }
 }
-impl Branch{
-    pub fn vocabulary(&self)->&[usize]{&self.labels}
+impl Branch {
+    pub fn vocabulary(&self) -> &[usize] {
+        &self.labels
+    }
     pub fn size(&self) -> usize {
         self.labels.len()
     }
- }
-fn addressed(p:&[usize],tables:&model::Address,mode:usize)->Features{
-    let mut f=features(p);
-    if mode!=0{
-        let t=*p.last().unwrap();
-        let ids=tables.locate(p,mode);
-        for (i,id) in ids.into_iter().enumerate(){
-            f[14+i]=key(15+i,t,id);
+}
+fn addressed(p: &[usize], tables: &model::Address, mode: usize) -> Features {
+    let mut f = features(p);
+    if mode != 0 {
+        let t = *p.last().unwrap();
+        let ids = tables.locate(p, mode);
+        for (i, id) in ids.into_iter().enumerate() {
+            f[14 + i] = key(15 + i, t, id);
         }
     }
     f
 }
-impl Branch{
-    pub fn fast<const SHORT: bool>(&self, p:&[usize],tables:&model::Address) -> (usize, i32) {
+impl Branch {
+    pub fn fast<const SHORT: bool>(&self, p: &[usize], tables: &model::Address) -> (usize, i32) {
         use std::arch::x86_64::*;
         let mut y = [0i32; 2048];
-        let f=addressed(p,tables,self.mode);
+        let f = addressed(p, tables, self.mode);
         for j in f {
             if SHORT {
                 for &(k, s) in &self.short[j] {
@@ -251,4 +303,3 @@ impl Branch{
         (self.labels[id], peak - other.into_iter().max().unwrap())
     }
 }
-

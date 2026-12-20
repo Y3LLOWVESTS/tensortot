@@ -1,8 +1,27 @@
 use super::*;
 use Mode::*;
 #[derive(Debug, Clone, Copy, PartialEq)]
-enum Mode {Dense, TeamDense, Simd, Prune, Native, Orbit, Shift, More, Recall, Lens, Agree, Margin, Compact}
-const MODES:&[Mode]=&[Dense,TeamDense,Simd,Prune,Native,Orbit,Shift,More,Recall,Lens,Agree,Margin,Compact];
+enum Mode {
+    Dense,
+    TeamDense,
+    Simd,
+    Prune,
+    Native,
+    Orbit,
+    Shift,
+    More,
+    Recall,
+    Lens,
+    Agree,
+    Margin,
+    Lock,
+    Seeded,
+    Compact,
+}
+const MODES: &[Mode] = &[
+    Dense, TeamDense, Simd, Prune, Native, Orbit, Shift, More, Recall, Lens, Agree, Margin, Lock,
+    Seeded, Compact,
+];
 #[derive(Default)]
 struct Trial {
     ids: Vec<usize>,
@@ -28,14 +47,14 @@ impl Totals {
     }
 }
 struct Test<'a> {
-    predictors:&'a [branch::Branch],
-    tables:&'a model::Address,
+    predictors: &'a [branch::Branch],
+    tables: &'a model::Address,
     packed: Option<compiler::PackedOrbit>,
     samples: Vec<(String, Vec<usize>, Vec<usize>)>,
     head: &'a Head,
-    roster:head::Roster,
+    roster: head::Roster,
     bands: head::Bands,
-    student:Option<&'a distill::Student>,
+    student: Option<&'a distill::Student>,
     plan: model::Plan,
 }
 impl Test<'_> {
@@ -51,43 +70,73 @@ impl Test<'_> {
             Dense => l.dense.step(t, k),
             TeamDense => l.exact(t, k),
 
-            Simd|Lens|Agree|Margin => l
+            Simd | Lens | Agree | Margin | Lock | Seeded => l
                 .panels
                 .step15::<4, P>(t, k, &l.first, &l.tiles, &self.plan, cost),
             _ => unreachable!(),
         }
     }
-    fn draft(&self,m:Mode,p:&[usize],trail:&compiler::Trail)->(usize,bool){
-        if m==Compact{return self.compact(p,trail);}
-        let i=match m{Prune=>0,Native=>1,Orbit=>2,Shift=>3,More=>4,Recall=>5,_=>unreachable!()};
-        (self.predictors[i].fast::<true>(p,self.tables).0,false)
+    fn draft(&self, m: Mode, p: &[usize], trail: &compiler::Trail) -> (usize, bool) {
+        if m == Compact {
+            return self.compact(p, trail);
+        }
+        let i = match m {
+            Prune => 0,
+            Native => 1,
+            Orbit => 2,
+            Shift => 3,
+            More => 4,
+            Recall => 5,
+            _ => unreachable!(),
+        };
+        (self.predictors[i].fast::<true>(p, self.tables).0, false)
     }
-    fn fast(&self,m:Mode,c:&Case)->Trial{
-        let mut ids=Vec::with_capacity(c.limit);
-        let start=Instant::now();
-        let mut past=c.p.clone();
-        let mut trail=compiler::Trail::new(&c.p[..c.p.len()-1]);
-        let mut replay=0;
-        for _ in 0..c.limit{
-            if m==Compact {trail.push(*past.last().unwrap());}
-            let (t,retry)=self.draft(m,&past,&trail);
-            ids.push(t);replay+=retry as usize;
-            if t==2{break;}
+    fn fast(&self, m: Mode, c: &Case) -> Trial {
+        let mut ids = Vec::with_capacity(c.limit);
+        let start = Instant::now();
+        let mut past = c.p.clone();
+        let mut trail = compiler::Trail::new(&c.p[..c.p.len() - 1]);
+        let mut replay = 0;
+        for _ in 0..c.limit {
+            if m == Compact {
+                trail.push(*past.last().unwrap());
+            }
+            let (t, retry) = self.draft(m, &past, &trail);
+            ids.push(t);
+            replay += retry as usize;
+            if t == 2 {
+                break;
+            }
             past.push(t);
         }
-        Trial{ns:start.elapsed().as_nanos(),visited:ids.len()*if m==Compact{512}else{self.predictors[if matches!(m,More|Recall){5}else{0}].size()},replay,ids,..Trial::default()}
+        Trial {
+            ns: start.elapsed().as_nanos(),
+            visited: ids.len()
+                * if m == Compact {
+                    512
+                } else {
+                    self.predictors[if matches!(m, More | Recall) { 5 } else { 0 }].size()
+                },
+            replay,
+            ids,
+            ..Trial::default()
+        }
     }
-    fn decode(&mut self,l:&mut Lab,m:Mode,c:&Case,pre:Option<&Cache>)->Trial{
-        if matches!(m,Prune|Native|Orbit|Shift|More|Recall|Compact){return self.fast(m,c);}
+    fn decode(&mut self, l: &mut Lab, m: Mode, c: &Case, pre: Option<&Cache>) -> Trial {
+        if matches!(m, Prune | Native | Orbit | Shift | More | Recall | Compact) {
+            return self.fast(m, c);
+        }
         let warm = pre.map(Cache::fork);
         let mut ids = Vec::with_capacity(c.limit);
         let start = Instant::now();
         team::set(m != Dense);
         let mut k = warm.unwrap_or_else(Cache::new);
-        let mut past=Vec::new();
-        let active=matches!(m,Lens|Agree|Margin);
-        if active{past.extend_from_slice(&c.p);}
-        let (mut replay,mut pairs,mut draft_ns)=(0,0,0);
+        let mut past = Vec::new();
+        let active = matches!(m, Lens | Agree | Margin | Lock | Seeded);
+        if active {
+            past.extend_from_slice(&c.p);
+        }
+        let (mut replay, mut pairs, mut draft_ns) = (0, 0, 0);
         let (mut exact, mut visited) = (0, 0);
         let mut cost = [0; 6];
         if pre.is_none() {
@@ -103,12 +152,14 @@ impl Test<'_> {
             let mark = Instant::now();
             let y = self.body::<false>(l, m, t, &mut k, &mut cost);
             body_ns += mark.elapsed().as_nanos();
-            let guess=if matches!(m,Agree|Margin){
-                let a=Instant::now();
-                let id=self.predictors[5].fast::<true>(&past,self.tables).0;
-                draft_ns+=a.elapsed().as_nanos();
+            let guess = if matches!(m, Agree | Margin | Lock | Seeded) {
+                let a = Instant::now();
+                let id = self.predictors[5].fast::<true>(&past, self.tables).0;
+                draft_ns += a.elapsed().as_nanos();
                 id
-            }else{usize::MAX};
+            } else {
+                usize::MAX
+            };
             let mark = Instant::now();
             t = match m {
                 Dense => {
@@ -122,15 +173,38 @@ impl Test<'_> {
                     visited += l.bound.scanned;
                     id
                 }
-                _ if active=>{
-                   let (id,gap,rows)=self.roster.peek(self.head,&l.h,&y,&past);
-                   exact+=rows;visited+=rows;
-                   if m==Lens|| (id==guess && (m==Agree || gap>=2.0)) {id}
-                   else{
-                      replay+=1;
-                      let z=self.bands.pick::<true,false>(&mut l.bound,self.head,&l.h,&y);
-                      exact+=self.bands.survivors;visited+=self.bands.touched;pairs+=(z!=id) as usize;z
-                   }
+                Seeded => {
+                    let id =
+                        self.bands
+                            .seeded::<true, false>(&mut l.bound, self.head, &l.h, &y, guess);
+                    exact += self.bands.survivors;
+                    visited += self.bands.touched + 1;
+                    pairs += (guess != id) as usize;
+                    id
+                }
+                _ if active => {
+                    let (id, gap, rows) = self.roster.peek(self.head, &l.h, &y, &past);
+                    exact += rows;
+                    visited += rows;
+                    let accept = if m == Lock {
+                        id == guess
+                            && gap >= 4.
+                            && self.predictors[4].fast::<true>(&past, self.tables).0 == id
+                    } else {
+                        m == Lens || (id == guess && (m == Agree || gap >= 2.0))
+                    };
+                    if accept {
+                        id
+                    } else {
+                        replay += 1;
+                        let z = self
+                            .bands
+                            .pick::<true, false>(&mut l.bound, self.head, &l.h, &y);
+                        exact += self.bands.survivors;
+                        visited += self.bands.touched;
+                        pairs += (z != id) as usize;
+                        z
+                    }
                 }
                 _ => {
                     let id = self
@@ -142,7 +216,9 @@ impl Test<'_> {
                 }
             };
             head_ns += mark.elapsed().as_nanos();
-            if active{past.push(t);}
+            if active {
+                past.push(t);
+            }
             ids.push(t);
             if t == 2 {
                 break;
@@ -154,7 +230,10 @@ impl Test<'_> {
             ns: start.elapsed().as_nanos(),
             exact,
             visited,
-            replay,pairs,draft_ns,start_ns,
+            replay,
+            pairs,
+            draft_ns,
+            start_ns,
             body_ns,
             head_ns,
             ..Trial::default()
@@ -169,12 +248,16 @@ impl Test<'_> {
         name: &str,
         cold: bool,
     ) -> Vec<(bool, f64, f64)> {
-        let modes=if self.student.is_some(){MODES}else{&MODES[..MODES.len()-1]};
+        let modes = if self.student.is_some() {
+            MODES
+        } else {
+            &MODES[..MODES.len() - 1]
+        };
         let n = modes.len();
         let mut totals = vec![Totals::default(); n];
         let mut passes = vec![totals.clone(); reps];
         let mut log = String::from(
-            "case\tmode\trep\toutputs\tns\tsame\tfirst_diff_1based\tstop\texact\tvisited\treplay\tpairs\tstart_ns\tdraft_ns\tbody_ns\thead_ns\n",
+            "case\tmode\trep\toutputs\tns\tsame\tfirst_diff_1based\tstop\texact\tvisited\tfallback\tchanged\tstart_ns\tdraft_ns\tbody_ns\thead_ns\n",
         );
         let mut answers = String::new();
         for (i, c) in cases.iter().enumerate() {
@@ -191,9 +274,12 @@ impl Test<'_> {
                     self.samples
                         .push((c.label.clone(), c.p.clone(), truth.clone()));
                 }
-                for (j,r) in runs.iter().enumerate(){
-                    let m=modes[j];
+                for (j, r) in runs.iter().enumerate() {
+                    let m = modes[j];
                     let eq = truth == &r.ids;
+                    if m == Seeded {
+                        assert_eq!(&runs[2].ids, &r.ids, "seeded search changed Simd");
+                    }
                     if matches!(m, TeamDense) {
                         assert!(eq, "{m:?} failed {}", c.label);
                     }
@@ -253,7 +339,7 @@ impl Test<'_> {
                 cases.len()
             )
             .unwrap();
-            if name == "warm"||name=="micro" {
+            if name == "warm" || name == "micro" {
                 println!(
                     "{m:<10?} {r:8.1} tok/s {x:6.2}x Dense {tx:6.2}x TeamDense  {ok}/{}",
                     cases.len()
@@ -261,7 +347,7 @@ impl Test<'_> {
             }
             matched.push((all, min, r));
         }
-        if name != "warm"&&name!="micro" {
+        if name != "warm" && name != "micro" {
             println!(
                 "{name} | best matching {0:?} {1:.1} tok/s | {2}/{2}",
                 fastest.0,
@@ -318,8 +404,7 @@ fn echo(p: &[usize], original: usize, gap: f32) -> usize {
     }
 }
 
-impl Test<'_>{
-
+impl Test<'_> {
     fn compact(&self, p: &[usize], h: &compiler::Trail) -> (usize, bool) {
         let f = &self.student.unwrap().fields;
         let (id, gap, e) = self.packed.as_ref().unwrap().predict(f, h);
@@ -332,48 +417,128 @@ impl Test<'_>{
         let (o, g) = proposal(f, h);
         (echo(p, o, g), true)
     }
-    
-    fn audit(&self,out:&Path){
-        let mut log=String::from("case\tn\tprune\tnative\torbit\tshift\tmore\trecall\tcompact\tunion\n");
-        let mut sums=[0usize;9];
-        for (name,input,ids) in &self.samples{
-            let mut p=input.clone();
-            let mut trail=compiler::Trail::new(&p[..p.len()-1]);
-            let mut counts=[0usize;9];
-            for &gold in ids{
+
+    fn audit(&self, out: &Path) {
+        let mut log=String::from("case\tn\tprune\tnative\torbit\tshift\tmore\trecall\tcompact\tunion\toutside_bank\toutside_history\tfirst_recall\tfirst_lens_missing\n");
+        let mut sums = [0usize; 9];
+        for (name, input, ids) in &self.samples {
+            let mut p = input.clone();
+            let mut trail = compiler::Trail::new(&p[..p.len() - 1]);
+            let mut counts = [0usize; 9];
+            let mut miss = [0usize; 4];
+            for &gold in ids {
                 trail.push(*p.last().unwrap());
-                counts[0]+=1;
-                let mut any=false;
-                for (j,m) in [Prune,Native,Orbit,Shift,More,Recall,Compact].into_iter().enumerate(){
-                    if m==Compact&&self.student.is_none(){continue;}
-                    let id=self.draft(m,&p,&trail).0;
-                    counts[1+j]+=(id==gold) as usize;
-                    any|=id==gold;
+                counts[0] += 1;
+                let mut any = false;
+                for (j, m) in [Prune, Native, Orbit, Shift, More, Recall, Compact]
+                    .into_iter()
+                    .enumerate()
+                {
+                    if m == Compact && self.student.is_none() {
+                        continue;
+                    }
+                    let id = self.draft(m, &p, &trail).0;
+                    if m == Recall && id != gold && miss[2] == 0 {
+                        miss[2] = counts[0];
+                    }
+                    counts[1 + j] += (id == gold) as usize;
+                    any |= id == gold;
                 }
-                counts[8]+=any as usize;p.push(gold);
+                let outside = !self.roster.contains(self.head, gold);
+                let missing = outside && !p.contains(&gold);
+                miss[0] += outside as usize;
+                miss[1] += missing as usize;
+                if missing && miss[3] == 0 {
+                    miss[3] = counts[0];
+                }
+                counts[8] += any as usize;
+                p.push(gold);
             }
             log.push_str(name);
-            for (j,n) in counts.iter().enumerate(){sums[j]+=n;write!(log,"\t{n}").unwrap();}
+            for (j, n) in counts.iter().enumerate() {
+                sums[j] += n;
+                write!(log, "\t{n}").unwrap();
+            }
+            for n in miss {
+                write!(log, "\t{n}").unwrap();
+            }
             log.push('\n');
         }
         println!("Same history | n {} Prune {} Native {} Orbit {} Shift {} More {} Recall {} Compact {} union {}",sums[0],sums[1],sums[2],sums[3],sums[4],sums[5],sums[6],if self.student.is_some(){sums[7].to_string()}else{"off".into()},sums[8]);
-        fs::write(out.join("audit.tsv"),log).unwrap();
+        fs::write(out.join("audit.tsv"), log).unwrap();
     }
 }
-pub fn run(l:&mut Lab,student:Option<&distill::Student>,head:&Head,out:&Path,reps:usize,groups:[&[Case];7],mode:&str,predictors:&[branch::Branch],tables:&model::Address){
- let mut t=Test{student,head,predictors,tables,roster:head::Roster::new(head,&l.h,&l.fit.order,predictors[5].vocabulary()),plan:model::Plan::new(&l.dense),bands:head::Bands::new(&l.bound),samples:Vec::new(),packed:student.map(|x|x.fields.pack19())};
- let mut all=vec![(true,f64::INFINITY);MODES.len()];
- for (idx,(name,cases)) in ["warm","cold","novel","extended","holdout","extra","blind"].into_iter().zip(groups).enumerate(){
-    let (name,cases)=if mode=="micro"{("micro",&cases[..3])}else{(name,cases)};
-    let rows=t.measure(l,cases,if idx==0{reps}else{1},out,name,!matches!(idx,0|3));
-    for (a,(ok,x,_)) in all.iter_mut().zip(rows){a.0&=ok;a.1=a.1.min(x);}
-    if mode!="full"{break;}
- }
- t.audit(out);
- if mode=="full"{
-    let names=|x:f64|MODES.iter().zip(&all).filter(|(_,v)|v.0&&v.1>=x).map(|(m,_)|format!("{m:?}")).collect::<Vec<_>>().join(" ");
-    println!("All {} starts matched | {}",t.samples.len(),names(0.));
-    let winners=names(600.);
-    println!("600x gate | {}",if winners.is_empty(){"NOT MET"}else{&winners});
- }
+pub fn run(
+    l: &mut Lab,
+    student: Option<&distill::Student>,
+    head: &Head,
+    out: &Path,
+    reps: usize,
+    groups: [&[Case]; 7],
+    mode: &str,
+    predictors: &[branch::Branch],
+    tables: &model::Address,
+) {
+    let mut t = Test {
+        student,
+        head,
+        predictors,
+        tables,
+        roster: head::Roster::new(head, &l.h, &l.fit.order, predictors[5].vocabulary()),
+        plan: model::Plan::new(&l.dense),
+        bands: head::Bands::new(&l.bound),
+        samples: Vec::new(),
+        packed: student.map(|x| x.fields.pack19()),
+    };
+    let mut all = vec![(true, f64::INFINITY); MODES.len()];
+    for (idx, (name, cases)) in [
+        "warm", "cold", "novel", "extended", "holdout", "extra", "blind",
+    ]
+    .into_iter()
+    .zip(groups)
+    .enumerate()
+    {
+        let (name, cases) = if mode == "micro" {
+            ("micro", &cases[..3])
+        } else {
+            (name, cases)
+        };
+        let rows = t.measure(
+            l,
+            cases,
+            if idx == 0 { reps } else { 1 },
+            out,
+            name,
+            !matches!(idx, 0 | 3),
+        );
+        for (a, (ok, x, _)) in all.iter_mut().zip(rows) {
+            a.0 &= ok;
+            a.1 = a.1.min(x);
+        }
+        if mode != "full" {
+            break;
+        }
+    }
+    t.audit(out);
+    if mode == "full" {
+        let names = |x: f64| {
+            MODES
+                .iter()
+                .zip(&all)
+                .filter(|(_, v)| v.0 && v.1 >= x)
+                .map(|(m, _)| format!("{m:?}"))
+                .collect::<Vec<_>>()
+                .join(" ")
+        };
+        println!("All {} starts matched | {}", t.samples.len(), names(0.));
+        let winners = names(600.);
+        println!(
+            "600x gate | {}",
+            if winners.is_empty() {
+                "NOT MET"
+            } else {
+                &winners
+            }
+        );
+    }
 }

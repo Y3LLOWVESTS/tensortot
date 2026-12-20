@@ -1,0 +1,33 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+QK | 21504 paired rotation checks | max difference 0.0000019 | 16777216 bytes per map
+Teacher | 32768 decisions | 512 starts | 969 labels
+Distillation | 4096 steps from 64 separate starts | 443 distinct winners | frozen
+TT16 | 300 observed tokens with repeats | 9863168 bytes per field | tail max 24.7091
+Fit 60.05s | 4 threads | batch one
+Active output bank | 992 unique rows plus request-local exceptions
+Packed Orbit | 4931584 bytes | scale 937 | max absolute sum 32686 | gap guard 0.019569
+Dense    913.3 tok/s   1.00x Dense   0.48x TeamDense  18/18
+TeamDense   1916.5 tok/s   2.10x Dense   1.00x TeamDense  18/18
+Simd   3752.4 tok/s   4.11x Dense   1.96x TeamDense  18/18
+Prune 620307.6 tok/s 679.22x Dense 323.67x TeamDense  0/18
+Native 484538.0 tok/s 530.56x Dense 252.82x TeamDense  0/18
+Orbit 491230.3 tok/s 537.88x Dense 256.32x TeamDense  0/18
+Shift 489378.3 tok/s 535.86x Dense 255.35x TeamDense  0/18
+More 609041.2 tok/s 666.88x Dense 317.79x TeamDense  0/18
+Recall 473307.9 tok/s 518.26x Dense 246.96x TeamDense  0/18
+Lens   4732.8 tok/s   5.18x Dense   2.47x TeamDense  8/18
+Agree   3909.3 tok/s   4.28x Dense   2.04x TeamDense  14/18
+Margin   3786.8 tok/s   4.15x Dense   1.98x TeamDense  18/18
+Lock   3792.8 tok/s   4.15x Dense   1.98x TeamDense  18/18
+Seeded   3973.3 tok/s   4.35x Dense   2.07x TeamDense  18/18
+Compact 594478.5 tok/s 650.94x Dense 310.19x TeamDense  0/18
+cold | best matching Seeded 3589.5 tok/s | 16/16
+novel | best matching Simd 3656.3 tok/s | 16/16
+extended | best matching Simd 3841.1 tok/s | 48/48
+holdout | best matching Seeded 3568.5 tok/s | 16/16
+extra | best matching Simd 3613.9 tok/s | 14/14
+blind | best matching Simd 3610.4 tok/s | 8/8
+Same history | n 10688 Prune 4825 Native 4867 Orbit 4883 Shift 4845 More 5228 Recall 5279 Compact 4063 union 6882
+All 136 starts matched | Dense TeamDense Simd Seeded
+600x gate | NOT MET

@@ -37,6 +37,7 @@ mod head {
     include!("../tt12/head/bands.rs");
     include!("../tt16/decode/rim.rs");
     include!("repair/roster.rs");
+    include!("repair/seeded.rs");
 }
 mod standard {
     include!("../tt04/src/shared.rs");
@@ -407,8 +408,8 @@ fn main() {
             set: "tt19",
         });
     }
-    let mut blind=Vec::new();
-    for (i,text) in [
+    let mut blind = Vec::new();
+    for (i, text) in [
         "One day by the river the cat and the dog saw a boy",
         "A boy with a green ball sat by the little house",
         "The white bird went to my friend in the boat",
@@ -417,7 +418,17 @@ fn main() {
         "The little man went under the old tree",
         "A little fish went to the girl in the boat",
         "My father and I found a red ball by the door",
-    ].iter().enumerate(){blind.push(Case{label:format!("tt20-{i}"),p:words(&v,text),limit:96,set:"tt20"});}
+    ]
+    .iter()
+    .enumerate()
+    {
+        blind.push(Case {
+            label: format!("tt20-{i}"),
+            p: words(&v, text),
+            limit: 96,
+            set: "tt20",
+        });
+    }
     let mut all = Vec::new();
     for c in cases
         .iter()
@@ -426,7 +437,8 @@ fn main() {
         .chain(&confirm)
         .chain(&novel)
         .chain(&hold)
-        .chain(&new_cases).chain(&blind)
+        .chain(&new_cases)
+        .chain(&blind)
     {
         assert!(
             !all.iter().any(|o: &Case| o.p == c.p),
@@ -441,10 +453,26 @@ fn main() {
         });
     }
     train::reject_overlap(&all, &v);
-    let lessons=branch::Lessons::collect(&mut lab,&v,&all);
-    let predictors:Vec<_>=[0,1,2,3,4,6].into_iter().map(|i|lessons.train(i)).collect();
+    let lessons = branch::Lessons::collect(&mut lab, &v, &all);
+    let predictors: Vec<_> = [0, 1, 2, 3, 4, 6]
+        .into_iter()
+        .map(|i| lessons.train(i))
+        .collect();
     fresh.extend(confirm);
-    let student=(a[4]=="full").then(||distill::train_more(&mut lab,&head,&v,&all));
-    println!("Fit {:.2}s | 4 threads | batch one",start.elapsed().as_secs_f64());
-    bench::run(&mut lab,student.as_ref(),&head,out,reps,[&cases,&fresh,&novel,&more,&hold,&new_cases,&blind],&a[4],&predictors,&lessons.tables);
+    let student = (a[4] == "full").then(|| distill::train_more(&mut lab, &head, &v, &all));
+    println!(
+        "Fit {:.2}s | 4 threads | batch one",
+        start.elapsed().as_secs_f64()
+    );
+    bench::run(
+        &mut lab,
+        student.as_ref(),
+        &head,
+        out,
+        reps,
+        [&cases, &fresh, &novel, &more, &hold, &new_cases, &blind],
+        &a[4],
+        &predictors,
+        &lessons.tables,
+    );
 }

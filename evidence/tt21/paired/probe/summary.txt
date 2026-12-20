@@ -1,0 +1,5 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+QK | 21504 paired rotation checks | max difference 0.0000019 | 16777216 bytes per map
+Suffix states 117318
+Fit 9.426s | probe | 3 starts | prompt included

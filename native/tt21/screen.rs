@@ -1,4 +1,5 @@
 use super::*;
+use crate::field21::{Carry, Field, Motion};
 use context::Memory;
 use std::hint::black_box;
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
@@ -12,6 +13,9 @@ enum Mode {
     Pair,
     Four,
     Eight,
+    Decay,
+    Spin,
+    Mix,
 }
 use Mode::*;
 
@@ -19,16 +23,24 @@ struct Draft<'a> {
     recall: &'a branch::Branch,
     tables: &'a model::Address,
     memory: &'a Memory,
+    decay: &'a Field,
+    spin: &'a Field,
 }
 #[derive(Default)]
 struct History {
     suffix: usize,
+    carry: Carry,
     tokens: Vec<usize>,
 }
 impl Draft<'_> {
     fn push(&self, h: &mut History, m: Mode, t: usize) {
         if !matches!(m, Recall | Wide) {
             h.suffix = self.memory.update(h.suffix, t);
+        }
+        match m {
+            Decay => self.decay.advance(&mut h.carry, t),
+            Spin | Mix => self.spin.advance(&mut h.carry, t),
+            _ => {}
         }
         h.tokens.push(t);
     }
@@ -46,6 +58,28 @@ impl Draft<'_> {
         match m {
             Recall => self.recall.fast::<true>(&h.tokens, self.tables).0,
             Wide => self.recall.fast::<false>(&h.tokens, self.tables).0,
+            Decay | Spin | Mix => {
+                let model = if m == Decay { self.decay } else { self.spin };
+                let mut peak = f32::NEG_INFINITY;
+                let mut token = 0;
+                for &(id, n) in self.memory.scores(h.suffix, 1) {
+                    let mut score = ((n + 1) as f32).ln() + model.adjustment(&h.carry, id);
+                    if m == Mix {
+                        let k = self
+                            .memory
+                            .scores(h.suffix, 4)
+                            .iter()
+                            .find(|e| e.0 == id)
+                            .map_or(0, |e| e.1);
+                        score += 0.55 * (((k + 32) as f32).ln() - ((n + 32) as f32).ln());
+                    }
+                    if score > peak {
+                        peak = score;
+                        token = id;
+                    }
+                }
+                token
+            }
             Last | Pair | Four | Eight => {
                 let width = match m {
                     Last => 1,
@@ -125,7 +159,11 @@ pub fn run(
     let (lessons, samples) = branch::Lessons::restore(l, all, cache);
     let recall = lessons.train(6);
     let memory = Memory::fit(&samples);
+    let decay = Field::train(&samples, &memory, Motion::Decay);
+    let spin = Field::train(&samples, &memory, Motion::Orbit);
     let draft = Draft {
+        decay: &decay,
+        spin: &spin,
         recall: &recall,
         tables: &lessons.tables,
         memory: &memory,
@@ -146,7 +184,7 @@ pub fn run(
     let mut results=String::from("case\tmode\treps\tns\toutput\tmatch\tfirst\tdecisions\thit\tfixed\tbroke\tbase_first_fixed\tprefix\n");
     let mut raw = String::new();
     let modes = [
-        Dense, TeamDense, Simd, Recall, Wide, Last, Pair, Four, Eight,
+        Dense, TeamDense, Simd, Recall, Wide, Last, Pair, Four, Eight, Decay, Spin, Mix,
     ];
     for (i, case) in cases.iter().enumerate() {
         let c = Case {

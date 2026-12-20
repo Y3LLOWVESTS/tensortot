@@ -1,0 +1,7 @@
+component	steps	ns
+qkv	452	16503990
+attention	452	18318753
+output	452	8430495
+gate_up	452	30792307
+activation	452	3001796
+down	452	20462591

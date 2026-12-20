@@ -1,0 +1,23 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+15.7.7
+x86_64
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes
+tiny=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+96be8719f3b7aa98dde2aeb737c1e17f6917387c43b3d8159edc2932b8d404cb  native/tt19/base.sha256
+f462fba0ac37d5d5aa8f0c0f76d4de37ab8eea050fa3710a6b3e69ae9d4cd3e6  native/tt19/bench.rs
+27f990032884530c27c2e57e631623bf697e41fafaebc640e9f7a3f3c36fa6ea  native/tt19/diagnosis.rs
+9657a56a54c741b30484f8bd22aa8045f9bcfb16a4477a8b32eb3b91e3347bea  native/tt19/main.rs
+4a161265ee0d91bad2ec72268f773343271c391446d8b22d7c563c5174aeb77b  native/tt19/body/carry.rs
+ef8d94ee7062ee4f981f8b458c8b7be9587050434cba8bec264bc53daf521e52  native/tt19/draft/branch.rs
+45f1f61e88caa7c5419565c805a5c078ab7324dcef6f0c6b24e0c6bedacf6d81  native/tt19/draft/pack.rs
+9cdc00ca2299d20e002cb4c2acd876c04f94571a9906c87bbac5af78049e60f7  native/tt19/verify/commit.rs
+8e3d34af99e0e1be7ab239338f3d754ec7ff58af5fd18b20ba719b1b155f5f4c  native/tt19/verify/pair.rs
+e13edbe4206275380e84b6d074a7ff4ebb1f0145ded3a308a49d7cd6d396a19c  scripts/tt19.sh
+threads=4 mode=full warm_repeats=2
+5693319fc0ca91a64216929a110bad9e4a41b25082e4b95ec6273d779be6c714  build/tt19/lab-3a3bf9a6f324688ac21b5255d7784f01dda5e8a13721a6ff792865e7fa403d2a

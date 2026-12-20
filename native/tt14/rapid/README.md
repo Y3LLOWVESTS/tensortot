@@ -1,0 +1,3 @@
+# Checking a single Rapid proposal
+
+Run bash scripts/tt14.sh full at repository root and inspect Checked in evidence/tt14/warm.tsv for the archived run or runs/tt14/latest for the new run directory. The early Rapid ID provides one candidate. Compute its actual Q8 score on the completed state. This score gives a lower bound on the winning score. TT12 suffix bounds and four-bit midpoint bounds rule out competitors. Score all remaining contenders with original Q8 values, breaking ties by lowest ID. The scan includes the original 256 seeds, since only one row was scored up front. Combined provides the comparison with 256 seed rows. The body uses TT10 three-digit resume to share the first attention with Rapid. This comparison changes both body implementation and seed policy.

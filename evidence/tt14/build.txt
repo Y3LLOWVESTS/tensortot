@@ -1,0 +1,18 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+15.7.7
+x86_64
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes
+tiny=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+d361d7eda921a7647d4798495da5476282aed577ced3bbbe9026330fab279b6c  native/tt14/base.sha256
+68566822578c8ef8d95a4855dd194cdb8a0c632ed6d5f1d346365429d442bcbd  native/tt14/bench.rs
+1a10b48a401d0531f48e07da71649c7f84a15a39d708e216d1a5423949c98287  native/tt14/main.rs
+d1216b0a87de05cedb66622a959a3b8c41a7c63c8661e99ce1290bdeada24a50  native/tt14/rapid/seed.rs
+badac64cf1a25e4d87392ef199e84432faca1a57b98dd5c33d4139e6c5da1f35  scripts/tt14.sh
+threads=4 mode=full warm_repeats=2
+536ed4bffbbe9df626232fd479081bf741a31a70f8db716eb033fda07902d91e  build/tt14/lab-f2c411c39286a9d881e3a60c90d70dc89408f1a8ced61110f89af526d76bb5dc

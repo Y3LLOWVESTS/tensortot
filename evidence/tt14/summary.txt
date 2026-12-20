@@ -1,0 +1,19 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Fit 3.38s | 4 threads | batch one
+Dense    806.2 tok/s   1.00x Dense   0.46x TeamDense  18/18
+TeamDense   1759.5 tok/s   2.18x Dense   1.00x TeamDense  18/18
+Combined   3256.5 tok/s   4.04x Dense   1.85x TeamDense  18/18
+Rapid  47060.9 tok/s  58.37x Dense  26.75x TeamDense  0/18
+Gap1   3420.1 tok/s   4.24x Dense   1.94x TeamDense  0/18
+Gap3   3131.8 tok/s   3.88x Dense   1.78x TeamDense  4/18
+Gap6   2914.3 tok/s   3.61x Dense   1.66x TeamDense  18/18
+Checked   2590.5 tok/s   3.21x Dense   1.47x TeamDense  18/18
+novel | best matching Checked 2288.0 tok/s | 16/16
+cold | best matching Combined 3335.0 tok/s | 16/16
+extended | best matching Combined 3285.9 tok/s | 48/48
+14x gate | NOT MET
+50x gate | NOT MET
+53.342x gate | NOT MET
+75.9837x gate | NOT MET
+All 98 starts matched | Dense TeamDense Combined Checked

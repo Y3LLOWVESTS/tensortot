@@ -18,7 +18,7 @@ impl Test<'_> {
     fn diagnose(&self, samples: &[(String, Vec<usize>, Vec<usize>)], out: &Path) {
         use std::collections::BTreeMap;
         let f = &self.student.fields;
-        let mut audit=String::from("case\tn\techo\toutside\tunseen_outside\tmiss_outside\tmiss_inside\tfirst\tfirst_outside\tfirst_unseen\ttop8\tpack_rescores\tblock2\tblock4\tblock8\tbranch\tbranch2\tstrong\tstrong_right\trescued\tregressed\n");
+        let mut audit=String::from("case\tn\techo\toutside\tunseen_outside\tmiss_outside\tmiss_inside\tfirst\tfirst_outside\tfirst_unseen\ttop8\tpack_rescores\tblock2\tblock4\tblock8\tbranch\tbranch2\tstrong\tstrong_right\trescued\tregressed\tprune\tbranch_outside\tbranch_first\n");
         let mut slots = BTreeMap::new();
         let mut collisions = 0;
         let mut n = 0;
@@ -26,7 +26,7 @@ impl Test<'_> {
             let mut p = input.clone();
             let mut h = compiler::Trail::new(&p[..p.len() - 1]);
             let mut a = [0usize; 11];
-            let mut votes = [0usize; 6];
+            let mut votes = [0usize; 9];
             let mut pending = false;
             let mut blocks = [0usize; 3];
             let mut used = [0usize; 3];
@@ -49,7 +49,13 @@ impl Test<'_> {
                 });
                 let wrong = e != gold;
                 let (id, gap) = self.branch.pick(&p);
+                assert_eq!(self.branch.fast::<false>(&p), (id, gap));
                 let ok = id == gold;
+                votes[6] += (self.branch.fast::<true>(&p).0 == gold) as usize;
+                votes[7] += (!self.branch.contains(gold)) as usize;
+                if !ok && votes[8] == 0 {
+                    votes[8] = i + 1;
+                }
                 if !pending {
                     votes[1] += 1;
                     pending = ok;

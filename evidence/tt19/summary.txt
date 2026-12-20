@@ -1,0 +1,31 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Distillation | 4096 steps from 64 separate starts | 443 distinct winners | frozen
+TT16 | 300 observed tokens with repeats | 9863168 bytes per field | tail max 24.7091
+Branch | 16384 steps from 256 starts | 725 labels | 3145728 bytes of votes
+Fit 24.19s | 4 threads | batch one
+Packed Orbit | 4931584 bytes | scale 937 | max absolute sum 32686 | gap guard 0.019569
+Compile matrices and search tables 0.056s
+Dense    869.3 tok/s   1.00x Dense   0.44x TeamDense  18/18
+TeamDense   1964.7 tok/s   2.26x Dense   1.00x TeamDense  18/18
+Simd   4128.1 tok/s   4.75x Dense   2.10x TeamDense  18/18
+Echo 366161.1 tok/s 421.20x Dense 186.37x TeamDense  0/18
+Compact 674265.9 tok/s 775.61x Dense 343.19x TeamDense  0/18
+Branch 289867.4 tok/s 333.44x Dense 147.54x TeamDense  0/18
+EchoPair   3040.5 tok/s   3.50x Dense   1.55x TeamDense  18/18
+WidePair   3199.6 tok/s   3.68x Dense   1.63x TeamDense  18/18
+SelectPair   3898.1 tok/s   4.48x Dense   1.98x TeamDense  18/18
+Carry   2921.6 tok/s   3.36x Dense   1.49x TeamDense  18/18
+Vector 357611.2 tok/s 411.36x Dense 182.02x TeamDense  0/18
+Prune 639352.4 tok/s 735.45x Dense 325.42x TeamDense  0/18
+novel | best matching Simd 3789.0 tok/s | 16/16
+cold | best matching Simd 3670.3 tok/s | 16/16
+extended | best matching Carry 3797.7 tok/s | 48/48
+extra | best matching Simd 3206.5 tok/s | 14/14
+holdout | best matching SelectPair 3186.0 tok/s | 16/16
+Orbit input signatures | 9724 distinct | 13 unavoidable misses in 9920 for a slot-only rule
+group	n	orbit	echo	saved	lost	outside	seen_outside	recovered_outside
+warm	768	275	280	18	13	68	15	3
+holdout	1536	579	678	121	22	117	47	20
+600x gate | NOT MET
+All 128 starts matched | Dense TeamDense Simd EchoPair WidePair SelectPair Carry

@@ -12,9 +12,12 @@ enum Mode {
     WidePair,
     SelectPair,
     Carry,
+    Vector,
+    Prune,
 }
 const MODES: &[Mode] = &[
-    Dense, TeamDense, Simd, Echo, Compact, Branch, EchoPair, WidePair, SelectPair, Carry,
+    Dense, TeamDense, Simd, Echo, Compact, Branch, EchoPair, WidePair, SelectPair, Carry, Vector,
+    Prune,
 ];
 const KEEP: usize = MODES.len();
 #[derive(Default)]
@@ -77,11 +80,13 @@ impl Test<'_> {
         let mut past = c.p.clone();
         let mut replay = 0;
         for _ in 0..c.limit {
-            if m != Branch {
+            if !matches!(m, Branch | Vector | Prune) {
                 h.push(*past.last().unwrap());
             }
             let t = match m {
                 Branch => self.branch.pick(&past).0,
+                Vector => self.branch.fast::<false>(&past).0,
+                Prune => self.branch.fast::<true>(&past).0,
                 Compact => {
                     let (id, retry) = self.compact(&past, &h);
                     replay += retry as usize;
@@ -104,7 +109,7 @@ impl Test<'_> {
         Trial {
             ns: start.elapsed().as_nanos(),
             visited: ids.len()
-                * if m == Branch {
+                * if matches!(m, Branch | Vector | Prune) {
                     self.branch.size()
                 } else {
                     compiler::N
@@ -118,7 +123,7 @@ impl Test<'_> {
         if matches!(m, EchoPair | WidePair | SelectPair) {
             return self.verify(l, m, c, pre);
         }
-        if matches!(m, Echo | Compact | Branch) {
+        if matches!(m, Echo | Compact | Branch | Vector | Prune) {
             return self.fast(m, c);
         }
         let warm = pre.map(Cache::fork);
@@ -213,6 +218,7 @@ impl Test<'_> {
                         .push((c.label.clone(), c.p.clone(), truth.clone()));
                 }
                 assert_eq!(runs[3].ids, runs[4].ids, "packed draft mismatch");
+                assert_eq!(runs[5].ids, runs[10].ids, "vector draft mismatch");
                 for (j, r) in runs.iter().enumerate() {
                     if matches!(modes[j], EchoPair | WidePair | SelectPair) {
                         assert_eq!(runs[2].ids, r.ids, "pair diverged from serial Simd");
@@ -334,7 +340,7 @@ pub fn run(
     let mut ok = test.measure(l, warm, reps, out, "warm", false);
     if trial_only {
         test.diagnose(&test.samples, out);
-        test.audit(l, warm, if full { hold } else { &[] }, out);
+        test.audit(l, warm, &[], out);
         return;
     }
     let fresh = test.measure(l, novel, 1, out, "novel", true);
@@ -348,7 +354,7 @@ pub fn run(
         let new_set = test.measure(l, new_cases, 1, out, "extra", true);
         let extra_set = test.measure(l, hold, 1, out, "holdout", true);
         test.diagnose(&test.samples, out);
-        test.audit(l, warm, if full { hold } else { &[] }, out);
+        test.audit(l, warm, hold, out);
         for j in 0..KEEP {
             ok[j].1 = ok[j]
                 .1

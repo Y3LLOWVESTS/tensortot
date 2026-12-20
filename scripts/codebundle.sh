@@ -25,6 +25,7 @@ count=0
             Cargo.toml|*/Cargo.toml|Cargo.lock|*/Cargo.lock|rustfmt.toml|.rustfmt.toml|clippy.toml|.clippy.toml|rust-toolchain|rust-toolchain.toml|*/CMakeLists.txt|CMakeLists.txt|*/Makefile|Makefile|*.cmake) lang=text ;;
             .gitignore) lang=text ;;
             *.rs) lang=rust ;;
+            *.jq) lang=jq ;;
             *.sh|*.bash) lang=bash ;;
             *.c|*.h) lang=c ;;
             *.cc|*.cpp|*.cxx|*.hpp|*.hh|*.hxx|*.inl|*.ipp) lang=cpp ;;

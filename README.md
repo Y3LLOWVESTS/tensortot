@@ -1,15 +1,93 @@
-# tensortot
->check NOTES.MD for latest results and instructions 
+# TensorTot
 
-**Experimental Rust inference engine for faster local language models.**
+TensorTot is an experimental Rust engine for single-sequence CPU generation. We use a frozen TinyStories 15M checkpoint and compare every reply with TensorTot’s original Dense decoder. The fixed-point K8DNZ observer supplies paired features for some of the predictors.
 
-tensortot investigates how much of a pretrained language model's computation can be eliminated, reused or predicted while preserving its original output. Inspired by the K8DNZ algorithm, the project explores deterministic weight fields, structural redundancy, selective matrix evaluation and speculative decoding.
+## Preliminary results on a 2019 Intel MacBook Pro
 
-The long-term research objective is **10× more committed tokens per second** for single-sequence inference on the same hardware, with the original model determining every emitted token.
+**TT18 Echo produced 420,700 draft tokens/s at 613× Dense. It reproduced 0 of 114 replies.** In the same experiment, Simd produced 2,926 tokens/s at 4.26× Dense with 114/114 replies identical.
 
-Development currently targets Intel macOS and uses a quantized TinyStories model as a reproducible testbed. The original GGUF weights remain intact throughout every experiment.
+**TT19 Simd reached 4,128 tokens/s at 4.75× Dense and matched 128/128 replies.** The fastest TT19 warm draft reached 674,266 tokens/s. None of the fast drafts reproduced a complete reply. The 600× target with complete agreement remains open.
 
-## Research highlights
+| Run and decoder | Warm tokens/s | vs Dense | vs TeamDense | Complete replies across all groups |
+|---|---:|---:|---:|---:|
+| TT18 Dense | 686.13 | 1.00× | 0.47× | 114/114 |
+| TT18 TeamDense | 1,469.73 | 2.14× | 1.00× | 114/114 |
+| TT18 Simd | 2,925.87 | 4.26× | 1.99× | 114/114 |
+| TT18 Orbit draft | 407,180.70 | 593.44× | 277.04× | 0/114 |
+| TT18 Echo draft | 420,700.20 | 613.15× | 286.24× | 0/114 |
+| TT19 Dense | 869.33 | 1.00× | 0.44× | 128/128 |
+| TT19 TeamDense | 1,964.71 | 2.26× | 1.00× | 128/128 |
+| **TT19 Simd** | **4,128.06** | **4.75×** | **2.10×** | **128/128** |
+| TT19 SelectPair | 3,898.13 | 4.48× | 1.98× | 128/128 |
+| TT19 Compact draft | 674,265.91 | 775.61× | 343.19× | 0/128 |
+| TT19 Prune draft | 639,352.39 | 735.45× | 325.42× | 0/128 |
+
+Throughput here pools two warm rotations on 18 starts. The agreement column counts distinct replies over every group, including prompts timed with empty caches. Each ratio uses that run’s baseline. These numbers describe TensorTot’s CPU adapter. Stock Ollama, llama.cpp and larger checkpoints require separate comparisons. Across all 128 TT19 prompts counted once, including cold prompt work, Simd delivered 3,561.80 tokens/s against Dense at 729.02 and TeamDense at 1,736.35.
+
+Echo generates one token at a time from the prompt and its own outputs. It avoids the six-layer transformer body by adding precomputed scores and sometimes copying a previous continuation. In a separate audit with Dense history provided at each decision, Echo chose the Dense token **958/2,304 times (41.58%)**. That measures next-token agreement with a particular decoder. A single disagreement fails a whole reply. The audit does not supply tokens to a timed decoder.
+
+See the [TT18 timings](evidence/tt18/warm-rates.tsv), [TT18 audit](evidence/tt18/audit.tsv), [TT19 timings](evidence/tt19/warm-rates.tsv), [TT19 report](native/tt19/README.md) and [per-prompt diagnosis](evidence/tt19/diagnosis.tsv).
+
+## Reproduce the experiments
+
+### Inspect the saved measurements
+
+Use a checkout containing TT19. Run the following from a new parent directory if cloning. Researchers with an existing checkout can start at the first Bash command from its root.
+
+```bash
+git clone https://github.com/Y3LLOWVESTS/tensortot.git
+cd tensortot
+bash scripts/verify-experiments.sh
+bash scripts/tt18.sh review
+bash scripts/tt19-report.sh
+```
+
+The repository check exports HEAD into a temporary directory, compares source paths and contents with the local checkout, and checks the experiment entry points and pinned dependencies. It detects uncommitted source. The report recomputes throughput and agreement from the saved tables. Neither step runs the model. The portable source export omits documentation, evidence, checksums and TSV inputs by design. Use Git for reproduction.
+
+### Requirements for TT18 and TT19
+
+- An Intel Mac running x86_64 macOS with AVX2 and FMA. The archived TT19 build used macOS 15.7.7, Rust 1.96.1 and four CPU threads where supported. The runner checks the target features. A native Apple Silicon build is outside this benchmark.
+- Bash, Git, the macOS command line tools, `rustc`, `shasum`, `awk`, `tar` and `curl` for download. Use `xcode-select --install` if the command line tools are missing. Install Rust with rustup if necessary. No GPU, running server, Ollama or separate K8DNZ checkout is needed for these two runs.
+- The original `stories15M-q4_0.gguf`. The runner checks SHA-256 before compilation. Requantized files with the same name will fail.
+
+```bash
+uname -sm
+rustc -Vv
+rustc -C target-cpu=native --print cfg | grep -E 'avx2|fma'
+mkdir -p models
+test -f models/stories15M-q4_0.gguf || curl --fail --location --output models/stories15M-q4_0.gguf 'https://huggingface.co/ggml-org/models-moved/resolve/aa8fd9b9b46c50f05dd4eac3ba4ea456e5cdafaa/tinyllamas/stories15M-q4_0.gguf'
+export TINY_GGUF="$PWD/models/stories15M-q4_0.gguf"
+printf '%s  %s\n' 6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04 "$TINY_GGUF" | shasum -a 256 -c -
+```
+
+If the model is already available, skip the download and point `TINY_GGUF` at its absolute path. When the variable is unset, the runner checks `models/` and then `$HOME/Downloads/`. A failed digest check means the file needs to be replaced with the pinned checkpoint.
+
+### Run TT19
+
+```bash
+bash scripts/tt19.sh check
+bash scripts/tt19.sh full
+bash scripts/tt19-report.sh latest
+run="$(cat runs/tt19/latest)"
+cat "$run/warm-rates.tsv" "$run/extra-rates.tsv"
+```
+
+Use `bash scripts/tt19.sh screen` for the short warm experiment. Only a standard `full` run produces all groups required by the latest report. The full run compiles once and fits the frozen tables before timing. Run on an idle machine. CPU load, frequency and temperature affect timings. Keep `build.txt` and `results.sha256` with the output.
+
+### Reproduce the original 420,700 result
+
+```bash
+bash scripts/tt18-verify.sh
+bash scripts/tt18.sh check
+bash scripts/tt18.sh full
+bash scripts/tt18-verify.sh latest
+run="$(cat runs/tt18/latest)"
+cat "$run/warm-rates.tsv" "$run/audit.tsv"
+```
+
+The saved verifiers check source and result hashes. The latest verifiers also compare generated ID files against archived hashes. Only the local runs contain the new raw histories. Expected agreement applies to the specified model, implementation and prompts. It does not prove equivalence for all inputs.
+
+## Early measurements
 
 | Experiment | Measured improvement | Output fidelity |
 |---|---:|---|
@@ -99,7 +177,7 @@ In TT05, all original weights remain resident. The five fitted variants and shar
 
 See [TT05 methodology](docs/TT05.md) for the equations, calibration procedure, controls and verification details.
 
-## Getting started
+## Reproduce TT05
 
 ### Requirements
 
@@ -110,17 +188,15 @@ See [TT05 methodology](docs/TT05.md) for the equations, calibration procedure, c
 
 TT05 runs locally and offline using the Rust standard library and macOS system libraries. It requires no Ollama service, Python, external K8DNZ checkout or previous benchmark runs. Model weights are supplied by the user and are excluded from the repository.
 
-### Clone and inspect the recorded results
+### Inspect the TT05 recording
 
 ```bash
-git clone https://github.com/Y3LLOWVESTS/tensortot.git
-cd tensortot
 bash scripts/tt05.sh review
 ```
 
 The review command works without model weights. It prints the latest successful local summary or the bundled measurement on a fresh checkout.
 
-### Reproduce the benchmark
+### Run the TT05 benchmark
 
 Place the required model in `models/stories15M-q4_0.gguf` or in your Downloads directory. Alternatively, set its absolute path explicitly.
 
@@ -182,13 +258,15 @@ TT03 also supports `decode` and `verify` in place of `field`. Historical experim
 - [TT05 methodology and reproduction guide](docs/TT05.md)
 - [TT05 recorded benchmark](evidence/tt05/summary.txt)
 
-All current experiments can be accessed from the tensortot `main` branch. Older documentation may reference a historical development branch.
+TT06 through TT09 use `bash scripts/tt06.sh` through `bash scripts/tt09.sh` with their default modes. TT10 through TT19 have full runs named `bash scripts/tt10.sh full` through `bash scripts/tt19.sh full`. Start with the relevant runner and experiment README. Historical stock comparisons have extra dependencies including jq and external engine builds.
+
+- [TT11 paired verification](native/tt11/README.md), [TT12 repair](native/tt12/README.md), [TT13 guard](native/tt13/README.md), [TT14 Rapid correction](native/tt14/README.md)
+- [TT15 vector kernels](native/tt15/README.md), [TT16 fields](native/tt16/README.md), [TT17 relay](native/tt17/README.md), [TT18 Echo](native/tt18/README.md), [TT19 paired decoding](native/tt19/README.md)
 
 ## Research direction
 
-The next phase will investigate predictors trained for token-decision preservation, confidence-based selection of layers and channels, and lower-cost verification. Comparisons against principal-direction and conventional numerical methods will help determine which gains are attributable to the K8DNZ mechanism.
+The TT19 full run leaves 1.92 microseconds per token at the 600× goal. Simd spends about 199 microseconds on the six layers and 43 on vocabulary scoring. Both costs must fall while preserving the information that distinguishes different contexts.
 
 A successful acceleration must improve measured committed-token throughput while preserving the reference token sequence. Improvements in isolated kernels, acceptance rates and raw arithmetic counts remain useful research evidence, with their own measurement boundaries.
 
 TT05 covers six short prompts, 192 reference decisions and three timing rotations per prompt. Its measurements exclude calibration and prompt processing. Results apply to this pinned model and workload. General language quality, larger checkpoints, other hardware and parity with Ollama require independent experiments.
-

@@ -36,7 +36,7 @@ impl Test<'_> {
                 trail.push(t);
                 Some(self.compact(&history, &trail).0)
             } else {
-                let (g, gap) = self.branch.pick(&history);
+                let (g, gap) = self.branch.fast::<false>(&history);
                 (m == WidePair || gap >= 4096).then_some(g)
             }
             .filter(|&g| g != 2);

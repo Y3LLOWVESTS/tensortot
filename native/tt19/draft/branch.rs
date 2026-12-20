@@ -57,6 +57,7 @@ struct Votes {
 pub struct Branch {
     votes: Vec<Votes>,
     labels: Vec<usize>,
+    short: Vec<[(u16, i16); 4]>,
 }
 impl Branch {
     pub fn train(l: &mut Lab, v: &[&str], cases: &[Case]) -> Self {
@@ -152,7 +153,15 @@ impl Branch {
             labels.len(),
             std::mem::size_of_val(&votes[..])
         );
-        Self { votes, labels }
+        let short = votes
+            .iter()
+            .map(|v| std::array::from_fn(|i| (v.id[i], v.score[i])))
+            .collect();
+        Self {
+            votes,
+            labels,
+            short,
+        }
     }
     pub fn size(&self) -> usize {
         self.labels.len()
@@ -180,5 +189,64 @@ impl Branch {
         let id = y.iter().position(|&v| v == peak).unwrap();
         y[id] = i32::MIN;
         (self.labels[id], peak - max(&y))
+    }
+}
+
+impl Branch {
+    pub fn contains(&self, id: usize) -> bool {
+        self.labels.contains(&id)
+    }
+    pub fn fast<const SHORT: bool>(&self, p: &[usize]) -> (usize, i32) {
+        use std::arch::x86_64::*;
+        let mut y = [0i32; 1024];
+        let f = features(p);
+        for j in f {
+            if SHORT {
+                for &(k, s) in &self.short[j] {
+                    y[k as usize] = y[k as usize].wrapping_add(s as i32);
+                }
+            } else {
+                let v = &self.votes[j];
+                for i in 0..K {
+                    let k = v.id[i] as usize;
+                    // At most 32*12 signed 16-bit votes fit comfortably in i32.
+                    y[k] = y[k].wrapping_add(v.score[i] as i32);
+                }
+            }
+        }
+        let end = (self.labels.len() + 7) & !7;
+        y[self.labels.len()..end].fill(i32::MIN);
+        // Track the top two values per lane, including ties. The global
+        // runner-up is either another lane maximum or this lane's second.
+        let (first, second) = unsafe {
+            let mut a = _mm256_set1_epi32(i32::MIN);
+            let mut b = a;
+            for part in y[..end].chunks_exact(8) {
+                let x = _mm256_loadu_si256(part.as_ptr().cast());
+                b = _mm256_max_epi32(b, _mm256_min_epi32(a, x));
+                a = _mm256_max_epi32(a, x);
+            }
+            (
+                std::mem::transmute::<__m256i, [i32; 8]>(a),
+                std::mem::transmute::<__m256i, [i32; 8]>(b),
+            )
+        };
+        let peak = first.into_iter().max().unwrap();
+        let mut id = 0;
+        for (j, part) in y[..end].chunks_exact(8).enumerate() {
+            let mask = unsafe {
+                _mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(
+                    _mm256_loadu_si256(part.as_ptr().cast()),
+                    _mm256_set1_epi32(peak),
+                )))
+            };
+            if mask != 0 {
+                id = 8 * j + mask.trailing_zeros() as usize;
+                break;
+            }
+        }
+        let mut other = first;
+        other[id % 8] = second[id % 8];
+        (self.labels[id], peak - other.into_iter().max().unwrap())
     }
 }

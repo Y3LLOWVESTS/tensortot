@@ -390,12 +390,18 @@ fn main() {
         "The dog saw a little fish in the river",
         "My father and the girl went to the door",
         "One day a man saw a boy with a green ball",
+        "My little bird went under the boat at night",
+        "The old dog sat by the red door in the sun",
+        "A cold wind went over the beach at night",
+        "One day I saw my friend with a big fish",
+        "The small girl saw a bird in the house",
+        "A man and a boy went to the river with a dog",
     ]
     .iter()
     .enumerate()
     {
         new_cases.push(Case {
-            label: format!("extra{i}"),
+            label: format!("tt19-{i}"),
             p: words(&v, s),
             limit: 96,
             set: "tt19",

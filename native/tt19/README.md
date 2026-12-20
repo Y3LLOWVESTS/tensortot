@@ -92,3 +92,18 @@ At widths 2, 4 and 8 the hypothetical Echo verifier advances 1.336, 1.529 and 1.
 - `<group>-rates.tsv` contains pooled and worst-pass ratios. `diagnosis.tsv` records the Dense-history error decomposition, prefix lengths, block counts and draft agreement by case. `audit.tsv` preserves the TT18 audit definition. These diagnostics run after timing.
 - `build.txt` records the Rust version, host target, compiler flags, hashes and thread count. `results.sha256` covers archived evidence. Prompt histories stay local. `ids.sha256` allows a fresh full run to compare actual input and output IDs with the archived hashes.
 - `bash scripts/tt19-verify.sh latest` checks the local manifests and ID hashes, compares audits and recomputes the rates, ratios, counts and first-error checks. `bash scripts/tt19-report.sh latest` also prints the cost and feasibility breakdown. Hot-path timings vary by launch. Small differences in ordering are inconclusive without repeated runs.
+
+## Clean checkout reproduction
+
+Launch `TIZH2K` used a fresh clone of `cad737d` fast-forwarded to `ecef12662f2ea1385e43b18b1d37fde6db5ec3ed` on the same Mac. This run rebuilt from source with the external pinned checkpoint. The binary digest, six ID file hashes, diagnosis and TT18 audit were identical across the two full runs. This checks local reproducibility on the same hardware. Throughput varies across launches.
+
+| Warm result | Original tokens/s | Repeat tokens/s | Repeat vs Dense | Repeat complete matches |
+|---|---:|---:|---:|---:|
+| Dense | 869.33 | 832.67 | 1.00× | 128/128 |
+| TeamDense | 1,964.71 | 1,900.03 | 2.28× | 128/128 |
+| Simd | 4,128.06 | 4,056.74 | 4.87× | 128/128 |
+| SelectPair | 3,898.13 | 3,805.71 | 4.57× | 128/128 |
+| Compact | 674,265.91 | 671,479.23 | 806.41× | 0/128 |
+| Prune | 639,352.39 | 630,500.46 | 757.20× | 0/128 |
+
+Use `bash scripts/tt19-report.sh repeat` to recompute the [repeat results](../../evidence/tt19/repeat/summary.txt). The latest verifier also reads each local raw ID record. It checks the shared prompt and cap, emitted count, stop reason, first difference and whole reply against the corresponding Dense row.

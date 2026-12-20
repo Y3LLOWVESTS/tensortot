@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 mode="${1:-saved}"
 bash scripts/tt19-verify.sh "$mode"
 d=evidence/tt19
+if [[ "$mode" == repeat ]]; then d="$d/repeat"; fi
 if [[ "$mode" == latest ]]; then d="$(cat runs/tt19/latest)"; fi
 awk -F '\t' '
 FNR>1{

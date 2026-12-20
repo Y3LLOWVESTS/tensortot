@@ -5,15 +5,18 @@ cd "$(dirname "$0")/.."
 ref=evidence/tt19
 case "${1:-saved}" in
     saved) d="$ref" ;;
+    repeat) d="$ref/repeat" ;;
     latest) d="$(cat runs/tt19/latest)"
         [[ "$d" =~ ^runs/tt19/launch\.[a-zA-Z0-9]+$ && ! -L "$d" ]] || exit 1
         (cd "$d" && shasum -a 256 -qc results.sha256 && shasum -a 256 -qc "$OLDPWD/$ref/ids.sha256")
         cmp "$d/diagnosis.tsv" "$ref/diagnosis.tsv"
         cmp "$d/audit.tsv" "$ref/audit.tsv" ;;
-    *) echo 'Use saved or latest after an unmodified full run.' >&2; exit 2 ;;
+    *) echo 'Use saved, repeat, or latest after an unmodified full run.' >&2; exit 2 ;;
 esac
 (cd "$ref" && shasum -a 256 -qc results.sha256)
 (cd "$ref/pilot" && shasum -a 256 -qc results.sha256)
+(cd "$ref/repeat" && shasum -a 256 -qc results.sha256)
+for item in ids.sha256 audit.tsv diagnosis.tsv; do cmp "$ref/$item" "$ref/repeat/$item"; done
 shasum -a 256 -qc native/tt19/base.sha256
 for b in "$ref/build.txt" "$d/build.txt"; do
     awk '$2 ~ /^(native|scripts)\// && length($1)==64' "$b" | shasum -a 256 -qc -
@@ -57,6 +60,26 @@ for group in warm cold novel extended holdout extra; do
         for(m in v)if(abs(v[m]-rate[m])>.0051||abs(v[m]/v["Dense"]-x[m])>.000051||abs(v[m]/v["TeamDense"]-t[m])>.000051||abs(low[m]-lo[m])>.000051)bad=1
         if(bad)exit 1
     }' "$d/$group-rates.tsv" "$d/$group.tsv"
+    if [[ "${1:-saved}" == latest ]]; then
+        awk -F '\t' '
+        NR==FNR{
+           if($2=="Dense"){starts++;p[$1]=$3;c[$1]=$4;truth[$1]=$5}
+           if($3!=p[$1]||$4!=c[$1])exit 1
+           paths++
+           id[$1,$2]=$5;next
+        }
+        FNR==1{next}
+        {
+           body=id[$1,$2];gold=truth[$1]
+           if(!length(gold)||!length(body)|| (body==gold)!=$6)exit 1
+           gsub(/\[|\]|,/," ",body);gsub(/\[|\]|,/," ",gold)
+           n=split(body,a," ");m=split(gold,b," ");j=1
+           while(j<=n&&j<=m&&a[j]==b[j])j++
+           if((a[n]==2?"eos":"limit")!=$8||n-(a[n]==2)!=$4||n>c[$1]||($8=="limit"&&n!=c[$1])||($6?0:j)!=$7)exit 1
+           if($3==0)k++
+        }
+        END{if(paths!=k||k!=starts*12)exit 1}' "$d/$group.ids" "$d/$group.tsv"
+    fi
 done
 awk -F '\t' '
 NR==FNR{

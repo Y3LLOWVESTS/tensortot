@@ -1,0 +1,5 @@
+grid_candidates=14505
+completed_candidates=85
+fast_candidates=36
+heldout_used=0
+b2737cfd6575a016db7772b8bec26b0d625f9f8c04d3095c798251b73a66d99f  runs/tt23/release-check/plan.tsv

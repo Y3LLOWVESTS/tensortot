@@ -1,0 +1,54 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Setup 3.34s
+Captured 282 training and 294 separate operator-screen steps | six layers
+f0-k4-n24-b4-r0-t0-g0-d0-l63 layout time | rms 0.00000 | FFN 110.90/103.29 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f0-k1-n24-b4-r0-t0-g0-d0-l63 layout time | rms 0.00000 | FFN 98.24/92.97 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f0-k2-n24-b4-r0-t0-g0-d0-l63 layout time | rms 0.00000 | FFN 116.46/94.86 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f0-k3-n24-b4-r0-t0-g0-d0-l63 layout time | rms 0.00000 | FFN 106.99/93.35 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f0-k8-n24-b4-r0-t0-g0-d0-l63 layout time | rms 0.00000 | FFN 249.19/97.12 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f0-k16-n24-b4-r0-t0-g0-d0-l63 layout time | rms 0.00000 | FFN 135.38/115.04 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f0-k24-n24-b4-r0-t0-g0-d0-l63 layout time | rms 0.00000 | FFN 351.18/101.51 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f1-k4-n24-b4-r0-t0-g10-d0-l63 precision survivor | rms 0.00000 | FFN 94.23/107.83 us | matches 7/7 | 3804 tok/s | 1.040x Fine
+f1-k4-n24-b4-r0-t0-g0-d10-l63 precision time | rms 0.00000 | FFN 98.54/95.69 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f1-k4-n24-b4-r0-t0-g25-d25-l63 precision endtime | rms 0.00001 | FFN 96.03/97.12 us | matches 7/7 | 3726 tok/s | 0.994x Fine
+f1-k4-n24-b4-r0-t0-g50-d50-l63 precision stress | rms 0.00002 | FFN 92.62/95.39 us | matches 4/7 | 3947 tok/s | 1.000x Fine
+f2-k4-n23-b4-r0-t0-g0-d0-l63 sparse error | rms 0.11848 | FFN 101.06/94.85 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f5-k4-n23-b4-r0-t0-g0-d0-l63 dynamic error | rms 0.06638 | FFN 103.18/94.88 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f2-k4-n20-b4-r0-t0-g0-d0-l63 sparse error | rms 0.24379 | FFN 89.01/92.51 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f5-k4-n20-b4-r0-t0-g0-d0-l63 dynamic error | rms 0.15850 | FFN 107.73/94.34 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f2-k4-n12-b4-r0-t0-g0-d0-l63 sparse error | rms 0.46908 | FFN 71.82/94.74 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f5-k4-n12-b4-r0-t0-g0-d0-l63 dynamic error | rms 0.36120 | FFN 126.18/118.73 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f3-k4-n0-b1-r24-t0-g0-d0-l63 field error | rms 0.79137 | FFN 17.10/92.78 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f3-k4-n0-b2-r48-t0-g0-d0-l63 field error | rms 0.72008 | FFN 32.67/93.59 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f3-k4-n0-b3-r48-t0-g0-d0-l63 field error | rms 0.74300 | FFN 32.77/96.98 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f3-k4-n0-b4-r32-t0-g0-d0-l63 field error | rms 0.60070 | FFN 23.06/91.75 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f3-k4-n12-b4-r32-t0-g0-d0-l63 field error | rms 0.36757 | FFN 100.40/109.19 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f3-k4-n20-b2-r24-t0-g0-d0-l63 field error | rms 0.22800 | FFN 106.35/96.17 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f3-k4-n23-b4-r24-t0-g0-d0-l63 field error | rms 0.10279 | FFN 117.05/94.01 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f4-k4-n0-b1-r24-t2-g0-d0-l63 delta error | rms 0.68490 | FFN 68.10/91.48 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f4-k4-n0-b4-r24-t2-g0-d0-l63 delta error | rms 0.55675 | FFN 74.22/119.40 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f4-k4-n0-b4-r48-t4-g0-d0-l63 delta error | rms 0.55200 | FFN 58.35/90.12 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f4-k4-n0-b2-r48-t4-g0-d0-l63 delta error | rms 0.74698 | FFN 61.67/93.25 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f4-k4-n0-b4-r24-t8-g10-d0-l63 delta time | rms 0.00000 | FFN 114.01/97.97 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f4-k4-n0-b4-r24-t8-g40-d0-l63 delta time | rms 0.00000 | FFN 131.12/94.10 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f4-k4-n0-b4-r24-t8-g80-d0-l63 delta error | rms 0.10138 | FFN 110.08/92.56 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f6-k4-n0-b1-r24-t0-g0-d0-l63 flow error | rms 0.81904 | FFN 26.64/89.74 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f6-k4-n0-b2-r24-t0-g0-d0-l63 flow error | rms 0.75784 | FFN 26.97/91.69 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f6-k4-n0-b3-r24-t0-g0-d0-l63 flow error | rms 0.80726 | FFN 33.93/123.22 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f6-k4-n12-b4-r24-t0-g0-d0-l63 flow error | rms 0.38202 | FFN 122.80/110.31 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f6-k4-n23-b2-r24-t0-g0-d0-l63 flow error | rms 0.12010 | FFN 140.09/92.35 us | matches 0/0 | 0 tok/s | 0.000x Fine
+TT23 fast | 36 new candidates | 36 total completed | 12.8s | run again to resume
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Setup 3.14s
+Captured 282 training and 294 separate operator-screen steps | six layers
+f1-k3-n24-b4-r0-t0-g1-d0-l63 precision time | rms 0.00000 | FFN 115.95/91.74 us | matches 0/0 | 0 tok/s | 0.000x Fine
+f1-k3-n24-b4-r0-t0-g0-d100-l63 precision time | rms 0.00004 | FFN 101.62/94.48 us | matches 0/0 | 0 tok/s | 0.000x Fine
+TT23 exhaustive | 38 new candidates | 74 total completed | 15.1s | run again to resume
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Setup 3.35s
+Captured 282 training and 294 separate operator-screen steps | six layers
+f1-k4-n24-b4-r0-t0-g0-d15-l63 precision endtime | rms 0.00001 | FFN 115.03/127.73 us | matches 7/7 | 3824 tok/s | 0.979x Fine
+TT23 exhaustive | 11 new candidates | 85 total completed | 8.1s | run again to resume

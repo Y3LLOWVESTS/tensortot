@@ -70,6 +70,25 @@ printf '%s  %s\n' 6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a
 
 If the model is already available, skip the download and point `TINY_GGUF` at its absolute path. When the variable is unset, the runner checks `models/` and then `$HOME/Downloads/`. A failed digest check means the file needs to be replaced with the pinned checkpoint.
 
+### TT23 · Automated feed-forward search
+
+[TT23](native/tt23/README.md) explores seven families of FFN replacements using
+separate training and reconstruction-screen trajectories. It searches 36
+diagnostic candidates and a finite grid of 14,505 configurations. Finished
+candidates are checkpointed, the search can resume under a time budget, and
+held-out generation is reserved for a single promoted winner. In the initial
+85-candidate [pilot](evidence/tt23/results.tsv), one adaptive precision
+candidate matched all seven historical stress replies at 3,804 tokens/s
+(5.06× Dense, 1.04× Fine in that run). The gain is provisional and the fresh
+holdout remains unused. No 10× or 600× faithful result has been established.
+
+```bash
+bash scripts/tt23.sh fast search-v1
+caffeinate -i bash scripts/tt23.sh exhaustive search-v1 28800
+bash scripts/tt23.sh report search-v1
+bash scripts/tt23.sh validate search-v1
+```
+
 ### TT22 · Paired fields and six-layer timing
 
 [TT22](native/tt22/README.md) screens the feed-forward and attention calculations on small prompt sets. On 39 distinct starts Fine matched all 39 at 3,545 tokens/s, 5.00× Dense and 2.32× TeamDense. Spin produced 4,100 tokens/s with 35 matches. The timing pool includes development prompts and seven historical precision failures. The speed gain in Fine came from the attention implementation. The evolving field that replaced feed-forward projections missed all eight development replies.

@@ -1,0 +1,3 @@
+set	n	in_fold	in_field	fold	orbit	shift	flat	twin	saved	lost	span	run_max
+warm	768	643	700	286	275	281	274	305	67	48	291	12
+holdout	768	661	720	261	309	319	322	337	115	39	309	16

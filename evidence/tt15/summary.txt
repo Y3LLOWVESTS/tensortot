@@ -1,0 +1,18 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Fit 3.84s | 4 threads | batch one
+Compile matrices and search tables 0.234s
+Dense    820.8 tok/s   1.00x Dense   0.46x TeamDense  18/18
+TeamDense   1788.0 tok/s   2.18x Dense   1.00x TeamDense  18/18
+Combined   3264.5 tok/s   3.98x Dense   1.83x TeamDense  18/18
+Simd   3577.1 tok/s   4.36x Dense   2.00x TeamDense  18/18
+Swift   3869.2 tok/s   4.71x Dense   2.16x TeamDense  17/18
+Byte   3929.9 tok/s   4.79x Dense   2.20x TeamDense  10/18
+Sketch   3839.9 tok/s   4.68x Dense   2.15x TeamDense  0/18
+Quick   4255.0 tok/s   5.18x Dense   2.38x TeamDense  0/18
+novel | best matching Swift 3684.6 tok/s | 16/16
+cold | best matching Simd 3392.6 tok/s | 16/16
+extended | best matching Simd 3633.9 tok/s | 48/48
+holdout | best matching Swift 3819.4 tok/s | 8/8
+88x gate | NOT MET
+All 106 starts matched | Dense TeamDense Combined Simd

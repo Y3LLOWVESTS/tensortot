@@ -1,0 +1,23 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+15.7.7
+x86_64
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes
+tiny=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+41143d33c890f7e3fa862ca975c915eac29e2eb74ba85d420ed82add68597e24  native/tt16/base.sha256
+701c00eb8e965e97ad06bdf84abbc3bcb0b6a81f8fab42736e8ec47994ccf818  native/tt16/bench.rs
+b8538d95cda1686fcaac0048d0fd2cf89139bf6d7fd3d4426d4c88c7609cd327  native/tt16/main.rs
+e0efecbdcdfd8e1d11a6b13bc18d85b7e32fe27b70ae726369cc5c9fb72e5b64  native/tt16/decode/audit.rs
+ed967422fd0d69326da0a4517b52ebece63aefb8deae846cd1748660d920f733  native/tt16/decode/rim.rs
+1dc8dfeed692d52adac60d40d171ee2e0f6614eb42925a11213b503edb2835ca  native/tt16/decode/span.rs
+20023320b28d367b1b0beb1d3537905a454760477624b51880de1bb45e3fb013  native/tt16/field/compiler.rs
+5b4d4c98b6ac15f22760a4b1b604bc3a1b7b01d98e4a975412422bad3c043a0c  native/tt16/field/fit.rs
+39cc5e04a5dace6495a35e557c0a532bcb539595e7b988802f20e9b50a0d6514  native/tt16/field/mod.rs
+58e4cda6d08df544ecc55642779fe5258921587c4c43454e1372da3b994e3139  scripts/tt16.sh
+threads=4 mode=full warm_repeats=2
+c9182d12f424376d612c3bd0b5acd126c03138a829b446f0c7390abf5566ecb5  build/tt16/lab-1f339559181bf550bd0e1d1fe67771ee796d0fc0b018346a0e0e050ed4351d1a

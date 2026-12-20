@@ -1,0 +1,27 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Distillation | 4096 steps from 64 separate starts | 443 distinct winners | frozen
+TT16 | 300 observed tokens with repeats | 9863168 bytes per field | tail max 24.7091
+Fit 11.90s | 4 threads | batch one
+Compiled head | 1536 rows | empirical cutoff 3.7518
+Compile matrices and search tables 0.050s
+Dense    900.4 tok/s   1.00x Dense   0.46x TeamDense  18/18
+TeamDense   1945.0 tok/s   2.16x Dense   1.00x TeamDense  18/18
+Combined   3629.5 tok/s   4.03x Dense   1.87x TeamDense  18/18
+Simd   4010.9 tok/s   4.45x Dense   2.06x TeamDense  18/18
+Rim   3963.2 tok/s   4.40x Dense   2.04x TeamDense  18/18
+Halo   3868.5 tok/s   4.30x Dense   1.99x TeamDense  11/18
+Fold  67453.1 tok/s  74.91x Dense  34.68x TeamDense  0/18
+Orbit 394943.6 tok/s 438.63x Dense 203.05x TeamDense  0/18
+Shift 374924.3 tok/s 416.40x Dense 192.76x TeamDense  0/18
+Flat 374144.0 tok/s 415.53x Dense 192.36x TeamDense  0/18
+Twin  49209.5 tok/s  54.65x Dense  25.30x TeamDense  0/18
+Span  62309.0 tok/s  69.20x Dense  32.03x TeamDense  0/18
+novel | best matching Simd 3630.4 tok/s | 16/16
+cold | best matching Simd 3668.0 tok/s | 16/16
+extended | best matching Simd 3461.3 tok/s | 48/48
+holdout | best matching Rim 3481.0 tok/s | 8/8
+warm fixed histories | 768 choices | reachable 643 to 700 | Fold 286 Orbit 275 Shift 281 Flat 274 Twin 305
+holdout fixed histories | 768 choices | reachable 661 to 720 | Fold 261 Orbit 309 Shift 319 Flat 322 Twin 337
+88x gate | NOT MET
+All 106 starts matched | Dense TeamDense Combined Simd Rim

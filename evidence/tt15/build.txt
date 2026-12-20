@@ -1,0 +1,27 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+15.7.7
+x86_64
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes
+tiny=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+d361d7eda921a7647d4798495da5476282aed577ced3bbbe9026330fab279b6c  native/tt15/base.sha256
+57a479079660f9742fc2a1c878263c1ed8778cd6d1731dffc704105f4c5cc746  native/tt15/profile/additional.tsv
+078ae98c1462b5b173edafbd12fc115f328f0c174e673edbe5bdb88c519ddbe7  native/tt15/bench.rs
+1c646369518dc2fc90885ef25653ab3681f51020525289ee27733c76e3d7223b  native/tt15/main.rs
+0f6c5e1b13866b1f4e74310ce6227b6137571a40375219139320013e3e7ccb1f  native/tt15/body/kernel.rs
+e831469307f89384faf3654d08f27f5390e6672964059fd6ebdc3214200a73a7  native/tt15/body/step.rs
+b8e1dcfceb0f3a22a1afa3e7fe17f02a20ac7fccc65970f9b0dbe63a829c646a  native/tt15/body/vector.rs
+9ec6441faf9693588398a88a88a4f7c93cbe9572abc90e40bd0f92498741d234  native/tt15/head/calibration.rs
+e7ddea88febde32ea1a8ebdd55cdd44f430ff4199579532e12a6d134a97c3a9d  native/tt15/head/filter.rs
+bf39174a245371121c2b3019041e1589deccd6719f4112c22f581aaaa613a5cd  native/tt15/head/subspace.rs
+d349c4af867d0f6b45ffb3521525115995632d235e41148ffe37fd04c25e7cc1  native/tt15/profile/audit.rs
+abd228778ef6ed754c04c97810b094d2360c82c3bb75c2b73a0c66523481234e  native/tt15/profile/probe15.rs
+01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b  native/tt15/profile/structure.rs
+b56a547c7c8cd8346c6912e3f88319858919559c5d9022c56c1f92aef1ad8410  scripts/tt15.sh
+threads=4 mode=full warm_repeats=2
+651af5f15198a0ec7410ac666a1fea2263787945de834be60ffb716ea3bce728  build/tt15/lab-a412a6b5540e98fc5431b018ad5f55977a26c54b3caeab3b7828da429c7add6b

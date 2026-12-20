@@ -1,0 +1,17 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Distillation | 4096 steps from 64 separate starts | 443 distinct winners | frozen
+Fit 12.40s | 4 threads | batch one
+Dense    724.4 tok/s   1.00x Dense   0.43x TeamDense  18/18
+TeamDense   1681.3 tok/s   2.32x Dense   1.00x TeamDense  18/18
+Combined   3296.9 tok/s   4.55x Dense   1.96x TeamDense  18/18
+Fold  63884.6 tok/s  88.19x Dense  38.00x TeamDense  0/18
+Recall  29644.1 tok/s  40.92x Dense  17.63x TeamDense  0/18
+Guard   1806.2 tok/s   2.49x Dense   1.07x TeamDense  18/18
+novel | best matching Combined 3279.1 tok/s | 16/16
+cold | best matching Combined 3223.9 tok/s | 16/16
+extended | best matching Combined 3533.9 tok/s | 48/48
+50x gate | NOT MET
+53.342x gate | NOT MET
+75.9837x gate | NOT MET
+All 98 starts matched | Dense TeamDense Combined Guard

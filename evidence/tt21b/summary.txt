@@ -1,0 +1,7 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+3866 distinct teacher candidates
+Frozen tables in 3.44s
+Active output bank | 992 unique rows plus request-local exceptions
+Active output bank | 2048 unique rows plus request-local exceptions
+Active output bank | 3872 unique rows plus request-local exceptions

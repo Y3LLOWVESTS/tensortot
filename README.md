@@ -4,6 +4,8 @@ TensorTot is an experimental Rust engine for single-sequence CPU generation. We 
 
 ## Preliminary results on a 2019 Intel MacBook Pro
 
+**[TT20D](native/tt20d/README.md) matched 144/144 replies at 3,605 tokens/s with Simd across all groups, 4.99× Dense and 2.14× TeamDense.** Recall generated 521,022 draft tokens/s on the same pooled workload and diverged by the eighth token on every prompt. The experiment excluded training histories beginning with any evaluation prompt.
+
 **TT18 Echo produced 420,700 draft tokens/s at 613× Dense. It reproduced 0 of 114 replies.** In the same experiment, Simd produced 2,926 tokens/s at 4.26× Dense with 114/114 replies identical.
 
 **TT19 Simd reached 4,128 tokens/s at 4.75× Dense and matched 128/128 replies.** The fastest TT19 warm draft reached 674,266 tokens/s. None of the fast drafts reproduced a complete reply. The 600× target with complete agreement remains open.
@@ -21,6 +23,11 @@ TensorTot is an experimental Rust engine for single-sequence CPU generation. We 
 | TT19 SelectPair | 3,898.13 | 4.48× | 1.98× | 128/128 |
 | TT19 Compact draft | 674,265.91 | 775.61× | 343.19× | 0/128 |
 | TT19 Prune draft | 639,352.39 | 735.45× | 325.42× | 0/128 |
+| TT20D Dense | 862.32 | 1.00× | 0.45× | 144/144 |
+| TT20D TeamDense | 1,899.18 | 2.20× | 1.00× | 144/144 |
+| TT20D Simd | 3,331.69 | 3.86× | 1.75× | 144/144 |
+| TT20D Recall draft | 489,539.75 | 567.70× | 257.76× | 0/144 |
+| TT20D Proof | 3,982.42 | 4.62× | 2.10× | 144/144 |
 
 Throughput here pools two warm rotations on 18 starts. The agreement column counts distinct replies over every group, including prompts timed with empty caches. Each ratio uses that run’s baseline. These numbers describe TensorTot’s CPU adapter. Stock Ollama, llama.cpp and larger checkpoints require separate comparisons. Across all 128 TT19 prompts counted once, including cold prompt work, Simd delivered 3,561.80 tokens/s against Dense at 729.02 and TeamDense at 1,736.35.
 
@@ -32,7 +39,7 @@ See the [TT18 timings](evidence/tt18/warm-rates.tsv), [TT18 audit](evidence/tt18
 
 ### Inspect the saved measurements
 
-Use a checkout containing TT19. Run the following from a new parent directory if cloning. Researchers with an existing checkout can start at the first Bash command from its root.
+Use a checkout containing TT20D. Confirm the revision includes `scripts/tt20d.sh` before running the latest experiments. Run the following from a new parent directory if cloning. Researchers with an existing checkout can start at the first Bash command from its root.
 
 ```bash
 git clone https://github.com/Y3LLOWVESTS/tensortot.git
@@ -40,14 +47,15 @@ cd tensortot
 bash scripts/verify-experiments.sh
 bash scripts/tt18.sh review
 bash scripts/tt19-report.sh
+bash scripts/tt20d-report.sh
 ```
 
 The repository check exports HEAD into a temporary directory, compares source paths and contents with the local checkout, and checks the experiment entry points and pinned dependencies. It detects uncommitted source. The report recomputes throughput and agreement from the saved tables. Neither step runs the model. The portable source export omits documentation, evidence, checksums and TSV inputs by design. Use Git for reproduction.
 
-### Requirements for TT18 and TT19
+### Requirements for TT18 through TT20D
 
 - An Intel Mac running x86_64 macOS with AVX2 and FMA. The archived TT19 build used macOS 15.7.7, Rust 1.96.1 and four CPU threads where supported. The runner checks the target features. A native Apple Silicon build is outside this benchmark.
-- Bash, Git, the macOS command line tools, `rustc`, `shasum`, `awk`, `tar` and `curl` for download. Use `xcode-select --install` if the command line tools are missing. Install Rust with rustup if necessary. No GPU, running server, Ollama or separate K8DNZ checkout is needed for these two runs.
+- Bash, Git, the macOS command line tools, `rustc`, `shasum`, `awk`, `tar` and `curl` for download. Use `xcode-select --install` if the command line tools are missing. Install Rust with rustup if necessary. No GPU, running server, Ollama or separate K8DNZ checkout is needed for these runs.
 - The original `stories15M-q4_0.gguf`. The runner checks SHA-256 before compilation. Requantized files with the same name will fail.
 
 ```bash
@@ -61,6 +69,30 @@ printf '%s  %s\n' 6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a
 ```
 
 If the model is already available, skip the download and point `TINY_GGUF` at its absolute path. When the variable is unset, the runner checks `models/` and then `$HOME/Downloads/`. A failed digest check means the file needs to be replaced with the pinned checkpoint.
+
+### Trace one error, then reproduce the strict TT20D run
+
+```bash
+bash scripts/tt20.sh probe
+cat "$(cat runs/tt20/latest)/probe.tsv"
+bash scripts/tt20d.sh check
+bash scripts/tt20d.sh full
+bash scripts/tt20d-report.sh latest
+```
+
+The probe isolates 24 decisions without fitting a teacher. TT20D runs independently of previous outputs. The full run includes 144 prompts, at least one timed pass per group, fixed-history audits and a comparison against Dense. Use the following sequence only to reproduce the intervening experiments.
+
+```bash
+bash scripts/tt20.sh micro
+bash scripts/tt20.sh full
+bash scripts/tt20-report.sh latest
+bash scripts/tt20b.sh full
+bash scripts/tt20b-report.sh latest
+bash scripts/tt20c.sh
+bash scripts/tt20c-report.sh latest
+```
+
+[TT20](native/tt20/README.md) tests paired query and key terms, shifted controls and several repairs. [TT20B](native/tt20b/README.md) studies vocabulary omissions. [TT20C](native/tt20c/README.md) found one prompt embedded in a teacher continuation and separates missing from misranked tokens. [TT20D](native/tt20d/README.md) retrains with a prefix cutoff. Its [first-error data](evidence/tt20d/first.tsv) explain why the high-rate drafts still fail. To review without running inference, omit `latest` from any report command.
 
 ### Run TT19
 

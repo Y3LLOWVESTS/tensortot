@@ -1,0 +1,32 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Teacher stopped before evaluation prefix at length 7
+QK | 21504 paired rotation checks | max difference 0.0000019 | 16777216 bytes per map
+Teacher | 32705 decisions | 512 starts | 969 labels
+Teacher coverage | 16353 full score vectors | gap at 1536, 2048, 3072, 4096: 1.68 2.66 4.41 6.02
+Fit 54.23s | 4 threads | batch one
+Active output bank | 1536 unique rows plus request-local exceptions
+Active output bank | 2048 unique rows plus request-local exceptions
+Active output bank | 3072 unique rows plus request-local exceptions
+Active output bank | 4096 unique rows plus request-local exceptions
+Dense    862.3 tok/s   1.00x Dense   0.45x TeamDense  18/18
+TeamDense   1899.2 tok/s   2.20x Dense   1.00x TeamDense  18/18
+Simd   3331.7 tok/s   3.86x Dense   1.75x TeamDense  18/18
+Recall 489539.8 tok/s 567.70x Dense 257.76x TeamDense  0/18
+Wide 302749.6 tok/s 351.09x Dense 159.41x TeamDense  0/18
+Near1536   5006.8 tok/s   5.81x Dense   2.64x TeamDense  12/18
+Near2048   4903.9 tok/s   5.69x Dense   2.58x TeamDense  13/18
+Near3072   4453.7 tok/s   5.16x Dense   2.35x TeamDense  16/18
+Near4096   4166.1 tok/s   4.83x Dense   2.19x TeamDense  16/18
+Cross   3550.6 tok/s   4.12x Dense   1.87x TeamDense  18/18
+Proof   3982.4 tok/s   4.62x Dense   2.10x TeamDense  18/18
+cold | best matching Simd 3371.7 tok/s | 16/16
+novel | best matching Simd 3610.3 tok/s | 16/16
+extended | best matching Simd 3767.3 tok/s | 48/48
+holdout | best matching Simd 3003.1 tok/s | 16/16
+extra | best matching Simd 3795.8 tok/s | 14/14
+blind | best matching Near3072 4079.5 tok/s | 8/8
+second | best matching Simd 3901.3 tok/s | 8/8
+Fixed decisions 11456 | Recall 5599 Wide 5787 | missing from four banks [100, 71, 35, 19]
+All 144 starts matched | Dense TeamDense Simd Proof
+600x gate | NOT MET

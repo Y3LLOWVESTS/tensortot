@@ -1,0 +1,20 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+15.7.7
+x86_64
+rustc --edition=2021 -C opt-level=3 -C target-cpu=native -C overflow-checks=yes
+tiny=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+94ca2e2e40a17241c32c7082c49f80dcb48a062b07d3ae6bbdce36ed3aafb767  native/tt20d/base.sha256
+fb6bb12d771c5f55c8dea2be42070fce59d505307a3179f813fe14c78e89ae51  native/tt20d/bench.rs
+541c76776dce8d87473fc121400ff5a1f269b6ca571d85a5bf59973f14073d22  native/tt20d/main.rs
+7404199a2ca66425272aa4feb6464bca80deefd11fbfab42bbdddb2d8ce8925f  native/tt20d/strict/calibrate.rs
+9c623817b26cca8804b2dad869eb8bed537d8eda967cf01279cfb78838afa284  native/tt20d/strict/reason.rs
+8ce6fae46262b5b5a17cc92136a9761d0a3588fdfc952e1b936d93f5ab7b9b09  native/tt20d/strict/teacher.rs
+e7aa493e2c5ac5a9c4f326413f6083378af69126e5f24a5acdceafc1b31b8c68  scripts/tt20d.sh
+threads=4 mode=full warm_repeats=2
+fa5519bd6141fb98502c534e2f00a88260fcb43235aa53907013d60d86a995c2  build/tt20d/main-0bd0c797bf4ef7b228fd5c85d21339a60686f2a4939dd2bd0268fad21d8058c0

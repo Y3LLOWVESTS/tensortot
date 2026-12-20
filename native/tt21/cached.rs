@@ -65,3 +65,15 @@ impl Lessons {
         )
     }
 }
+// Return the exact integer vote sum in the same label order as TT20D.
+// The recurrent scorer only needs the candidates with positive net support.
+impl Branch {
+    pub fn add_votes(&self, p: &[usize], t: &model::Address, score: &mut [i32; 1024]) {
+        assert!(self.labels.len() <= score.len());
+        for j in addressed(p, t, self.mode) {
+            for &(k, s) in &self.short[j] {
+                score[k as usize] += s as i32;
+            }
+        }
+    }
+}

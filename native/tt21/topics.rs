@@ -10,6 +10,7 @@ struct Counts {
 }
 pub struct Topics {
     anchors: Vec<bool>,
+    trusted: BTreeMap<Key, usize>,
     local: BTreeMap<Key, Vec<(usize, f32)>>,
     global: Vec<Vec<(usize, f32)>>,
 }
@@ -50,16 +51,74 @@ impl Topics {
             .filter(|(_, c)| c.examples >= 4)
             .map(|(k, c)| (k, compile(c)))
             .collect();
+        // Fit on 3/4 of streams and validate on the other 1/4. This
+        // part uses neither evaluation labels nor counts from the other fit.
+        let mut train = BTreeMap::<Key, Counts>::new();
+        let mut validation = BTreeMap::<Key, Vec<usize>>::new();
+        for s in samples {
+            let (&t, e) = s.past.split_last().unwrap();
+            let a = s
+                .past
+                .iter()
+                .take(8)
+                .copied()
+                .find(|&id| anchors[id])
+                .unwrap();
+            let again = e.contains(&t);
+            if (s.stream.wrapping_mul(173) % 512) < 128 {
+                validation
+                    .entry((a, t, again))
+                    .or_default()
+                    .push(s.top[0].0);
+            } else {
+                for subject in [0, a] {
+                    let c = train.entry((subject, t, again)).or_default();
+                    c.examples += 1;
+                    for &(id, gap) in &s.top {
+                        *c.votes.entry(id).or_default() += (-(gap as f32) / 256.).exp();
+                    }
+                }
+            }
+        }
+        let winners: BTreeMap<_, _> = train
+            .into_iter()
+            .filter(|(_, c)| c.examples >= 8)
+            .map(|(k, c)| (k, compile(c)[0].0))
+            .collect();
+        let mut trusted = BTreeMap::new();
+        for (key, labels) in validation {
+            let Some(&candidate) = winners.get(&key) else {
+                continue;
+            };
+            let Some(&ordinary) = winners.get(&(0, key.1, key.2)) else {
+                continue;
+            };
+            let hits = |t| labels.iter().filter(|&&id| id == t).count();
+            if labels.len() >= 4
+                && hits(candidate) * 2 >= labels.len()
+                && hits(candidate) >= hits(ordinary) + 2
+            {
+                trusted.insert(key, candidate);
+            }
+        }
+        println!("Independent subject rules {}", trusted.len());
         Self {
             anchors,
             local,
             global: global.into_iter().map(compile).collect(),
+            trusted,
         }
     }
     pub fn remember(&self, anchor: &mut usize, t: usize, pos: usize) {
         if *anchor == 0 && pos < 8 && self.anchors[t] {
             *anchor = t;
         }
+    }
+    pub fn lookup(&self, anchor: usize, p: &[usize]) -> Option<usize> {
+        let (&id, earlier) = p.split_last()?;
+        self.trusted
+            .get(&(anchor, id, earlier.contains(&id)))
+            .copied()
     }
     pub fn entries(&self, anchor: usize, p: &[usize]) -> &[(usize, f32)] {
         let (&t, earlier) = p.split_last().unwrap();

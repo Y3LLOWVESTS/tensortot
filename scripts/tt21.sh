@@ -15,7 +15,7 @@ shasum -a 256 -qc native/tt21/base.sha256
 mkdir -p build/tt21 runs/tt21
 mode="${1:-probe}"
 case "$mode" in
-    probe|dev|pairs|test) ;;
+    probe|dev|pairs|test|small|confirm|transfer) ;;
     *) exit 2 ;;
 esac
 if [[ ! -f runs/tt21/teacher ]]; then bash scripts/tt21-prepare.sh; fi
@@ -36,7 +36,7 @@ if [[ ! -x "$bin" ]]; then
     mv "$out/lab" "$bin"
 fi
 "$bin" "$model" "$out" "$cache" "$mode" | tee "$out/summary.txt"
-(cd "$out" && shasum -a 256 trials.tsv coverage.tsv build.txt output.ids summary.txt > results.sha256)
+(cd "$out" && shasum -a 256 */*.tsv build.txt */output.ids summary.txt > results.sha256)
 printf '%s\n' "$out" > "$out/link"
 mv "$out/link" "runs/tt21/$mode"
 bash scripts/tt21-report.sh "$mode"

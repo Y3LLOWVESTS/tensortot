@@ -479,6 +479,35 @@ fn main() {
         assert_eq!(&pair[0].p[4..], &pair[1].p[4..]);
         assert_ne!(pair[0].p[3], pair[1].p[3]);
     }
+    for (i, tail) in [
+        "went to the little house by the river",
+        "was happy with the little black dog by the tree",
+        "sat by the tree and saw a fish",
+        "had a friend with a little red boat",
+        "saw a little bird under the green tree",
+        "and a little cat went to the river",
+        "found a red ball by the old tree",
+        "was in a big boat with a friend",
+    ]
+    .iter()
+    .enumerate()
+    {
+        for subject in ["boy", "girl"] {
+            let mut p = words(&v, &format!("One day a {subject} {tail}"));
+            p.push(29889);
+            assert!(p.len() >= 14 && all.iter().all(|c| c.p != p));
+            paired.push(Case {
+                label: format!("new-{i}-{subject}"),
+                p,
+                limit: 1,
+                set: "transfer",
+            });
+        }
+    }
+    for pair in paired[16..].chunks_exact(2) {
+        assert_eq!(&pair[0].p[5..], &pair[1].p[5..]);
+        assert_ne!(pair[0].p[4], pair[1].p[4]);
+    }
     let count = all.len();
     for c in &paired {
         all.push(Case {

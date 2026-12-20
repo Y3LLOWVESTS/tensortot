@@ -356,3 +356,13 @@ expanded grid. See [TT24 working principles and reproduction](native/tt24/README
 and [first high-range screen](evidence/tt24/fast/summary.txt).
 Its fast candidate rates are **not faithful Dense-equivalent inference**;
 the archived screen produced no complete-match high-range winner.
+
+### TT25 — speed-constrained frontier
+
+TT25 replaces the unconstrained repair sweep with persistent high-range
+parent selection and one-parameter mutations. Run
+`caffeinate -i bash scripts/tt25.sh search frontier-v1 1800 600`
+and `bash scripts/tt25.sh report frontier-v1`. The default floor is 600×;
+slower trials cannot become parents. See [TT25 working principles](native/tt25/README.md)
+and [archived search](evidence/tt25/summary.txt). The first 500 trials
+retained 424 approximate candidates, but none met the exact-reply gate.

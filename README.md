@@ -39,7 +39,7 @@ See the [TT18 timings](evidence/tt18/warm-rates.tsv), [TT18 audit](evidence/tt18
 
 ### Inspect the saved measurements
 
-Use a checkout containing TT20D. Confirm the revision includes `scripts/tt20d.sh` before running the latest experiments. Run the following from a new parent directory if cloning. Researchers with an existing checkout can start at the first Bash command from its root.
+Use a checkout containing TT21B. Confirm the revision includes `scripts/tt21b.sh` before running the latest experiments. Run the following from a new parent directory if cloning. Researchers with an existing checkout can start at the first Bash command from its root.
 
 ```bash
 git clone https://github.com/Y3LLOWVESTS/tensortot.git
@@ -52,7 +52,7 @@ bash scripts/tt20d-report.sh
 
 The repository check exports HEAD into a temporary directory, compares source paths and contents with the local checkout, and checks the experiment entry points and pinned dependencies. It detects uncommitted source. The report recomputes throughput and agreement from the saved tables. Neither step runs the model. The portable source export omits documentation, evidence, checksums and TSV inputs by design. Use Git for reproduction.
 
-### Requirements for TT18 through TT20D
+### Requirements for TT18 through TT21B
 
 - An Intel Mac running x86_64 macOS with AVX2 and FMA. The archived TT19 build used macOS 15.7.7, Rust 1.96.1 and four CPU threads where supported. The runner checks the target features. A native Apple Silicon build is outside this benchmark.
 - Bash, Git, the macOS command line tools, `rustc`, `shasum`, `awk`, `tar` and `curl` for download. Use `xcode-select --install` if the command line tools are missing. Install Rust with rustup if necessary. No GPU, running server, Ollama or separate K8DNZ checkout is needed for these runs.
@@ -69,6 +69,20 @@ printf '%s  %s\n' 6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a
 ```
 
 If the model is already available, skip the download and point `TINY_GGUF` at its absolute path. When the variable is unset, the runner checks `models/` and then `$HOME/Downloads/`. A failed digest check means the file needs to be replaced with the pinned checkpoint.
+
+### TT21 focused context experiments
+
+[TT21](native/tt21/README.md) compares suffix memory, paired recurrent updates and subject-conditioned ranking. On eight fresh 48-token prompts, retaining older context improved Gate from 175 to 189 of 384 next-token decisions. The combined Route predictor reached 193/384 and 0/8 complete replies. [TT21B](native/tt21b/README.md) recovered all 19 short replies using the six-layer state and a 3,872-row output bank. It measured 3,401 tokens/s at 4.72× Dense on that small screen.
+
+To check stored evidence and reproduce the focused experiments use the following commands. The first generation run prepares a local teacher cache once.
+
+```bash
+bash scripts/tt21-verify.sh
+bash scripts/tt21.sh small
+bash scripts/tt21.sh confirm
+bash scripts/tt21b.sh
+bash scripts/tt21-verify.sh latest
+```
 
 ### Trace one error, then reproduce the strict TT20D run
 

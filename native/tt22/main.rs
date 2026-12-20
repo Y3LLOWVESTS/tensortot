@@ -171,6 +171,7 @@ fn main() {
         .collect();
     assert_eq!(all.len(), 152);
     phase::check();
+    model::curve_check();
     curvature::audit(&m, out);
     for (i, text) in [
         "The little fish saw a big red",

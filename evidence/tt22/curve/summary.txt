@@ -1,0 +1,8 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+degree 1 sampled max relative error 9.661e-4
+degree 2 sampled max relative error 1.407e-5
+degree 3 sampled max relative error 2.980e-7
+Teacher calibration 1024 steps | 16 starts | tables frozen
+Setup 3.16s
+621 teacher steps per layer
+Field fit 1.98s

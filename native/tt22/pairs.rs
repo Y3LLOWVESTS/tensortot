@@ -90,7 +90,14 @@ unsafe fn exp8(x: __m256) -> __m256 {
 }
 // Value reduction uses six explicit AVX registers per head.
 #[inline]
-fn lanes(q: &State, k: &Cache, b: usize, t: usize, head: usize, dst: &mut [f32]) {
+fn lanes<const ORDER: usize>(
+    q: &State,
+    k: &Cache,
+    b: usize,
+    t: usize,
+    head: usize,
+    dst: &mut [f32],
+) {
     let h = head * H;
     let count = t + 1;
     let mut scores = [0f32; MAX];
@@ -109,7 +116,7 @@ fn lanes(q: &State, k: &Cache, b: usize, t: usize, head: usize, dst: &mut [f32])
         unsafe {
             _mm256_storeu_ps(
                 a.as_mut_ptr(),
-                exp8(_mm256_sub_ps(
+                wave_exp::<ORDER>(_mm256_sub_ps(
                     _mm256_loadu_ps(a.as_ptr()),
                     _mm256_set1_ps(peak),
                 )),
@@ -135,4 +142,87 @@ fn lanes(q: &State, k: &Cache, b: usize, t: usize, head: usize, dst: &mut [f32])
         }
     }
     dst.copy_from_slice(&a);
+}
+
+// Eight equally spaced phases within each doubling. Coarse exponent and phase
+// reconstruct the anchor, the remaining coordinate is a short local slope.
+#[inline(always)]
+unsafe fn wave_exp<const ORDER: usize>(x: __m256) -> __m256 {
+    if ORDER == 0 {
+        return exp8(x);
+    }
+    let f = |a| _mm256_set1_ps(a);
+    if _mm256_movemask_ps(_mm256_cmp_ps::<_CMP_GT_OQ>(
+        _mm256_andnot_ps(f(-0.), x),
+        f(80.),
+    )) != 0
+    {
+        let a = std::mem::transmute::<__m256, [f32; 8]>(x);
+        return std::mem::transmute::<[f32; 8], __m256>(a.map(f32::exp));
+    }
+    let tick = _mm256_cvtps_epi32(_mm256_mul_ps(x, f(8. * std::f32::consts::LOG2_E)));
+    let coarse = _mm256_srai_epi32::<3>(tick);
+    let powers = _mm256_slli_epi32::<23>(coarse);
+    let phase = _mm256_permutevar8x32_ps(
+        _mm256_setr_ps(
+            1., 1.0905077, 1.1892071, 1.2968396, 1.41421356, 1.5422108, 1.6817928, 1.8340081,
+        ),
+        tick,
+    );
+    let anchor = _mm256_castsi256_ps(_mm256_add_epi32(powers, _mm256_castps_si256(phase)));
+    let z = _mm256_cvtepi32_ps(tick);
+    let r = _mm256_fnmadd_ps(
+        z,
+        f(1.4286068e-6 / 8.),
+        _mm256_fnmadd_ps(z, f(0.693145751953125 / 8.), x),
+    );
+    let mut slope = f(1.);
+    if ORDER >= 2 {
+        let mut curvature = f(0.5);
+        if ORDER >= 3 {
+            curvature = _mm256_fmadd_ps(r, f(1. / 6.), curvature);
+        }
+        slope = _mm256_fmadd_ps(r, curvature, slope);
+    }
+    _mm256_mul_ps(anchor, _mm256_fmadd_ps(r, slope, f(1.)))
+}
+fn bend<const ORDER: usize>(g: &[f32; 2 * F]) -> [f32; F] {
+    let mut out = [0.; F];
+    for j in (0..F).step_by(8) {
+        unsafe {
+            let a = _mm256_loadu_ps(g.as_ptr().add(j));
+            let u = _mm256_loadu_ps(g.as_ptr().add(j + F));
+            let den = _mm256_add_ps(
+                _mm256_set1_ps(1.),
+                wave_exp::<ORDER>(_mm256_sub_ps(_mm256_setzero_ps(), a)),
+            );
+            _mm256_storeu_ps(
+                out.as_mut_ptr().add(j),
+                _mm256_mul_ps(u, _mm256_div_ps(a, den)),
+            );
+        }
+    }
+    out
+}
+pub fn curve_check() {
+    for (i, bound) in [0.00098, 0.000015, 0.0000005].into_iter().enumerate() {
+        let mut max = 0f32;
+        for j in -10240..10240 {
+            let x: [f32; 8] = std::array::from_fn(|l| (8 * j + l as i32) as f32 / 1024.);
+            let y: [f32; 8] = unsafe {
+                let v = _mm256_loadu_ps(x.as_ptr());
+                std::mem::transmute(match i {
+                    0 => wave_exp::<1>(v),
+                    1 => wave_exp::<2>(v),
+                    _ => wave_exp::<3>(v),
+                })
+            };
+            for (u, v) in x.into_iter().zip(y) {
+                assert!(v > 0. && v.is_finite());
+                max = max.max((v / u.exp() - 1.).abs());
+            }
+        }
+        println!("degree {} sampled max relative error {:.3e}", i + 1, max);
+        assert!(max < bound);
+    }
 }

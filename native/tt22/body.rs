@@ -32,7 +32,10 @@ impl Fused<'_> {
         for (l, layer) in self.0.layers.iter().enumerate() {
             let b = l * MAX;
             let paired = matches!(mode, Joint | Duet | Anchor | Triple);
-            let spin = matches!(mode, Spin | Duet | Anchor | Triple);
+            let spin = matches!(
+                mode,
+                Spin | Duet | Anchor | Triple | Ramp | Bend | Cubic | Fine | Safe
+            );
             let qkv = if let (0, Some((_, p))) = (l, entry) {
                 *p
             } else {
@@ -40,7 +43,9 @@ impl Fused<'_> {
                 match mode {
                     Anchor if l < 3 => tandem::<3, { 3 * D }>(&layer.q, &u),
                     Byte => tandem::<1, { 3 * D }>(&layer.q, &u),
-                    Two | Joint | Spin | Duet | Anchor => tandem::<2, { 3 * D }>(&layer.q, &u),
+                    Two | Joint | Spin | Duet | Anchor | Ramp | Bend | Cubic => {
+                        tandem::<2, { 3 * D }>(&layer.q, &u)
+                    }
                     _ => tandem::<3, { 3 * D }>(&layer.q, &u),
                 }
             };
@@ -66,7 +71,12 @@ impl Fused<'_> {
             if t < 15 {
                 for (i, h) in tmp[..D].chunks_exact_mut(H).enumerate() {
                     if spin {
-                        lanes(&q, kv, b, t, i, h);
+                        match mode {
+                            Ramp => lanes::<1>(&q, kv, b, t, i, h),
+                            Bend => lanes::<2>(&q, kv, b, t, i, h),
+                            Cubic | Safe => lanes::<3>(&q, kv, b, t, i, h),
+                            _ => lanes::<0>(&q, kv, b, t, i, h),
+                        }
                     } else {
                         attend::<false>(&q, kv, b, t, tiles, i, h);
                     }
@@ -77,7 +87,12 @@ impl Fused<'_> {
                         let i = start / H + j;
                         if i < 6 {
                             if spin {
-                                lanes(&q, kv, b, t, i, h);
+                                match mode {
+                                    Ramp => lanes::<1>(&q, kv, b, t, i, h),
+                                    Bend => lanes::<2>(&q, kv, b, t, i, h),
+                                    Cubic | Safe => lanes::<3>(&q, kv, b, t, i, h),
+                                    _ => lanes::<0>(&q, kv, b, t, i, h),
+                                }
                             } else {
                                 attend::<false>(&q, kv, b, t, tiles, i, h);
                             }
@@ -89,7 +104,9 @@ impl Fused<'_> {
 
             let a = match mode {
                 Byte => tandem::<1, D>(&layer.o, &tmp[..D]),
-                Two | Joint | Spin | Duet | Anchor => tandem::<2, D>(&layer.o, &tmp[..D]),
+                Two | Joint | Spin | Duet | Anchor | Ramp | Bend | Cubic => {
+                    tandem::<2, D>(&layer.o, &tmp[..D])
+                }
                 _ => tandem::<3, D>(&layer.o, &tmp[..D]),
             };
             for i in 0..D {
@@ -108,8 +125,10 @@ impl Fused<'_> {
                 lap(3);
                 y
             } else {
-                let second = matches!(mode, Two | Feed | Spin | Joint | Duet | Anchor)
-                    || (mode == Late && l >= 3);
+                let second = matches!(
+                    mode,
+                    Two | Feed | Spin | Joint | Duet | Anchor | Ramp | Bend | Cubic
+                ) || (mode == Late && l >= 3);
                 let hidden = if paired {
                     if second {
                         paired_gate::<2>(&layer.gate, &u)
@@ -125,7 +144,12 @@ impl Fused<'_> {
                         tandem::<3, { 2 * F }>(&layer.gate, &u)
                     };
                     lap(3);
-                    activate(&g)
+                    match mode {
+                        Ramp => bend::<1>(&g),
+                        Bend => bend::<2>(&g),
+                        Cubic | Safe => bend::<3>(&g),
+                        _ => activate(&g),
+                    }
                 };
                 lap(4);
                 if mode == Byte {

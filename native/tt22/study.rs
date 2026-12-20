@@ -22,6 +22,11 @@ pub enum Mode {
     Duet,
     Triple,
     Anchor,
+    Ramp,
+    Bend,
+    Cubic,
+    Fine,
+    Safe,
 }
 use Mode::*;
 fn fit(l: &Lab, cache: &Path, all: &[Case]) -> Vec<Map> {
@@ -221,15 +226,19 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
     let mut log =
         String::from("case\tmode\trep\ttokens\tns\tbody\thead\tsame\tfirst\tskips\tsteps\n");
     let mut raw = String::new();
+    let mut times =
+        String::from("case\tmode\tsteps\tqkv\tattention\toutput\tgate_up\tactivation\tdown\n");
     let mut cost = [0; 6];
     let mut steps = 0;
     let mut metrics = std::array::from_fn(|_| Metrics::default());
-    let modes: &[Mode] = if matches!(mode, "refine" | "confirm") {
+    let modes: &[Mode] = if mode == "refine" {
         &[
             Dense, TeamDense, Simd, Orbit, Flow, Scramble, Two, Joint, Spin, Duet, Triple, Anchor,
         ]
-    } else if mode == "fresh" {
-        &[Dense, TeamDense, Simd, Two, Duet, Triple, Anchor]
+    } else if matches!(mode, "confirm" | "fresh" | "curve") {
+        &[
+            Dense, TeamDense, Simd, Two, Spin, Fine, Ramp, Bend, Cubic, Safe,
+        ]
     } else {
         &[
             Dense, TeamDense, Simd, Replay, Slope, Orbit, Shuffled, Linear, LastWave, Byte, Two,
@@ -240,7 +249,7 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
         let take = match mode {
             "probe" => i < 3,
             "fresh" => original.set == "fresh",
-            "check" | "refine" => original.set == "dev",
+            "check" | "refine" | "curve" => original.set == "dev",
             "confirm" => original.set == "test",
             _ => false,
         };
@@ -302,6 +311,34 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
                     assert_eq!(a, &b.ids);
                 }
                 trace(l, &c, gold, &maps, &mut metrics, &mut cost);
+                if matches!(mode, "curve" | "confirm" | "fresh") {
+                    team::set(true);
+                    for (&m, r) in modes.iter().zip(&trials).skip(2) {
+                        let mut kv = Cache::new();
+                        let mut mem = History::default();
+                        let mut components = [0; 6];
+                        for &t in c.p.iter().chain(r.ids.iter().take(r.ids.len() - 1)) {
+                            l.panels.evolve::<true>(
+                                t,
+                                &mut kv,
+                                &l.first,
+                                &l.tiles,
+                                m,
+                                &maps,
+                                &mut mem,
+                                &mut components,
+                                |_, _, _| {},
+                            );
+                        }
+                        write!(times, "{}\t{m:?}\t{}", c.label, c.p.len() + r.ids.len() - 1)
+                            .unwrap();
+                        for ns in components {
+                            write!(times, "\t{ns}").unwrap();
+                        }
+                        times.push('\n');
+                    }
+                    team::set(false);
+                }
                 steps += c.p.len() + gold.len() - 1;
             }
         }
@@ -335,6 +372,9 @@ pub fn run(l: &mut Lab, head: &Head, all: &[Case], cache: &Path, out: &Path, mod
     .zip(cost)
     {
         writeln!(profile, "{name}\t{steps}\t{ns}").unwrap();
+    }
+    if times.lines().count() > 1 {
+        fs::write(out.join("components.tsv"), times).unwrap();
     }
     for (file, data) in [
         ("output.ids", raw),

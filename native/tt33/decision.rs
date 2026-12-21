@@ -1,0 +1,166 @@
+// The same quantized head as TT12. Widen both pruning tests so every
+// competitor within 2*r of the leading score survives to a full row dot.
+// Envelope::new checks that every row has Euclidean norm less than one.
+pub fn separation33(h: &Head, a: usize, b: usize) -> f64 {
+    let (u, v) = (weight(h, a), weight(h, b));
+    u.iter()
+        .zip(v)
+        .map(|(x, y)| (x - y) * (x - y))
+        .sum::<f64>()
+        .sqrt()
+}
+pub fn risk33(h: &Head, a: usize, b: usize, gap: f32, r: f64) -> bool {
+    if a == b {
+        return false;
+    }
+    if gap <= 0.0 {
+        return true;
+    }
+    if gap as f64 > 2. * r {
+        return false;
+    }
+    gap as f64 <= r * separation33(h, a, b)
+}
+impl Bands {
+    pub fn screen33(
+        &mut self,
+        e: &mut Envelope,
+        original: &Head,
+        x: &State,
+        radius: f64,
+        extra: &mut Vec<(usize, f32)>,
+    ) -> (usize, bool) {
+        extra.clear();
+        let span = (2. * radius) as f32 + 0.0001;
+        const FOUR: bool = true;
+        let q: [Input; 9] = std::array::from_fn(|j| Input::make(&x[j * 32..][..32]));
+        e.score(&q, 0, FIRST);
+        let mut win = f32::NEG_INFINITY;
+        let mut token = usize::MAX;
+        for i in 0..FIRST {
+            if e.scores[i] > win || (e.scores[i] == win && e.ids[i] < token) {
+                win = e.scores[i];
+                token = e.ids[i];
+            }
+        }
+        let (mut z, mut sq) = (0f64, 0f64);
+        let mut biases = [0i32; 9];
+        for (j, u) in q.iter().enumerate() {
+            let mut dot = 0f64;
+            let mut ss = 0i32;
+            for (k, &v) in u.q.iter().enumerate() {
+                dot += e.anchor[j * 32 + k] * v as f64;
+                ss += v as i32 * v as i32;
+                biases[j] += v as i32;
+            }
+            z += dot * u.d as f64;
+            sq += ss as f64 * (u.d as f64 * u.d as f64);
+        }
+        let norm = sq.sqrt();
+        assert!(norm.is_finite() && norm <= 1e7 && win.is_finite());
+        let slack = 1e-5 * (1. + norm);
+        let cut = e.bands.partition_point(|b| {
+            (if z >= 0. { b.hi } else { b.lo }) * z + b.radius * norm + slack < (win - span) as f64
+        });
+        let end = U - GROUP * cut;
+        self.touched = end;
+        self.survivors = FIRST;
+        let compact = if FOUR { &self.four } else { &self.seven };
+        let radii = if FOUR { &self.rad4 } else { &self.rad7 };
+        let factors = &e.factors;
+        let len = if FOUR { 4 } else { 8 };
+        assert_eq!(compact.len(), U / 8 * 9 * len);
+        assert_eq!(factors.len(), U / 8 * 9);
+        // Quantization remainder plus a conservative rounding allowance for
+        // both nine-block sums, radius conversion and the final upper bound.
+        let slack = (4e-5 * (1. + norm)) as f32;
+        if end > FIRST {
+            crate::split(&mut e.scores[FIRST..end], |off, dst| unsafe {
+                let ones = _mm256_set1_epi16(1);
+                let mask = _mm256_set1_epi8(15);
+                for (i, out) in dst.chunks_exact_mut(8).enumerate() {
+                    let row = FIRST + off + i * 8;
+                    let mut y = _mm256_setzero_ps();
+                    for j in 0..9 {
+                        let k = row / 8 * 9 + j;
+                        let mut sum = _mm256_setzero_si256();
+                        let ptr = compact.as_ptr().add(k * len);
+                        let src = q[j].q.as_ptr().cast::<i32>();
+                        if FOUR {
+                            for g in 0..4 {
+                                let w = _mm256_loadu_si256(ptr.add(g).cast());
+                                let low = _mm256_and_si256(w, mask);
+                                let hi = _mm256_and_si256(_mm256_srli_epi16::<4>(w), mask);
+                                let a = _mm256_set1_epi32(std::ptr::read_unaligned(src.add(g)));
+                                let b = _mm256_set1_epi32(std::ptr::read_unaligned(src.add(g + 4)));
+                                sum = _mm256_add_epi16(sum, _mm256_maddubs_epi16(low, a));
+                                sum = _mm256_add_epi16(sum, _mm256_maddubs_epi16(hi, b));
+                            }
+                            sum = _mm256_slli_epi32::<5>(_mm256_madd_epi16(sum, ones));
+                        } else {
+                            for g in 0..8 {
+                                let w = _mm256_loadu_si256(ptr.add(g).cast());
+                                let a = _mm256_set1_epi32(std::ptr::read_unaligned(src.add(g)));
+                                sum = _mm256_add_epi32(
+                                    sum,
+                                    _mm256_madd_epi16(_mm256_maddubs_epi16(w, a), ones),
+                                );
+                            }
+                            sum = _mm256_slli_epi32::<2>(sum);
+                        }
+                        let correction = if FOUR { 241 } else { 255 };
+                        let raw = _mm256_sub_epi32(sum, _mm256_set1_epi32(biases[j] * correction));
+                        let scale = _mm256_mul_ps(
+                            _mm256_set1_ps(0.5 * q[j].d),
+                            _mm256_loadu_ps(factors[k].as_ptr()),
+                        );
+                        y = _mm256_add_ps(y, _mm256_mul_ps(scale, _mm256_cvtepi32_ps(raw)));
+                    }
+                    let pad = _mm256_mul_ps(
+                        _mm256_loadu_ps(radii[row..].as_ptr()),
+                        _mm256_set1_ps(norm as f32),
+                    );
+                    _mm256_storeu_ps(
+                        out.as_mut_ptr(),
+                        _mm256_add_ps(y, _mm256_add_ps(pad, _mm256_set1_ps(slack))),
+                    );
+                }
+            });
+        }
+        for base in (FIRST..end).step_by(8) {
+            let mut keep = unsafe {
+                _mm256_movemask_ps(_mm256_cmp_ps::<_CMP_GE_OQ>(
+                    _mm256_loadu_ps(e.scores[base..].as_ptr()),
+                    _mm256_set1_ps(win - span),
+                )) as u32
+            };
+            while keep != 0 {
+                let i = base + keep.trailing_zeros() as usize;
+                keep &= keep - 1;
+                if e.scores[i] < win - span {
+                    continue;
+                }
+                let row = e.order[i];
+                let mut exact = [0.0];
+                fast_project(
+                    &original.packed[row * 306..][..306],
+                    &original.unique_scales[row * 9..][..9],
+                    &q,
+                    &mut exact,
+                );
+                self.survivors += 1;
+                extra.push((row, exact[0]));
+                if exact[0] > win || (exact[0] == win && e.ids[i] < token) {
+                    win = exact[0];
+                    token = e.ids[i];
+                }
+            }
+        }
+        let a = original.row(token);
+        let danger = (0..FIRST).any(|i| risk33(original, a, e.order[i], win - e.scores[i], radius))
+            || extra
+                .iter()
+                .any(|&(row, score)| risk33(original, a, row, win - score, radius));
+        (token, danger)
+    }
+}

@@ -1,0 +1,18 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Calibration | 1024 steps | 16 training starts
+Metal Intel(R) Iris(TM) Plus Graphics 645 | width 32 | 6 layers | 15072 unique Q8 rows | strict math
+Setup 1.33s | 8 starts at original limits | mirrored passes | batch one
+Metal-F32 calibration | 1 vs 8 positions per submit 29218/24374 us per request | split device body/head 2225.2/431.9 us | Dense agreement true
+Metal-Q4 calibration | 1 vs 8 positions per submit 24221/19655 us per request | split device body/head 1747.0/410.4 us | Dense agreement true
+Pass 1 complete | 8 requests per method
+Pass 2 complete | 8 requests per method
+Wall includes prompt, generation and readback | excludes EOS from token count | 10x Flow 34189.6 tok/s (29.25 us/token)
+Dense          751.4 tok/s | 0.2198x Flow | 16/16 complete vs Dense | 896 emitted / 896 decisions
+Flow          3419.0 tok/s | 1.0000x Flow | 16/16 complete vs Dense | 896 emitted / 896 decisions
+Metal-F32      412.3 tok/s | 0.1206x Flow | 16/16 complete vs Dense | 896 emitted / 896 decisions
+  Wall/device/encode 2425.51/2049.73/279.97 us per emitted token | 140 submits | 1078 aligned KV positions x6 | max |diff| 5.722e-6
+  Pass wall ratios 0.1188x / 0.1226x | KEEP CPU
+Metal-Q4       421.6 tok/s | 0.1233x Flow | 16/16 complete vs Dense | 896 emitted / 896 decisions
+  Wall/device/encode 2371.69/1965.96/298.61 us per emitted token | 140 submits | 1078 aligned KV positions x6 | max |diff| 5.722e-6
+  Pass wall ratios 0.1228x / 0.1239x | KEEP CPU
+Measured sample only | no backend change

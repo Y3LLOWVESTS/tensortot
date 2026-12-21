@@ -1,0 +1,15 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Calibration | 1024 steps | 16 training starts
+Ring layout | 3732480 body bytes and 2712960 bound bytes | inverse PASS | setup 1.54s encode 84.64 ms
+Flow | qkv=[0, 0, 0, 0, 0, 0] output=[0, 0, 0, 0, 0, 0] ffn=[0, 0, 0, 0, 0, 0] ring_head=false
+Ring | qkv=[0, 0, 0, 0, 0, 0] output=[0, 0, 0, 0, 0, 0] ffn=[0, 0, 0, 0, 0, 0] ring_head=false
+Field | qkv=[0, 0, 0, 0, 0, 0] output=[0, 0, 0, 0, 0, 0] ffn=[0, 0, 0, 0, 0, 0] ring_head=false
+Frozen | tune 0.20s | 32 starts (24 TT40, 8 fresh) | two mirrored passes
+Audit | 1952 decisions | exact Ring state and KV PASS | both heads exhaustive PASS | Three/Dense errors 0 | Field/Dense 0
+Dense 735.3 | TeamDense 1710.4 | 10x Dense target 7353.3 tok/s
+Flow    3776.2 tok/s | 5.14x Dense 2.21x Team | 64/64 replies | pre/body/head 22.24/187.75/54.50 us | state exact
+Ring    3757.3 tok/s | 5.11x Dense 2.20x Team | 64/64 replies | pre/body/head 22.32/188.59/54.92 us | state exact
+      vs Flow 0.995x / 0.995x | median 1.002x | reserved 1.017x | NO PROMOTION
+Field   3832.3 tok/s | 5.21x Dense 2.24x Team | 64/64 replies | pre/body/head 22.41/184.81/53.38 us | state exact
+      vs Flow 1.021x / 1.008x | median 1.004x | reserved 1.038x | NO PROMOTION
+KEEP Flow | no qualifying gain

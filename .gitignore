@@ -65,3 +65,7 @@ codebundle*.md
 *.key
 .envrc
 /codebundles/
+/gpu/target/
+/gpu02/target/
+/external/llama.cpp/
+/gpu02/decoder.metal.before-race-fix

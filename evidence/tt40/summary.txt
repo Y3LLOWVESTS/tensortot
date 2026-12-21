@@ -1,0 +1,12 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Calibration | 1024 steps | 16 training starts
+Frozen | layers=[1, 1, 1, 1, 1, 1] (0 Three, 1 Relay, 2 Coupled) | prefix=true refs=false parallel_head=true
+Setup 1.15s | scheduling 0.13s | 16 historical + 8 reserved starts | two mirrored passes
+Audit | 1488 decisions | all six KV writes match Three | both heads match exhaustive | Three vs Dense 0 errors
+Reference | Dense 751.7 | TeamDense 1776.6 tok/s | 400x budget 3.326 us
+Three  3648.8 tok/s (3648.8 excl EOS) | 4.85x Dense 2.05x Team | 48/48 replies | pre/body/head 30.81/197.46/45.45 us
+Relay  3884.1 tok/s (3884.1 excl EOS) | 5.17x Dense 2.19x Team | 48/48 replies | pre/body/head 29.92/181.90/45.30 us
+      vs Three 1.078x / 1.050x | median 1.064x | wins 43/48 | reserved 1.053x | PASS
+Flow   3951.1 tok/s (3951.1 excl EOS) | 5.26x Dense 2.22x Team | 48/48 replies | pre/body/head 20.16/181.32/51.30 us
+      vs Three 1.108x / 1.057x | median 1.092x | wins 39/48 | reserved 1.056x | PASS
+ADVANCE Flow | sample gain 1.083x | scheduling break-even 6034 IDs | 400x sample goal NOT MET

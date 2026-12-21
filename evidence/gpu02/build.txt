@@ -1,0 +1,15 @@
+rustc 1.96.1 (31fca3adb 2026-06-26)
+binary: rustc
+commit-hash: 31fca3adb283cc9dfd56b49cdee9a96eb9c96ffd
+commit-date: 2026-06-26
+host: x86_64-apple-darwin
+release: 1.96.1
+LLVM version: 22.1.2
+cargo 1.96.1 (356927216 2026-06-26)
+mode=micro
+model=6151b1929d7f5aa3385d9ddef3393e55587c0a55de661562322bc51dfda93a04
+flags=-C target-cpu=native
+Intel(R) Core(TM) i5-8257U CPU @ 1.40GHz
+88fd64d0d30b6ad1c320584028976144f60af6a11ba0186eadd4e15bfde86f87  gpu02/source.sha256
+9a4d8b295d1cd83448fa332b7648bdec33e28d85288fe0c5cead2cedca7e0dac  gpu02/inputs.sha256
+a8972d78b06e4f995fec63e7f80835b6dd044eafd90c3599bbd6889433ca965b  build/gpu02/target/release/gpu02

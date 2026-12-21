@@ -1,0 +1,2 @@
+name	engine	config	parent	decisions	hits	covered	replies	prompts	tok_s	dense_tok_s	x_dense	source
+tt25-suffix-wide	tt25	f0-w64-n1-b0-r0-a4-c2-t0-g0-e7	f0-w64-n1-b0-r0-a4-c2-t0-g0-e0	1264	573	1187	0	15	804845.885	751.805	1070.55076037	evidence/tt25/high.tsv

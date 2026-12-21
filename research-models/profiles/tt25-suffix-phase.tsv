@@ -1,0 +1,2 @@
+name	engine	config	parent	decisions	hits	covered	replies	prompts	tok_s	dense_tok_s	x_dense	source
+tt25-suffix-phase	tt25	f3-w4-n1-b0-r0-a4-c2-t0-g0-e5	f3-w4-n1-b0-r0-a4-c2-t0-g0-e0	1264	579	933	0	15	2136081.849	751.805	2841.26947648	evidence/tt25/high.tsv

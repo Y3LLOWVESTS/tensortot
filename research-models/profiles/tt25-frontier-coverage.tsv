@@ -1,0 +1,2 @@
+name	engine	config	parent	decisions	hits	covered	replies	prompts	tok_s	dense_tok_s	x_dense	source
+tt25-frontier-coverage	tt25	f4-w64-n2-b0-r0-a4-c2-t0-g0-e7	f4-w64-n2-b0-r0-a4-c2-t0-g0-e0	1264	522	1194	0	15	396682.694	613.652	646.42972308	evidence/tt25/user-frontier/ledger.tsv

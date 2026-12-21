@@ -1,0 +1,2 @@
+name	engine	config	parent	decisions	hits	covered	replies	prompts	tok_s	dense_tok_s	x_dense	source
+tt25-frontier-gradient-16	tt25	f3-w16-n1-b0-r0-a4-c2-t0-g1-e5	f3-w24-n1-b0-r0-a4-c2-t0-g1-e5	1264	587	1107	0	15	638950.382	613.652	1041.22646425	evidence/tt25/user-frontier/ledger.tsv

@@ -1,0 +1,2 @@
+name	engine	config	parent	decisions	hits	covered	replies	prompts	tok_s	dense_tok_s	x_dense	source
+tt25-wave-route-record	tt25	f2-w4-n6-b8-r0-a4-c2-t0-g0-e0	f2-w4-n5-b8-r0-a4-c2-t0-g0-e0	1264	472	764	0	15	6222662.010	613.652	10140.38106913	evidence/tt25/user-frontier/ledger.tsv

@@ -1,0 +1,4 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+TT24 field fit | 32705 teacher decisions | contextual rows 49902
+f2-w4-n2-b8-r0 | 6020964 draft tok/s | 12590.20x Dense | 476 hits | 761 covered | 0/15 complete replies

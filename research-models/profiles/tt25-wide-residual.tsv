@@ -1,0 +1,2 @@
+name	engine	config	parent	decisions	hits	covered	replies	prompts	tok_s	dense_tok_s	x_dense	source
+tt25-wide-residual	tt25	f6-w32-n1-b0-r0-a4-c1-t0-g0-e0	f6-w32-n2-b0-r0-a4-c1-t0-g0-e0	1264	578	1164	0	15	660994.957	751.805	879.21012776	evidence/tt25/high.tsv

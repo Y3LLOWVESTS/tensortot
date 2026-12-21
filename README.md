@@ -4,6 +4,43 @@ TensorTot is an experimental Rust engine for single-sequence CPU generation. We 
 
 ## Preliminary results on a 2019 Intel MacBook Pro
 
+### Saved high-throughput draft model recipes
+
+**TT24 Wave Route emitted 6,292,596 draft tokens/s at 9,977.02× its original Dense baseline (630.71 tokens/s).** TT25's completed high-range frontier recorded a 6,222,662 draft tokens/s configuration at 10,140.38× its independently measured Dense baseline (613.65 tokens/s). These are autonomous **approximate candidate generators**, not faithful LLM inference throughput. Both reproduced **0/15 complete replies**. The highest fixed-history agreement found in the completed local TT25 frontier was 587/1,264 (46.44%).
+
+The following are individually frozen, runnable model recipes. Each name links to its configuration, measured baseline, results and source evidence. Prediction coverage and accuracy come from a separate Dense-history audit, not from parallel generation or supplying gold tokens to the decoder.
+
+| Saved draft recipe | Draft tokens/s | Dense tokens/s | vs Dense | Next-token hits | Candidate coverage | Complete replies |
+|---|---:|---:|---:|---:|---:|---:|
+| [tt24-wave-route-record](research-models/profiles/tt24-wave-route-record.tsv) | 6292596 | 630.71 | 9977.02× | 476/1264 (37.66%) | 761/1264 (60.21%) | 0/15 |
+| [tt24-suffix-blend-wide](research-models/profiles/tt24-suffix-blend-wide.tsv) | 608127 | 749.57 | 811.30× | 561/1264 (44.38%) | 1187/1264 (93.91%) | 0/15 |
+| [tt24-context-blend-wide](research-models/profiles/tt24-context-blend-wide.tsv) | 471261 | 749.57 | 628.71× | 532/1264 (42.09%) | 1192/1264 (94.30%) | 0/15 |
+| [tt25-suffix-gradient](research-models/profiles/tt25-suffix-gradient.tsv) | 2048859 | 751.80 | 2725.25× | 581/1264 (45.97%) | 914/1264 (72.31%) | 0/15 |
+| [tt25-suffix-phase](research-models/profiles/tt25-suffix-phase.tsv) | 2136082 | 751.80 | 2841.27× | 579/1264 (45.81%) | 933/1264 (73.81%) | 0/15 |
+| [tt25-weight-context](research-models/profiles/tt25-weight-context.tsv) | 585271 | 751.80 | 778.49× | 578/1264 (45.73%) | 1171/1264 (92.64%) | 0/15 |
+| [tt25-wide-residual](research-models/profiles/tt25-wide-residual.tsv) | 660995 | 751.80 | 879.21× | 578/1264 (45.73%) | 1164/1264 (92.09%) | 0/15 |
+| [tt25-suffix-wide](research-models/profiles/tt25-suffix-wide.tsv) | 804846 | 751.80 | 1070.55× | 573/1264 (45.33%) | 1187/1264 (93.91%) | 0/15 |
+| [tt25-wave-route-record](research-models/profiles/tt25-wave-route-record.tsv) | 6222662 | 613.65 | 10140.38× | 472/1264 (37.34%) | 764/1264 (60.44%) | 0/15 |
+| [tt25-frontier-gradient-wide](research-models/profiles/tt25-frontier-gradient-wide.tsv) | 404965 | 613.65 | 659.93× | 587/1264 (46.44%) | 1177/1264 (93.12%) | 0/15 |
+| [tt25-frontier-gradient-16](research-models/profiles/tt25-frontier-gradient-16.tsv) | 638950 | 613.65 | 1041.23× | 587/1264 (46.44%) | 1107/1264 (87.58%) | 0/15 |
+| [tt25-frontier-coverage](research-models/profiles/tt25-frontier-coverage.tsv) | 396683 | 613.65 | 646.43× | 522/1264 (41.30%) | 1194/1264 (94.46%) | 0/15 |
+
+The [saved model registry](research-models/README.md) preserves 3,238 high-range measurements, including 486 TT24, 424 TT25 pilot and 2,328 completed local TT25 frontier records. Some recipes were measured more than once. The local run finished 2,572 trials; its 244 sub-floor rejections remain in the archived ledger, not the high-range registry. The results reflect the baseline and system load of each run and must not be pooled as a single speed comparison.
+
+Run a frozen model directly without starting the search engine:
+
+```bash
+bash scripts/tt-models.sh list
+bash scripts/tt-models.sh run tt24-wave-route-record
+bash scripts/tt-models.sh run tt25-suffix-gradient
+bash scripts/tt-models.sh export frontier-v1
+```
+
+The last command saves individual recipe files for all archived records and any available retained 600×+ records from the local TT25 session. The original checkpoint and frozen teacher cache are required; separate model weights are not bundled. Full independent evaluation is available by adding `full` to a run command. See [model reproduction and definitions](research-models/README.md).
+
+### Faithful models and earlier experiments
+
+
 **[TT20D](native/tt20d/README.md) matched 144/144 replies at 3,605 tokens/s with Simd across all groups, 4.99× Dense and 2.14× TeamDense.** Recall generated 521,022 draft tokens/s on the same pooled workload and diverged by the eighth token on every prompt. The experiment excluded training histories beginning with any evaluation prompt.
 
 **TT18 Echo produced 420,700 draft tokens/s at 613× Dense. It reproduced 0 of 114 replies.** In the same experiment, Simd produced 2,926 tokens/s at 4.26× Dense with 114/114 replies identical.
@@ -39,7 +76,7 @@ See the [TT18 timings](evidence/tt18/warm-rates.tsv), [TT18 audit](evidence/tt18
 
 ### Inspect the saved measurements
 
-Use a checkout containing TT22. Confirm the revision includes `scripts/tt22.sh` before running the latest experiments. Run the following from a new parent directory if cloning. Researchers with an existing checkout can start at the first Bash command from its root.
+Use a checkout containing the saved model catalog. Confirm the revision includes `scripts/tt-models.sh` before running the latest experiments. Run the following from a new parent directory if cloning. Researchers with an existing checkout can start at the first Bash command from its root.
 
 ```bash
 git clone https://github.com/Y3LLOWVESTS/tensortot.git
@@ -52,7 +89,7 @@ bash scripts/tt20d-report.sh
 
 The repository check exports HEAD into a temporary directory, compares source paths and contents with the local checkout, and checks the experiment entry points and pinned dependencies. It detects uncommitted source. The report recomputes throughput and agreement from the saved tables. Neither step runs the model. The portable source export omits documentation, evidence, checksums and TSV inputs by design. Use Git for reproduction.
 
-### Requirements for TT18 through TT22
+### Requirements for TT18 through TT25 and saved model recipes
 
 - An Intel Mac running x86_64 macOS with AVX2 and FMA. The archived TT19 build used macOS 15.7.7, Rust 1.96.1 and four CPU threads where supported. The runner checks the target features. A native Apple Silicon build is outside this benchmark.
 - Bash, Git, the macOS command line tools, `rustc`, `shasum`, `awk`, `tar` and `curl` for download. Use `xcode-select --install` if the command line tools are missing. Install Rust with rustup if necessary. No GPU, running server, Ollama or separate K8DNZ checkout is needed for these runs.

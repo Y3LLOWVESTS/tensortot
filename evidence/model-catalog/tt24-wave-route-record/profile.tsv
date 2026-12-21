@@ -1,0 +1,2 @@
+name	engine	config	parent	decisions	hits	covered	replies	prompts	tok_s	dense_tok_s	x_dense	source
+tt24-wave-route-record	tt24	f2-w4-n2-b8-r0	-	1264	476	761	0	15	6292595.746	630.709	9977.02205	evidence/tt24/expanded/results/f2-w4-n2-b8-r0.tsv

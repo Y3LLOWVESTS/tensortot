@@ -1,0 +1,2 @@
+name	engine	config	parent	decisions	hits	covered	replies	prompts	tok_s	dense_tok_s	x_dense	source
+tt24-suffix-blend-wide	tt24	f3-w64-n2-b0-r0	-	1264	561	1187	0	15	608126.646	749.566	811.30491	evidence/tt24/expanded/results/f3-w64-n2-b0-r0.tsv

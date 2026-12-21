@@ -4,6 +4,10 @@ TensorTot is an experimental Rust engine for single-sequence CPU generation. We 
 
 ## Preliminary results on a 2019 Intel MacBook Pro
 
+### TT26 direct checks of two frozen drafts
+
+On [160 prompts](evidence/tt26/full/summary.txt), the TT24 and TT25 drafts ran at 826.95× and 617.41× Dense with 0 complete matches each. With six-layer verification, **Proof24 matched 160/160 at 3,786.0 tokens/s (5.07×)** and **Proof25 matched 160/160 at 3,780.8 tokens/s (5.06×)**. The same-run Simd control reached 5.04×. The 400× target remains open. [Working principles and reproduction](native/tt26/README.md) · [Raw token IDs](evidence/tt26/full/replies.tsv)
+
 ### Saved high-throughput draft model recipes
 
 **TT24 Wave Route emitted 6,292,596 draft tokens/s at 9,977.02× its original Dense baseline (630.71 tokens/s).** TT25's completed high-range frontier recorded a 6,222,662 draft tokens/s configuration at 10,140.38× its independently measured Dense baseline (613.65 tokens/s). These are autonomous **approximate candidate generators**, not faithful LLM inference throughput. Both reproduced **0/15 complete replies**. The highest fixed-history agreement found in the completed local TT25 frontier was 587/1,264 (46.44%).

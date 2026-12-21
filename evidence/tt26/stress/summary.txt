@@ -1,0 +1,20 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+TT24 field fit | 32705 teacher decisions | contextual rows 49902
+QK | 21504 paired rotation checks | max difference 0.0000019 | 16777216 bytes per map
+Suffix states 117318
+Fit 11.12s
+15 starts | 1264 decisions | Dense 717.9 | TeamDense 1746.6 | 400x 3.482 us
+TT24 | plain 561 gate 622 | fixed 134 lost 73 covered 1187 mix 651 mix-cover 1196
+TT25 | plain 587 gate 633 | fixed 118 lost 72 covered 1177 mix 656 mix-cover 1185
+TT24 620056.2 tok/s 863.71x Dense 355.00x Team | 0/30 | pre/draft/body/head 0.00/0.00/0.00/0.00 us | corrected 0/0 pairs 0/0
+TT25 466234.1 tok/s 649.44x Dense 266.94x Team | 0/30 | pre/draft/body/head 0.00/0.00/0.00/0.00 us | corrected 0/0 pairs 0/0
+Gate24 321673.2 tok/s 448.07x Dense 184.17x Team | 0/30 | pre/draft/body/head 0.00/0.00/0.00/0.00 us | corrected 0/0 pairs 0/0
+Gate25 252221.6 tok/s 351.33x Dense 144.41x Team | 0/30 | pre/draft/body/head 0.00/0.00/0.00/0.00 us | corrected 0/0 pairs 0/0
+Simd 3747.1 tok/s 5.22x Dense 2.15x Team | 30/30 | pre/draft/body/head 20.71/0.06/200.60/44.91 us | corrected 0/0 pairs 0/0
+Proof24 3822.0 tok/s 5.32x Dense 2.19x Team | 30/30 | pre/draft/body/head 19.88/3.56/195.82/41.73 us | corrected 1406/2528 pairs 0/0
+Proof25 3764.0 tok/s 5.24x Dense 2.16x Team | 30/30 | pre/draft/body/head 21.62/5.97/195.77/41.65 us | corrected 1354/2528 pairs 0/0
+Pair24 3665.3 tok/s 5.11x Dense 2.10x Team | 30/30 | pre/draft/body/head 20.11/6.58/203.58/41.89 us | corrected 1086/2066 pairs 462/572
+Pair25 3622.3 tok/s 5.05x Dense 2.07x Team | 30/30 | pre/draft/body/head 20.33/8.38/204.31/42.38 us | corrected 1046/2050 pairs 478/586
+Mix24 181721.9 tok/s 253.13x Dense 104.04x Team | 0/30 | pre/draft/body/head 0.00/0.00/0.00/0.00 us | corrected 0/0 pairs 0/0
+Mix25 153400.1 tok/s 213.68x Dense 87.83x Team | 0/30 | pre/draft/body/head 0.00/0.00/0.00/0.00 us | corrected 0/0 pairs 0/0

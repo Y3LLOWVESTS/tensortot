@@ -1,0 +1,20 @@
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+Teacher calibration 1024 steps | 16 starts | tables frozen
+TT24 field fit | 32705 teacher decisions | contextual rows 49902
+QK | 21504 paired rotation checks | max difference 0.0000019 | 16777216 bytes per map
+Suffix states 117318
+Fit 11.10s
+160 starts | 12352 decisions | Dense 746.9 | TeamDense 1844.8 | 400x 3.347 us
+TT24 | plain 5621 gate 6123 | fixed 1372 lost 870 covered 11590 mix 6419 mix-cover 11650
+TT25 | plain 5764 gate 6167 | fixed 1281 lost 878 covered 11459 mix 6450 mix-cover 11528
+TT24 617624.5 tok/s 826.95x Dense 334.78x Team | 0/160 | pre/draft/body/head 0.00/0.00/0.00/0.00 us | corrected 0/0 pairs 0/0
+TT25 461126.7 tok/s 617.41x Dense 249.95x Team | 0/160 | pre/draft/body/head 0.00/0.00/0.00/0.00 us | corrected 0/0 pairs 0/0
+Gate24 325079.6 tok/s 435.25x Dense 176.21x Team | 0/160 | pre/draft/body/head 0.00/0.00/0.00/0.00 us | corrected 0/0 pairs 0/0
+Gate25 254632.5 tok/s 340.93x Dense 138.02x Team | 0/160 | pre/draft/body/head 0.00/0.00/0.00/0.00 us | corrected 0/0 pairs 0/0
+Simd 3762.6 tok/s 5.04x Dense 2.04x Team | 160/160 | pre/draft/body/head 22.11/0.06/198.04/44.95 us | corrected 0/0 pairs 0/0
+Proof24 3786.0 tok/s 5.07x Dense 2.05x Team | 160/160 | pre/draft/body/head 20.47/3.78/196.76/42.42 us | corrected 6731/12352 pairs 0/0
+Proof25 3780.8 tok/s 5.06x Dense 2.05x Team | 160/160 | pre/draft/body/head 20.49/6.01/195.30/42.00 us | corrected 6588/12352 pairs 0/0
+Pair24 3660.0 tok/s 4.90x Dense 1.98x Team | 160/160 | pre/draft/body/head 19.96/6.90/203.42/42.23 us | corrected 5289/10301 pairs 2051/2649
+Pair25 3630.6 tok/s 4.86x Dense 1.97x Team | 160/160 | pre/draft/body/head 19.36/8.72/204.37/42.27 us | corrected 5183/10204 pairs 2148/2776
+Mix24 175246.7 tok/s 234.64x Dense 94.99x Team | 0/160 | pre/draft/body/head 0.00/0.00/0.00/0.00 us | corrected 0/0 pairs 0/0
+Mix25 151529.6 tok/s 202.88x Dense 82.14x Team | 0/160 | pre/draft/body/head 0.00/0.00/0.00/0.00 us | corrected 0/0 pairs 0/0

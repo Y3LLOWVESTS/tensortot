@@ -1,0 +1,13 @@
+# GPU04 — paired activation palette screen
+
+Run bash scripts/gpu04.sh once from the TensorTot repository. No new dependencies. GPU02, GPU03 and CPU Flow are untouched.
+
+The original packed Q4_0 byte contains two signed coefficients a=lo-8 and b=hi-8 at positions 16 apart. A block's contribution is its stored scale times the sum of the 16 paired responses a*x+b*z. Instead of decoding two coefficients and multiplying them for each row, compute a shared activation palette once, indexed by the packed color byte itself. For the antipodal form, P(c)=(lo-7.5)x+(hi-7.5)z; P(255-c)=-P(c), and the original paired response is P(c)-(x+z)/2. The identity is exact over real or doubled integer arithmetic; the Metal experiment uses float32 and does not assume bitwise equivalence.
+
+Five operators: GPU02's direct inner loop and 4-row/64-thread group; pair-direct with one scale multiplication per pair; full 256-entry palette; antipodal 128-entry palette; separable 32-entry palette (16 products for each of the two coordinates). All use original scales and byte layout. Palette generation, barrier and projection are included in timed command buffers. No native SIMD width assumption.
+
+Real inputs: frozen TinyStories, two independent starts (The sun, One day), original dense causal forward pass, all six layers. Capture the normalized FFN input and the post-gate hidden input. Gate and up are evaluated together as 1536 rows, down as 288 rows. Gate activation itself is outside the measured operator, as are attention, norms, output head, host/model initialization and token generation. The GPU02 control uses its projection arithmetic and group geometry, not its entire decoder. A float64 direct calculation from frozen bytes checks every output element against abs(error) <= 1e-4 + 2e-5*abs(reference). This is an operator screen, not token equivalence.
+
+Warm each method. Two timed passes reverse case and method order. Each family is dispatched over 12 real matrix/input pairs per method per pass. Report device and wall times per projection, GPU02 ratios and numerical agreement. GPU timestamps must be available. Selection requires correctness, >10% device speedup and lower wall time in both passes; require combined selected device speedup >=1.5x to advance to a decoder trial. Results are screening evidence only: two contexts and two passes do not establish general performance.
+
+If no operator passes, do not integrate or simply tune this layout endlessly. The computational saving may be outweighed by palette construction, memory footprint and gathers. Report the actual results and reconsider algorithmic reuse or model architecture rather than extrapolate a 10x claim.

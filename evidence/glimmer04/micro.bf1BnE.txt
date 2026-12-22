@@ -1,0 +1,15 @@
+GLIMMER04 | 3 real Q4_K FFN matrices | 8 deterministic signed-byte inputs | no inference
+AVX2/F16C | 4 workers | F_NOCACHE | max 32 MiB staging | same packed bytes
+blk.0.ffn_gate.weight | single 0.315s | tandem1 0.257s | shared2 0.124s | shared4 0.064s | shared8 0.043s | 8-way 6.04x | PASS
+blk.0.ffn_up.weight | single 0.301s | tandem1 0.232s | shared2 0.132s | shared4 0.062s | shared8 0.062s | 8-way 3.78x | PASS
+blk.0.ffn_down.weight | single 0.320s | tandem1 0.251s | shared2 0.118s | shared4 0.063s | shared8 0.045s | 8-way 5.59x | PASS
+Total | serial1 0.936s | tandem1 0.740s | shared2 0.373s | shared4 0.190s | shared8 0.149s
+Same tandem schedule speedup | 2 1.981x | 4 3.895x | 8 4.968x
+Packed payload per 8 outputs | single 1794244608 B | pair 897122304 B | four 448561152 B | eight 224280576 B
+Verification | 372736 scores x 4 bitwise comparisons | 72 independent scalar reference scores | PASS
+5x inference target | NOT MEASURED | no tokens committed
+real 2.69
+user 2.27
+sys 1.67
+System Pageins: 50991 pages
+System Swapouts: 0 pages

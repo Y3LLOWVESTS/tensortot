@@ -1,0 +1,29 @@
+GLIMMER03 | 8/52 layers
+Payload per pass: 2178490368 bytes
+Tandem buffers: 519 MiB
+F_NOCACHE | original packed weights
+Byte-processing proxy | not inference
+Rounds 1 | Serial 2.049s | Tandem 2.094s | 0.979x
+Mirrored ratios 1.154x / 0.777x | 8/8 checks PASS
+Rounds 4 | Serial 1.370s | Tandem 1.068s | 1.283x
+Mirrored ratios 1.339x / 1.225x | 8/8 checks PASS
+       13.63 real         3.80 user         6.70 sys
+           545284096  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              890160  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 196  voluntary context switches
+               35896  involuntary context switches
+         21522652015  instructions retired
+         34609266668  cycles elapsed
+           545046528  peak memory footprint
+System Pageins: 1732360 pages
+System Swapouts: 126173 pages

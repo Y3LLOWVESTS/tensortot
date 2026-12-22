@@ -1,10 +1,10 @@
 # TensorTot
 
-Experimental Rust inference research for single-sequence generation, inspired by the deterministic fields of K8DNZ. TensorTot explores weight reuse, quantized arithmetic, attention-state preservation, context-dependent fields and efficient GPU execution. All current generation benchmarks use the same pinned TinyStories checkpoint.
+Experimental Rust inference research for single-sequence generation, inspired by the deterministic fields of K8DNZ. TensorTot explores weight reuse, quantized arithmetic, attention-state preservation, context-dependent fields and efficient GPU execution. The main generation benchmarks use a pinned TinyStories checkpoint; the Glimmer research below measures real Q4_K tensor projections separately.
 
 ## Performance highlights
 
-Measured on a 2019 Intel MacBook Pro with a Core i5-8257U, AVX2/FMA and Intel Iris Plus Graphics 645. These are measured results on one small model and defined prompt sets.
+Measured on a 2019 13-inch Intel MacBook Pro with a Core i5-8257U, 8 GiB RAM, AVX2/FMA and Intel Iris Plus Graphics 645. These are measured results on one small model and defined prompt sets.
 
 | Experiment | Backend | Tokens/s | Same-run speed vs Dense | Complete replies vs Dense |
 |---|---|---:|---:|---:|
@@ -34,6 +34,100 @@ TT40 Flow also reached 2.22× the same-run four-worker TeamDense baseline (1,776
 ### Research records for approximate drafts
 
 TT24 Wave Route reached **6,292,596 draft tokens/s** (9,977.02× its original Dense rate), and TT25's high-range frontier reached 6,222,662 draft tokens/s (10,140.38×). Both produced 0/15 complete replies. These rates describe autonomous candidate prediction. They must be reported separately from committed model inference. Browse the [saved model recipes](research-models/README.md) and [historical results and reproduction commands](docs/EXPERIMENT_HISTORY.md).
+
+## Muse Glimmer 1.5 30B — streamed Q4_K research
+
+GLIMMER04 transfers TT40's AVX2 quantized arithmetic, GPU09/GPU10's shared
+weight-load scheduling and GLIMMER03's bounded read-ahead to the official
+Muse Glimmer 1.5 30B INT4 Q4_K checkpoint (15,686,273,440 bytes, about
+14.61 GiB). It executes real layer-zero FFN gate, up and down
+matrix-vector projections on eight deterministic signed-byte input vectors.
+The checkpoint remains packed on SSD and unchanged. Four CPU workers
+consume row-aligned tiles; two staging buffers use at most 32 MiB combined.
+
+**Latest local results: 6.28× versus sequential single-input processing and
+4.968× versus the same tandem single-input schedule.** These are operator
+throughput ratios over equal projection work, not generated tokens/s.
+No Glimmer generation or quality claim is established.
+
+| Repeat | Sequential (8 traversals) | Tandem single | Shared 2 | Shared 4 | Shared 8 | Shared 8 vs tandem |
+|---|---:|---:|---:|---:|---:|---:|
+| [Initial](evidence/glimmer04/micro.oraAQZ.txt) | 0.688 s | 0.588 s | 0.289 s | 0.162 s | 0.138 s | 4.263× |
+| [Confirmation](evidence/glimmer04/micro.SqbAAs.txt) | 0.795 s | 0.634 s | 0.307 s | 0.164 s | 0.155 s | 4.077× |
+| [Terminal repeat](evidence/glimmer04/micro.bf1BnE.txt) | 0.936 s | 0.740 s | 0.373 s | 0.190 s | 0.149 s | 4.968× |
+
+Across the three runs, pooled elapsed times imply approximately 5.47× vs
+sequential and 4.44× vs tandem single (based on rounded report times).
+Requested packed weight bytes per eight outputs fall from 1,794,244,608
+to 224,280,576 (87.5% less). Each run checks 372,736 scores against four
+alternative schedules bitwise, plus 72 sampled scalar reference scores.
+All three recorded zero **additional system swap-outs**; that does not
+mean the machine had no existing swap usage. F_NOCACHE is requested,
+but the application byte counts do not measure physical SSD traffic.
+
+### Reproduce GLIMMER04
+
+Use an Intel x86_64 Mac with AVX2 and F16C, Rust (tested with 1.96.1), Bash,
+macOS Command Line Tools and enough disk space for the checkpoint.
+The test host is a **2019 13-inch MacBook Pro, Core i5-8257U, 8 GiB RAM,
+Intel Iris Plus Graphics 645 and internal SSD**. The integrated GPU is
+not used by GLIMMER04. Apple Silicon, Windows and Linux are not supported
+by this experiment yet. No Ollama, GPU runtime, Cargo downloads, Python,
+TinyStories weights or full-model memory residency are needed.
+
+Clone the repository revision that includes GLIMMER04:
+
+```bash
+git clone https://github.com/Y3LLOWVESTS/tensortot.git
+cd tensortot
+test -f scripts/glimmer04.sh
+```
+
+Obtain only `Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf` from the
+[official Meta GGUF repository](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF),
+following any model access and licensing requirements. The vision projector
+and DFlash2 draft checkpoint are not needed. Put it in the repository's
+ignored `models/` directory or leave an existing copy in Downloads.
+
+For a fresh download, the optional helper uses the Hugging Face CLI (`hf`,
+installed and authenticated separately if access requires it):
+
+```bash
+bash scripts/glimmer-model.sh download
+```
+
+For an existing checkpoint, set its absolute path and verify it:
+
+```bash
+export GLIMMER_GGUF="$HOME/Downloads/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf"
+bash scripts/glimmer-model.sh check
+```
+
+The helper checks the exact local checkpoint checksum (SHA-256
+`ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91`). The benchmark
+does not re-hash all 15.7 GB on each run; verify once before the first run.
+
+```bash
+bash scripts/glimmer02.sh inventory
+bash scripts/glimmer04.sh micro
+```
+
+GLIMMER04 regenerates the tensor inventory itself, builds with rustc, and
+writes its report to a new ignored `runs/glimmer04/micro.*` directory.
+Inspect the verification and system swap-out lines. If the model is
+downloaded to `models/`, the scripts find it automatically. The
+optional `full` mode tests all 156 FFN matrices and requests roughly
+268 GB of reads; the three-matrix micro run reproduces the published
+results. Full mode has not been qualified.
+
+GLIMMER02 inventories the 52-layer checkpoint and measures bounded SSD
+read throughput; GLIMMER03 is a historical byte-processing proxy; GLIMMER04
+performs actual packed projections, not causal inference. The next
+research milestone is single-token correctness against a Glimmer engine,
+then causal multi-position verification, cache rollback and measured
+committed token throughput. A 5× end-to-end acceleration remains a goal.
+
+[GLIMMER02 notes](docs/GLIMMER02.md) · [GLIMMER04 implementation and evidence](docs/GLIMMER04.md)
 
 ## Build and run
 

@@ -1,0 +1,24 @@
+GGUF v3 | 52 layers | 731 tensors | 27854794240 stored elements | 15673149440 payload bytes
+embedding_length = 6656
+feed_forward_length = 19968
+attention.head_count = 32
+attention.head_count_kv = 2
+attention.sliding_window = 2048
+attention.key_length = 128
+attention.value_length = 128
+F32   | 313 tensors | 5 MiB
+Q4_K  | 418 tensors | 14941 MiB
+Layer payload min/max 259 / 259 MiB | largest adjacent pair 519 MiB
+Global tensors 1442 MiB | largest output.weight 721 MiB | explicit output true
+Directory and padding 13124000 bytes | checked nonoverlapping tensor ranges
+Read 4 GiB / 15 GiB
+Read 8 GiB / 15 GiB
+Read 12 GiB / 15 GiB
+SSD read | F_NOCACHE | 16 MiB buffer | 15686273440 bytes | 13122 ms | 1195 MB/s | max chunk 33 ms | sample d101ffad3dbdcd10
+Projected I/O only (assumes full payload traversal and same bandwidth):
+resident 0 GiB | 14947 MiB/read | 13111 ms/pass | double-layer staging up to 519 MiB
+resident 1 GiB | 13923 MiB/read | 12212 ms/pass | double-layer staging up to 519 MiB
+resident 2 GiB | 12899 MiB/read | 11314 ms/pass | double-layer staging up to 519 MiB
+resident 3 GiB | 11875 MiB/read | 10416 ms/pass | double-layer staging up to 519 MiB
+System Pageins: 395 pages
+System Swapouts: 0 pages

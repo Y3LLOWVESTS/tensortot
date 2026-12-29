@@ -1,0 +1,6 @@
+GFA02 v1 sample_sha256=ef7e4d12f2c0a4a0cce45b29ce7360c9d1cf50304ba289cfc861a5e2dd3e2ce6 train_spans=0..7 evaluation_spans=8..15 seed=724588121903531a
+rustc 1.96.1 (31fca3adb 2026-06-26)
+a616e248e2160b7d278254e2b043dbd21ddf44662973708380392a16c7ebd942  native/gfa02/main.rs
+b61e63d186b0a7fd6f8ca4e02891a1bf8c8a065494fd1dd581e0ce346f12cacf  native/gfa01/q4k.rs
+be57448ec1525f03a33538ddf2e452023ef009f24c1ffad20f5c5cfde05fbe9a  native/glimmer02/main.rs
+3b0f7ee390137b337aae7f249224f487e5905bcdcc374a8132192f8cfdcd6e55  scripts/gfa02.sh

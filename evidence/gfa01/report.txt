@@ -1,0 +1,11 @@
+GFA01 | blk.0.ffn_up.weight | 16 spans, 416 tiles, 3328 groups | C0 479232 B
+C1     483112 B | corrections/256 p10/50/90 208/214/219 | raw 100.0% | horizontal 0/3328
+C1row  483112 B | corrections/256 p10/50/90 193/199/204 | raw 100.0% | horizontal 0/3328
+F0     483112 B | corrections/256 p10/50/90 207/214/218 | raw 100.0% | horizontal 0/3328
+F1/8   483112 B | corrections/256 p10/50/90 208/215/240 | raw 100.0% | horizontal 1/3328
+F1/32  483112 B | corrections/256 p10/50/90 212/245/248 | raw 100.0% | horizontal 38/3328
+F2     483112 B | corrections/256 p10/50/90 205/211/215 | raw 100.0% | horizontal 3328/3328
+code mean plane R² 16889 ppm (3328 varying groups)
+effective mean plane R² 7853 ppm (3328 varying groups)
+PASS | all field dots, U/V and packed bytes | lowest total C0 479232 B | smallest forced group stream C1row 797647 B vs 425984 B codes
+10% storage gate STOP: keep packed baseline | speed and tokens unmeasured

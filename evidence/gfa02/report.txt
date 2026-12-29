@@ -1,0 +1,11 @@
+GFA02 | blk.0.ffn_up.weight | 64 fit rows, 64 evaluation rows | raw 239616 B
+center     225306 B | raw 13/1664 | escapes 63066
+natural    226083 B | raw 16/1664 | escapes 62956
+stride     226107 B | raw 20/1664 | escapes 63008
+shuffle    226089 B | raw 17/1664 | escapes 62974
+learned    232740 B | raw 14/1664 | escapes 62967
+opposite   239952 B | raw 1664/1664 | escapes 109682
+adjacent   239952 B | raw 1664/1664 | escapes 109764
+randomPair 239952 B | raw 1664/1664 | escapes 109588
+learnPair  246608 B | raw 1664/1664 | escapes 109487
+Exact codes, dots and U/V PASS | best center 225306 B | 10% storage gate STOP | no timing

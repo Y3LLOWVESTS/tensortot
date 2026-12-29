@@ -2720,3 +2720,278 @@ No new inference experiment is part of this entry.
 
 
 ### END NOTES - DECEMBER 19 2026 - 12:10 CST
+
+### BEGIN NOTES - DECEMBER 29 2026 - 15:10 CST
+
+The **95.62% elimination of logical block visits in GFA07** may be one of the more consequential findings in our TensorTot research because it represents a fundamentally different approach to acceleration.
+
+Instead of making the processor perform the same mathematics faster, we are investigating how to make portions of that mathematics unnecessary in the first place.
+
+That distinction has significant implications for computational complexity, memory bandwidth, energy consumption and potentially the hardware required to run large language models.
+
+## **1. What we actually achieved**
+
+Logical block visits eliminated
+
+# **95.62%**
+
+Reduction factor in block visits
+
+# **22.83×**
+
+Combined operator acceleration
+
+# **2.434×**
+
+Adaptive operator acceleration
+
+# **3.188×**
+
+**Logical workload comparison**
+
+Illustrative representation of 1,000 block visitsNormalized illustration, not the original experimental block count.
+
+Most importantly, the experimental bitwise verification passed. Under the tested favorable sparse input conditions, we obtained identical operator results without visiting the majority of the logical weight blocks.
+
+We have not yet established equivalent savings in physical memory traffic or complete token generation.
+
+## **2. Why this is fundamentally different**
+
+Most conventional LLM acceleration techniques focus on executing the existing workload more efficiently.
+
+| Technique            | Primary mechanism                          |
+| -------------------- | ------------------------------------------ |
+| Quantization         | Reduce weight representation size          |
+| SIMD                 | Perform multiple operations simultaneously |
+| GPU acceleration     | Parallelize calculations                   |
+| Batching             | Share weight reads across inputs           |
+| Speculative decoding | Verify multiple predicted tokens           |
+| GFA07                | Avoid visiting unnecessary logical blocks  |
+
+GFA07 is particularly interesting because its mechanism could potentially coexist with all the other techniques.
+
+We are not necessarily replacing quantization, SIMD or GPU acceleration. We are potentially reducing the workload those technologies need to execute.
+
+## **3. The mathematical implications**
+
+Consider a conventional matrix-vector multiplication:
+
+\\[ y_i=\sum\_{j=1}^{n}W\_{ij}x_j \\]
+
+Normally, a dense implementation evaluates every weight contribution.
+
+However, if an input component is exactly zero:
+
+\\[ W\_{ij}\times 0=0 \\]
+
+The corresponding multiplication is mathematically unnecessary.
+
+If an entire activation block is zero, its corresponding weight block can potentially be bypassed, subject to the numerical semantics of the implementation.
+
+Conceptual illustration of exact activation-based block elimination.
+
+This introduces the possibility that the amount of computation performed becomes dependent on the mathematical structure of the current input, rather than solely on the size of the model.
+
+For a matrix with \\(m\\) rows and \\(n\\) columns, conventional dense evaluation has complexity:
+
+\\[ O(mn) \\]
+
+If only \\(k\\) input coordinates need evaluation and we can access them efficiently:
+
+\\[ O(mk) \\]
+
+The model retains all its original weights and dimensions, but its effective computational workload becomes conditional.
+
+The difficulty is establishing how frequently real model activations permit this reduction.
+
+## **4. The implications for Glimmer 1.5 30B**
+
+Our Glimmer model is approximately 15.69 GB in its quantized representation. Running it on your 8 GB MacBook Pro makes memory capacity and weight movement particularly important.
+
+Imagine if we could translate logical block elimination into proportional physical weight reads across the entire model.
+
+| Weight traffic eliminated | Hypothetical remaining traffic per full pass |
+| ------------------------- | -------------------------------------------- |
+| 0%                        | 15.69 GB                                     |
+| 25%                       | 11.77 GB                                     |
+| 50%                       | 7.84 GB                                      |
+| 75%                       | 3.92 GB                                      |
+| 90%                       | 1.57 GB                                      |
+| 95.62%                    | 687 MB                                       |
+| 99%                       | 157 MB                                       |
+
+At 95.62%, the hypothetical weight traffic of a 30-billion-parameter model would fall below 700 MB per pass.
+
+**The model would retain its 30 billion parameters, but potentially access only a small fraction of them for a particular calculation.**
+
+That would be somewhat analogous to dynamic expert routing, except that we would be attempting to discover conditional computation within an existing dense model without retraining it.
+
+This is a theoretical extrapolation, not a measured Glimmer result. Physical storage layout, quantization metadata, operating system paging and activation density could substantially limit these savings.
+
+## **5. What this could mean for token output**
+
+Our earlier stock Glimmer benchmark achieved approximately 0.019 tokens per second.
+
+The following calculator illustrates how end-to-end performance might change depending on how much inference time is affected by block elimination.
+
+### **Hypothetical inference acceleration**
+
+Block elimination
+
+**95.62%**
+
+Inference time eligible for elimination
+
+**80%**
+
+Additional overhead (% of original time)
+
+**5%**
+
+Estimated speedup
+
+# **3.51×**
+
+Estimated tokens/s
+
+# **0.067**
+
+Original seconds/token
+
+# **52.6**
+
+Estimated seconds/token
+
+# **15.00**
+
+Amdahl's law model. Assumes eliminated visits remove proportional eligible execution time. Not an actual benchmark.
+
+This also explains why eliminating 95.62% of logical block visits produced a measured 3.188× adaptive operator acceleration rather than a 22.83× acceleration.
+
+The remaining work and the cost of identifying, accessing and processing the necessary blocks still matter.
+
+## **6. How this connects to the original K8DNZ vision**
+
+I think there is a particularly interesting relationship between this discovery and our original frustum mechanism.
+
+In K8DNZ, the entire color field exists, but the trajectory determines which portions of the field influence the emission.
+
+We do not need to materialize or evaluate every possible point on the frustum to determine the final color pair.
+
+Conceptual correspondence between the original frustum and selective tensor evaluation, not an implemented GFA07 geometry.
+
+Applied to tensors, the corresponding principle would be:
+
+- The frustum represents the complete weight field.
+- The input determines the necessary computational trajectory.
+- The trajectory identifies which portions of the field contribute.
+- Unnecessary portions remain unvisited.
+- The final emission preserves the required mathematical result.
+
+This is closer to the original vision than simply using the frustum as an alternative storage format for weights.
+
+The objective becomes **selective mathematical traversal rather than exhaustive mathematical evaluation.**
+
+## **7. Combining this with GLIMMER04**
+
+GLIMMER04 demonstrated a different form of acceleration: sharing packed weight reads across multiple inputs.
+
+GFA07 and GLIMMER04 address two distinct sources of redundant work.
+
+| Method                | Redundancy addressed                                |
+| --------------------- | --------------------------------------------------- |
+| GLIMMER04             | Repeated weight reads across inputs                 |
+| GFA07                 | Unnecessary logical block visits                    |
+| Potential combination | Visit necessary blocks and reuse them across inputs |
+
+A combined mechanism could potentially load a necessary weight block once, apply it to every relevant input and discard it before proceeding.
+
+There is an important complication, however. Different inputs may require different blocks. As more inputs are combined, the union of necessary blocks may become larger.
+
+**Effect of combining independent sparse inputs**
+
+Assuming each input independently requires 4.38% of blocks.
+
+1 input
+
+4.4%
+
+2 inputs
+
+8.6%
+
+4 inputs
+
+16.4%
+
+8 inputs
+
+30.1%
+
+16 inputs
+
+51.2%
+
+32 inputs
+
+76.1%
+
+Expected fraction of blocks required by at least one input. Real activation patterns may be correlated.
+
+This suggests another interesting mathematical opportunity: identifying inputs that share similar active regions, allowing both selective traversal and weight reuse to remain effective.
+
+We cannot simply multiply the GLIMMER04 and GFA07 acceleration figures and claim the resulting inference speedup.
+
+## **8. The greatest remaining opportunity**
+
+The most significant question is whether we can extend exact block elimination beyond naturally sparse inputs.
+
+There are several mathematical avenues worth considering.
+
+| Mechanism                      | Potential opportunity                                              |
+| ------------------------------ | ------------------------------------------------------------------ |
+| Exact zero elimination         | Bypass blocks that cannot contribute                               |
+| Algebraic cancellation         | Eliminate contributions that provably cancel                       |
+| Shared gradient fields         | Replace repeated calculations with shared mathematical expressions |
+| Recursive state updates        | Reuse previous results when inputs change                          |
+| Certified numerical bounds     | Avoid calculations that provably cannot affect a required decision |
+| Hierarchical block elimination | Reject entire groups of blocks with a single inexpensive check     |
+
+The hierarchical approach is especially interesting. Rather than individually checking thousands of blocks to determine whether they are needed, we could investigate whether a compact mathematical representation allows us to reject entire regions of a tensor at once.
+
+This would reduce both the computation and the cost of deciding which computation to perform.
+
+## **9. What we still need to establish**
+
+The decisive unknown is whether actual transformer activations exhibit enough exploitable structure.
+
+Modern dense transformer models often produce predominantly nonzero activations. Near-zero values cannot automatically be treated as zero without introducing approximation.
+
+We therefore need to distinguish three levels of success:
+
+- **Operator-level exactness:** Identical mathematical outputs under tested inputs. GFA07 demonstrated this.
+- **Real-model applicability:** Comparable elimination using naturally occurring Glimmer activations. Not established.
+- **End-to-end acceleration:** Faster token generation while preserving model behavior and autoregressive state. Not established.
+
+The 95.62% result is conditional, but it establishes that our implementation can exploit favorable structure when that structure exists.
+
+## **10. My assessment**
+
+I consider GFA07 particularly important because it shifts the research question from:
+
+> How can we calculate billions of weight contributions faster?
+
+To:
+
+> How many of those weight contributions actually need to be calculated, and can we determine that mathematically before accessing them?
+
+The latter question potentially offers a much higher ceiling than conventional execution optimization alone.
+
+If we can discover inexpensive, exact mathematical laws that identify unnecessary regions of real weight fields, we could potentially reduce computational requirements without reducing model size, changing trained weights or sacrificing output accuracy.
+
+That would bring together several of our strongest research directions: deterministic field representations, mathematical compression, conditional tensor evaluation, shared computation and the original K8DNZ trajectory mechanism.
+
+**The 95.62% finding is not yet a breakthrough in general LLM inference, but it is a concrete demonstration of a mechanism that could contribute to one.**
+
+### END NOTES - DECEMBER 29 2026 - 15:10 CST
+

@@ -1,8 +1,44 @@
 # TensorTot
 
-Experimental Rust inference research for single-sequence generation, inspired by the deterministic fields of K8DNZ. TensorTot explores weight reuse, quantized arithmetic, attention-state preservation, context-dependent fields and efficient GPU execution. The main generation benchmarks use a pinned TinyStories checkpoint; the Glimmer research below measures real Q4_K tensor projections separately.
+TensorTot is a Rust research project inspired by K8DNZ. It explores how much work a language model can reuse while preserving its outputs.
 
-## Performance highlights
+## GFA07B · Reusing Glimmer weight blocks
+
+**95.62% fewer logical block visits and 3.16–3.21× the packed baseline’s speed** across two runs of the locked adaptive operator. All 18,432 scores matched the packed reference bit for bit on every timed pass.
+
+The test uses real Muse Glimmer 1.5 30B Q4_K weights and **synthetic inputs that change very little between steps**. One CPU worker processes 128 gate and 128 up rows from layer zero across eight independent input streams and nine steps, including a cold start. These figures measure projection speed and logical visits. Physical memory traffic and tokens per second remain unmeasured here.
+
+| Operator | Logical visits | Run 1 vs packed | Run 2 vs packed |
+|---|---:|---:|---:|
+| Packed | 479,232 | 1.000× | 1.000× |
+| Shared8 | 59,904 | 1.143× | 1.129× |
+| Reuse | 479,232 | 3.602× | 3.507× |
+| Combined | 20,992 | 3.568× | 3.530× |
+| **Adaptive (locked)** | **20,992** | **3.209×** | **3.162×** |
+
+GFA07B keeps the original [GFA07](docs/GFA07.md) selection fixed. Adaptive tied Combined for the fewest visits and was faster in the [original trial](evidence/gfa07b/times.tsv). Combined was faster in both repeats. Each speedup is the median of five paired timing ratios.
+
+### Why it worked
+
+Shared8 reads a weight block once for eight streams. Adaptive also caches each stream’s contribution across steps. Of 1,664 input blocks compared after initialization, 1,608 were unchanged, 48 needed small updates and only 8 needed rebuilding. The operator skips a weight block when every stream can reuse its result. That saved **64.96% of visits even against Shared8**.
+
+For one to eight changed values, the kernel updates cached integer sums using the differences. It rebuilds larger changes and combines contributions in the original order. With a valid cache, Adaptive switches to Shared8 if at least 90% of stream blocks need rebuilding.
+
+### Run GFA07B
+
+Use an Intel Mac with AVX2 and F16C, macOS Command Line Tools and Rust 1.96.1. From a TensorTot checkout containing GFA07B, put [the Glimmer checkpoint](#reproduce-glimmer04) `Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf` in `models/` or `~/Downloads/`, or set `GFA_MODEL` to its absolute path.
+
+```bash
+bash scripts/gfa07b.sh
+```
+
+Look for `PASS | adaptive locked | 20992/479232 logical visits`. The printed directory under `runs/gfa07b/` contains `config.lock`, `comparison.tsv` and the full report. Timings can vary.
+
+### Next · GFA08
+
+Capture real layer-zero gate and up inputs from eight independent llama.cpp sequences and replay them through GFA07. Measure how often blocks stay unchanged, compare Adaptive against Shared8 and Reuse, and require bitwise agreement with Packed. The original embedding proxy favored Shared8, so the key question is whether real activations change slowly enough to justify caching.
+
+## TinyStories generation highlights
 
 Measured on a 2019 13-inch Intel MacBook Pro with a Core i5-8257U, 8 GiB RAM, AVX2/FMA and Intel Iris Plus Graphics 645. These are measured results on one small model and defined prompt sets.
 
@@ -222,6 +258,7 @@ See [TT40](native/tt40/README.md), [TT41](native/tt41/README.md), [GPU01](gpu/RE
 
 ## Research archive
 
+- [GFA01 gradient-field screen](docs/GFA01.md) — all six alternatives reverted to the original Q4_K blocks on the sampled layer-zero up projection.
 - [Historical CPU results, saved recipes and reproduction guide](docs/EXPERIMENT_HISTORY.md) — TT01–TT26, including the high-throughput draft frontier and the complete-match controls.
 - [Frozen candidate registry](research-models/README.md) — individually runnable field recipes and their evidence.
 - [Original TensorTot build plan](tensortot_Build_Plan.md) and [observer pilot](evidence/pilot.txt) — K8DNZ-inspired research foundations.

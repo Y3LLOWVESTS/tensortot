@@ -1,0 +1,12 @@
+GFA03 | 128 gate + 128 up rows | single input | one CPU worker | resident
+Outside timer | sample read 557 us | encode 4/3-bit 6850/12380 us | 247838 exceptions
+packed     958464 B |   123.084 us | 1.000x
+field4     958464 B |   268.113 us | 0.460x
+center3    896841 B |  2279.523 us | 0.054x
+shared3    896841 B |  2204.716 us | 0.055x
+Sequential read + compute | F_NOCACHE requested | sample only
+packed     958464 B |   282.153 us | 1.000x
+field4     958464 B |   468.226 us | 0.584x
+center3    896841 B |  3152.239 us | 0.091x
+shared3    896841 B |  2854.543 us | 0.100x
+PASS | exact codes, headers, group dots and 256 f32 scores per arm | no inference

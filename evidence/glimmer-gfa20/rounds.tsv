@@ -1,0 +1,3 @@
+round	evaluated	committed	accepted	decode_us	read_B	logical_B	reused	packed	stream_B	cache_B	cache_slots	dots	saved	qkv	jobs	first_wait_us
+1	128	128	127	29991513	14919254016	14911064064	52	0	14911064064	0	0	438214656	0	0	0	2027573
+2	128	128	127	30449545	14919499776	14911064064	52	0	14911064064	0	0	438214656	0	0	0	1874297

@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
 out=${1:?absolute build folder}
-d="$root/native/gfa20"
+d=${2:-"$root/native/gfa20"}
 prev="$root/native/gfa10"
 local_engine="$root/build/gfa20/runtime"
 ready(){
@@ -81,7 +81,7 @@ done < <(grep -Eo 'CMakeFiles/llama.dir/[^ "]+\.o( |")' "$obj/CMakeFiles/llama.d
 [[ " ${objects[*]} " == *" $dest/mmap.o "* ]]
 /usr/bin/c++ -dynamiclib -compatibility_version 1.0.0 -current_version 1.2.0 -install_name @rpath/libllama.1.dylib -o "$dest/libllama.1.dylib" "${objects[@]}" "$bin/libggml.dylib" "$d/libggml-cpu.1.dylib" "$bin/libggml-base.dylib" -Wl,-rpath,"$bin"
 
-d="$root/native/gfa20"
+d=${2:-"$root/native/gfa20"}
 common=(-O3 -mavx2 -std=c++17 -Wno-deprecated-declarations -I"$src/include" -I"$src/ggml/include")
 libs=("$out/libllama.1.dylib" "$bin"/{libggml,libggml-base}.dylib -Wl,-rpath,"$bin")
 rustc --edition=2021 --crate-type=staticlib -C opt-level=3 -C panic=abort "$d/plan.rs" -o "$out/libdraft.a"

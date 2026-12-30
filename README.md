@@ -1,10 +1,56 @@
 # TensorTot
 
+**Muse Glimmer 1.5 30B generated 256 tokens at 4.2355 tokens/s on a 2019 Intel MacBook Pro with 8 GiB of RAM.** The 14.61 GiB checkpoint exceeded physical memory. On a repeating prompt, two passes through the model were enough to commit the entire continuation. Including prefill, throughput was **3.436 tokens/s**.
+
+[Run Glimmer 1.5](#run-glimmer-15) · [Run Qwen3-32B](#reproduce-gfa20) · [Earlier Glimmer GFA12](#reproduce-gfa12)
+
+| CPU benchmark | GGUF size | Positions per pass | Decode | Including prefill |
+|---|---:|---:|---:|---:|
+| [Glimmer 1.5 30B INT4 Q4_K](evidence/glimmer-gfa20/rounds.tsv) | 14.61 GiB | 128 | **4.2355 t/s** | 3.436 t/s |
+| [Qwen3-32B Q4_K_M](evidence/gfa20/cache126/rounds.tsv) | 18.40 GiB | 256 | **3.2081 t/s** | 2.437 t/s |
+
+TensorTot targets machines where the model exceeds RAM and repeated weight reads are expensive. On both runs, the prompt was five repetitions of ` red blue green yellow`, including the leading space. The Rust proposer extends a repeating suffix. The target model checks the proposals together, so many tokens can share a weight read. Unpredictable continuations require more passes. These are favorable repeat benchmarks, and everyday conversation can be much slower.
+
+## Flagship · Glimmer 1.5 GFA20
+
+The Glimmer run used four CPU workers, an internal SSD and **no retained weight tiles**. Each pass evaluated 128 positions, accepted 127 proposals and supplied one additional target decision. The two passes read 29.84 GB in total during decode. The recorded decode took 60.441058 seconds and prefill took 14.062633 seconds. Setup, model loading, guard checks and evidence comparison are excluded.
+
+This is a completed reference run. The launcher checks the prompt, all 256 generated IDs, stop condition, pass counts and recorded timings. Independent full-logit agreement for Glimmer at this width remains unverified. The [three width-256 attempts](evidence/glimmer-gfa20/guard-stops.txt) exceeded the system swap limit. Their timings are excluded. Qwen’s separate logit comparison appears below.
+
+## Run Glimmer 1.5
+
+From a checkout containing `scripts/glimmer-gfa20.sh`, review the [archived result](evidence/glimmer-gfa20/line.txt) without installing the model.
+
+```bash
+bash scripts/glimmer-gfa20.sh archive
+```
+
+For inference, use Intel macOS with AVX2/FMA, Apple command line tools, Rust, CMake 3.20 or newer and a checkout path without spaces. Allow more than 4 GiB free after downloading, plus room for the build and swap. Close memory-heavy programs before starting.
+
+1. Obtain [Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/blob/916bf4e/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf) under the model’s access terms. The recorded file is 15,686,273,440 bytes. No projector or separate draft model is required.
+2. Put it in `$HOME/Downloads/` or `models/`, or set `GLIMMER_GGUF` to its absolute path. The launcher checks size and metadata without hashing the model.
+3. Run the following from the repository root. The launcher builds a private CPU adapter from bundled sources. It needs neither a Qwen checkpoint nor an earlier run.
+
+```bash
+bash scripts/glimmer-gfa20.sh
+```
+
+A successful run reports 256 tokens, 254/254 accepted proposals and matching archived IDs. Timing varies by machine. The launcher stops after the 128-position reference. It never launches the wider trials. If a memory guard trips, let pressure subside before starting a fresh run. Guards check between calls and after decode.
+
+Review the last successful local run with the following command.
+
+```bash
+bash scripts/glimmer-gfa20.sh review
+```
+
+Local evidence stays under `runs/glimmer-gfa20/`, including about 197 MiB of raw logits per completed run. The repository includes compact records only. The review command checks IDs and recomputes rates from the saved measurements.
+
+## Qwen3-32B GFA20
+
 **Qwen3-32B on an 8 GiB Intel MacBook Pro achieved 3.2081 committed tokens/s on a repeating prompt.** The 18.40 GiB checkpoint is 2.30 times the machine’s physical memory. The CPU verified 256 output tokens in one pass through the model. Including prompt processing, throughput was **2.437 tokens/s**.
 
-[Reproduce GFA20](#reproduce-gfa20) · [Recorded results](evidence/gfa20/summary.txt) · [Exact comparison](evidence/gfa20/cache126/compare.tsv) · [Earlier Glimmer benchmark](#reproduce-gfa12)
+[Reproduce Qwen GFA20](#reproduce-gfa20) · [Recorded results](evidence/gfa20/summary.txt) · [Exact comparison](evidence/gfa20/cache126/compare.tsv) · [Earlier Glimmer benchmark](#reproduce-gfa12)
 
-## Flagship · GFA20 on Qwen3-32B Q4_K_M
 
 TensorTot is a Rust-led inference research project inspired by the [K8DNZ](https://github.com/Y3LLOWVESTS/K8DNZ) Cadence Algorithm. We study how far modest hardware can go when **the model is too large to stay in RAM**. In this regime an SSD may have to supply much of the model again for each new token. TensorTot streams quantized weight tiles in order and uses each tile across several proposed positions while it is in memory.
 

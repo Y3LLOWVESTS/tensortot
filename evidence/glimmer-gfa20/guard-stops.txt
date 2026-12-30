@@ -1,0 +1,20 @@
+prior.QUcr1C/cache126
+fixture=repeat prompt_tokens=21 ctx=512 batch=256 ubatch=256
+mode=stream q4=417 q6=0 logical_B=14911064064
+round=1 committed=256/256
+phase=setup swapout_delta_pages=164917 limit_pages=131072
+GFA20-24 phase=final decode
+Inference stopped: system swap-out limit between calls
+cache126
+fixture=repeat prompt_tokens=21 ctx=512 batch=256 ubatch=256
+mode=stream q4=417 q6=0 logical_B=14911064064
+round=1 committed=256/256
+phase=setup swapout_delta_pages=298117 limit_pages=131072
+GFA20-24 phase=final decode
+Inference stopped: system swap-out limit between calls
+lean256
+fixture=repeat prompt_tokens=21 ctx=512 batch=256 ubatch=256
+mode=stream q4=417 q6=0 logical_B=14911064064
+phase=setup swapout_delta_pages=132577 limit_pages=131072
+GFA20-24 phase=prefill
+Inference stopped: system swap-out limit between calls

@@ -1,0 +1,4 @@
+8917010135e312504f834b590e324f79edd5ebdcafe1db761a022841c4e310e0  ggml/src/ggml-cpu/ggml-cpu.c
+f9ea484711512d9e04d30424593c532a9653af2168e54cdbd67bd1d568876cb6  ggml/src/ggml-cpu/arch/x86/quants.c
+4cbea71166dbd20440acab7d0ea57e6085152f1e83268a72cae1a16ae06fdfd1  src/llama-model-loader.cpp
+1bef266fb328079af540ed09007e83edfc542bb7a4f65c886aad8fd98fc90080  tools/mtmd/mtmd-model.cpp

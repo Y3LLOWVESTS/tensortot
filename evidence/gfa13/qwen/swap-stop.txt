@@ -1,0 +1,3 @@
+GFA13 | repeat | 20 prompt tokens | one sequence | greedy CPU | 4 workers
+prefill_us=80263063
+stock error stop after 512 MiB system swap-out growth between calls

@@ -1,0 +1,27 @@
+GFA13 | repeat | 20 prompt tokens | one sequence | greedy CPU | 4 workers
+prefill_us=52855
+stock step=1 id=2382 us=7053 read_B=0
+stock step=2 id=4461 us=6582 read_B=0
+stock step=3 id=2654 us=6899 read_B=0
+stock step=4 id=4461 us=6466 read_B=0
+stock step=5 id=2654 us=6459 read_B=0
+stock step=6 id=4461 us=6423 read_B=0
+stock step=7 id=2654 us=6586 read_B=0
+stock step=8 id=4461 us=6342 read_B=0
+stock step=9 id=2654 us=6764 read_B=0
+stock step=10 id=2654 us=6705 read_B=0
+stock step=11 id=2654 us=6585 read_B=0
+stock step=12 id=2654 us=6325 read_B=0
+stock step=13 id=2654 us=6664 read_B=0
+stock step=14 id=2654 us=6553 read_B=0
+stock step=15 id=2654 us=6502 read_B=0
+stock step=16 id=2654 us=6492 read_B=0
+stock step=17 id=2654 us=6280 read_B=0
+stock step=18 id=2654 us=6357 read_B=0
+stock step=19 id=198 us=5984 read_B=0
+stock step=20 id=198 us=6240 read_B=0
+stock step=21 id=504 us=6541 read_B=0
+stock step=22 id=3403 us=6250 read_B=0
+stock step=23 id=6330 us=5777 read_B=0
+stock step=24 id=314 us=6505 read_B=0
+stock decisions=24 decode_us=155334 tok_s=154.505775

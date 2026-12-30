@@ -1,0 +1,28 @@
+GFA13 | repeat | 22 prompt tokens | one sequence | greedy CPU | 4 workers
+mode=resident q4=0 q6=0 logical_B=0
+prefill_us=4495
+w24 round=1 evaluated=24 committed=1 hit=0 us=10511 read_B=0 folds=0 ids=29889
+w24 round=2 evaluated=1 committed=1 hit=0 us=1774 read_B=0 folds=0 ids=2296
+w24 round=3 evaluated=1 committed=1 hit=0 us=1390 read_B=0 folds=0 ids=471
+w24 round=4 evaluated=1 committed=1 hit=0 us=1418 read_B=0 folds=0 ids=1407
+w24 round=5 evaluated=1 committed=1 hit=0 us=1439 read_B=0 folds=0 ids=24173
+w24 round=6 evaluated=1 committed=1 hit=0 us=1458 read_B=0 folds=0 ids=1363
+w24 round=7 evaluated=1 committed=1 hit=0 us=1467 read_B=0 folds=0 ids=1183
+w24 round=8 evaluated=1 committed=1 hit=0 us=1421 read_B=0 folds=0 ids=750
+w24 round=9 evaluated=1 committed=1 hit=0 us=1481 read_B=0 folds=0 ids=263
+w24 round=10 evaluated=1 committed=1 hit=0 us=1427 read_B=0 folds=0 ids=4266
+w24 round=11 evaluated=1 committed=1 hit=0 us=1432 read_B=0 folds=0 ids=16671
+w24 round=12 evaluated=1 committed=1 hit=0 us=1373 read_B=0 folds=0 ids=363
+w24 round=13 evaluated=1 committed=1 hit=0 us=1394 read_B=0 folds=0 ids=902
+w24 round=14 evaluated=1 committed=1 hit=0 us=1403 read_B=0 folds=0 ids=16823
+w24 round=15 evaluated=1 committed=1 hit=0 us=1451 read_B=0 folds=0 ids=29889
+w24 round=16 evaluated=1 committed=1 hit=0 us=1443 read_B=0 folds=0 ids=13
+w24 round=17 evaluated=1 committed=1 hit=0 us=1401 read_B=0 folds=0 ids=29924
+w24 round=18 evaluated=1 committed=1 hit=0 us=1575 read_B=0 folds=0 ids=290
+w24 round=19 evaluated=1 committed=1 hit=0 us=1434 read_B=0 folds=0 ids=1357
+w24 round=20 evaluated=1 committed=1 hit=0 us=1475 read_B=0 folds=0 ids=471
+w24 round=21 evaluated=1 committed=1 hit=0 us=1572 read_B=0 folds=0 ids=3907
+w24 round=22 evaluated=1 committed=1 hit=0 us=1514 read_B=0 folds=0 ids=263
+w24 round=23 evaluated=1 committed=1 hit=0 us=1574 read_B=0 folds=0 ids=4802
+w24 round=24 evaluated=1 committed=1 hit=0 us=1552 read_B=0 folds=0 ids=274
+w24 decisions=24 rounds=24 accepted=0 offered=23 decode_us=44379 tok_s=540.796323

@@ -1,0 +1,5 @@
+GFA13 | repeat | 20 prompt tokens | one sequence | greedy CPU | 4 workers
+mode=stream q4=384 q6=65 logical_B=19315891200
+prefill_us=24170676
+w24 round=1 evaluated=24 committed=24 hit=23 us=26976192 read_B=19320115200 folds=384 ids=2518,6303,6176,13753,2518,6303,6176,13753,2518,6303,6176,13753,2518,6303,6176,13753,2518,6303,6176,13753,2518,6303,6176,13753
+w24 decisions=24 rounds=1 accepted=23 offered=23 decode_us=26976192 tok_s=0.889673

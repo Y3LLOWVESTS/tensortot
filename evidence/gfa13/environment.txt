@@ -1,0 +1,18 @@
+TensorTot base c6f832b857a06f14b24857799665182456f5cfba
+Ollama f15458bf676886a48e2d8792f8cf6735fae19794
+llama.cpp 3ea58b123c87a5a9f414fd9cd7476092655e6b8f with Ollama compatibility hooks
+ProductName:		macOS
+ProductVersion:		15.7.7
+BuildVersion:		24G720
+x86_64
+rustc 1.96.1 (31fca3adb 2026-06-26)
+Apple clang version 17.0.0 (clang-1700.6.4.2)
+cmake version 4.5.2
+fixture=repeat width=24 limit=24 threads=4 tiled=off
+210fbe45454900c8c24db470ac8d8b790e08651438b7ad43649f8112b5a64041  libllama.dylib
+a5c059a8ea51e03cf3171aaadbdd6ceb19d308227c2f9f0c3a7bcdb2acfabac8  libggml.dylib
+a12befcce88de4d3bafe03dc7138dab8125402749dcb6e53405216142abcfb7e  libggml-cpu.dylib
+58bca712ed3847d2aaf1a6185d8db579b2305f9b09fc5266bbf5d082b414088b  libggml-base.dylib
+954456bd66e1ade82992daa9279dc9a7c67a562f766d88df1df495b0c6807528  stock
+4194af73a926c1c1373729c7c29e55497a7abc966ac48899097029cb0799e389  trial
+06a22a0c0d76c959505e1c7531cd260fb36c49c6121da8ddfc707a186c67a261  libggml-cpu.1.dylib

@@ -1,0 +1,14 @@
+GFA13 | repeat | 20 prompt tokens | one sequence | greedy CPU | 4 workers
+mode=resident q4=16 q6=0 logical_B=7962624
+prefill_us=55344
+w24 round=1 evaluated=24 committed=4 hit=3 us=78292 read_B=0 folds=16 ids=2382,4461,2654,4461
+w24 round=2 evaluated=1 committed=1 hit=0 us=7633 read_B=0 folds=0 ids=2654
+w24 round=3 evaluated=19 committed=5 hit=4 us=63014 read_B=0 folds=16 ids=4461,2654,4461,2654,2654
+w24 round=4 evaluated=1 committed=1 hit=0 us=6858 read_B=0 folds=0 ids=2654
+w24 round=5 evaluated=13 committed=8 hit=7 us=44733 read_B=0 folds=16 ids=2654,2654,2654,2654,2654,2654,2654,198
+w24 round=6 evaluated=1 committed=1 hit=0 us=7143 read_B=0 folds=0 ids=198
+w24 round=7 evaluated=1 committed=1 hit=0 us=6449 read_B=0 folds=0 ids=504
+w24 round=8 evaluated=1 committed=1 hit=0 us=6671 read_B=0 folds=0 ids=3403
+w24 round=9 evaluated=1 committed=1 hit=0 us=6548 read_B=0 folds=0 ids=6330
+w24 round=10 evaluated=1 committed=1 hit=0 us=6451 read_B=0 folds=0 ids=314
+w24 decisions=24 rounds=10 accepted=14 offered=53 decode_us=233792 tok_s=102.655352

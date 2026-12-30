@@ -1,0 +1,21 @@
+GFA13 | repeat | 20 prompt tokens | one sequence | greedy CPU | 4 workers
+prefill_us=80777784
+stock step=1 id=2518 us=70930145 read_B=19351834624
+stock step=2 id=6303 us=69183394 read_B=19351834624
+stock step=3 id=6176 us=70023390 read_B=19351830528
+stock step=4 id=13753 us=69458474 read_B=19351834624
+stock step=5 id=2518 us=68343553 read_B=19351834624
+stock step=6 id=6303 us=68430898 read_B=19351928832
+stock step=7 id=6176 us=70142232 read_B=19351834624
+stock step=8 id=13753 us=69001278 read_B=19351834624
+stock step=9 id=2518 us=69188481 read_B=19351928832
+stock step=10 id=6303 us=68861614 read_B=19351851008
+stock step=11 id=6176 us=70446360 read_B=19351838720
+stock step=12 id=13753 us=70234820 read_B=19351961600
+stock step=13 id=2518 us=68157079 read_B=19351834624
+stock step=14 id=6303 us=67864793 read_B=19351830528
+stock step=15 id=6176 us=69970307 read_B=19351822336
+stock step=16 id=13753 us=68423600 read_B=19351834624
+stock step=17 id=2518 us=68625527 read_B=19351965696
+stock step=18 id=6303 us=68968460 read_B=19351904256
+stock step=19 id=6176 us=70003668 read_B=19351838720

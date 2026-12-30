@@ -1,0 +1,1 @@
+limit 6t 0.1368 t/s 0.089 incl p=2 w=4 hit=4/4 code0=EXACT 1.059x/1.102x gate=128 q6=65 cache=48->48MiB served=89.58MiB kernel=0 wait=5.33s read=38.55GB rss=163MiB

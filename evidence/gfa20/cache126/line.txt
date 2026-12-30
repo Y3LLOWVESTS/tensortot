@@ -1,0 +1,1 @@
+limit 256t 3.2081 t/s 2.437 incl p=1 w=256 hit=255/255 ref128=EXACT 1.171x/1.153x gate=64 q6=65 cache=126->126MiB served=125.91MiB kernel=0 wait=3.11s read=19.22GB rss=350MiB

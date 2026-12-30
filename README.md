@@ -1,10 +1,55 @@
 # TensorTot
 
-**Run large language models on modest hardware by doing less redundant work — without changing the original checkpoint or committing unverified predictions.**
+**Qwen3-32B on an 8 GiB Intel MacBook Pro achieved 3.2081 committed tokens/s on a repeating prompt.** The 18.40 GiB checkpoint is 2.30 times the machine’s physical memory. The CPU verified 256 output tokens in one pass through the model. Including prompt processing, throughput was **2.437 tokens/s**.
 
-TensorTot is a Rust-led inference research project inspired by the [K8DNZ](https://github.com/Y3LLOWVESTS/K8DNZ) Cadence Algorithm. It investigates deterministic reuse, packed quantized arithmetic, ordered weight streaming, shared computation across causal positions and target-verified generation. Native C/C++ and Metal adapters connect the research to existing execution backends.
+[Reproduce GFA20](#reproduce-gfa20) · [Recorded results](evidence/gfa20/summary.txt) · [Exact comparison](evidence/gfa20/cache126/compare.tsv) · [Earlier Glimmer benchmark](#reproduce-gfa12)
 
-## Flagship · GFA12 — Glimmer 1.5 30B on 8 GiB RAM
+## Flagship · GFA20 on Qwen3-32B Q4_K_M
+
+TensorTot is a Rust-led inference research project inspired by the [K8DNZ](https://github.com/Y3LLOWVESTS/K8DNZ) Cadence Algorithm. We study how far modest hardware can go when **the model is too large to stay in RAM**. In this regime an SSD may have to supply much of the model again for each new token. TensorTot streams quantized weight tiles in order and uses each tile across several proposed positions while it is in memory.
+
+The benchmark prompt is ` red blue green yellow` repeated five times, including the leading space. The Rust proposer recognizes the repeated suffix. The full model evaluates the pending token and proposed continuation under causal attention. It accepted **255 of 255 proposals** and supplied the last decision itself. The model weights stayed unchanged.
+
+| Recorded configuration | Decode passes | Process reads during decode | Decode tokens/s | Including prefill |
+| --- | ---: | ---: | ---: | ---: |
+| [128 positions, no cache](evidence/gfa20/ref128/rounds.tsv) | 2 | 38.69 GB | 2.7396 | 2.114 |
+| [256 positions, 48 MiB](evidence/gfa20/cache48/rounds.tsv) | 1 | 19.30 GB | 3.1186 | 2.231 |
+| **[256 positions, 126 MiB](evidence/gfa20/cache126/rounds.tsv)** | **1** | **19.22 GB** | **3.2081** | **2.437** |
+| [256 positions, 384 MiB](evidence/gfa20/cache384/rounds.tsv) | 1 | 18.97 GB | 3.2068 | 2.397 |
+
+**The two largest caches finished just 34 milliseconds apart.** We feature 126 MiB because it reached the same practical speed with less memory. Its 79.796963 s decode and 25.230130 s prefill give a **1.171× decode rate** and **1.153× including prefill** versus the local 128-position reference. Width, cache size and reference sample capture differed. The [uncached width-256 run](evidence/gfa20/base256-stop.txt) exceeded the final swap limit, so these results cannot isolate the cache benefit.
+
+All completed cache configurations matched the reference’s stop condition, 256 token IDs and every bit of 38,895,616 float32 logits. This comparison uses TensorTot’s own reference. There is no matched 256-token stock Ollama measurement here.
+
+### What to expect on other prompts
+
+**Prediction accuracy determines how many decisions can share each weight read.** A failed prediction ends the accepted prefix and the next pass has to read the weights again. In the [six-token GFA24 diagnostics](evidence/gfa20/summary.txt), code reached 0.1368 tokens/s and a story reached 0.0533. The story accepted one of six proposals. These short trials illustrate why 3.2081 tokens/s is a favorable repeat benchmark. We have no evidence for the same gain in everyday chat or when weights fit in memory.
+
+## Reproduce GFA20
+
+Use Intel macOS with AVX2 and FMA, Apple command line tools, Rust, CMake 3.20 or newer, and a checkout path without spaces. The recorded machine was a 2019 13-inch MacBook Pro with a Core i5-8257U, four CPU workers, 8 GiB RAM and an internal SSD. Allow space for the checkpoint, build and swap. The runner requires more than 4 GiB free before each trial.
+
+1. Clone the revision containing this README. From its root, inspect the archived results without loading a model.
+
+```bash
+bash scripts/gfa20-review.sh
+```
+
+2. Download [Qwen’s Qwen3-32B-Q4_K_M.gguf](https://huggingface.co/Qwen/Qwen3-32B-GGUF/blob/main/Qwen3-32B-Q4_K_M.gguf) separately. Put the 19,762,149,024-byte file in `models/` or `$HOME/Downloads/`. Set `QWEN_GGUF` to an absolute file path for another location. The [model catalog](native/gfa13/models.tsv) records the original identity. The launcher checks size and metadata without hashing the checkpoint.
+
+3. Run the 128-position control and 126 MiB candidate. The first invocation builds a private CPU runtime from [bundled source snapshots](third_party/gfa13/README.md). No Ollama server or prior run is required.
+
+```bash
+bash scripts/gfa20-24.sh flagship
+```
+
+To include the 384 MiB run, choose `bash scripts/gfa20-24.sh pair` instead. Both modes select the original settings from [plan.tsv](native/gfa20/plan.tsv) and omit unrelated trials. A bare invocation starts the longer research batch. The focused runs use a different order from the original batch, so expect timing variation.
+
+4. Read the compact report with `bash scripts/gfa20-24.sh review`. Look for `256t`, `p=1 w=256 hit=255/255`, `ref128=EXACT` and the requested cache size. The focused runner also checks the archived prompt and generated IDs. Each machine regenerates its own raw reference logits. Full vectors remain local under `runs/gfa20-24/`.
+
+If a memory guard stops the run, close other heavy applications and use `bash scripts/gfa20-24.sh resume` when pressure subsides. The guard checks between calls and after the final decode. Timings exclude setup, model loading, guard checks and evidence comparison. [More about the runner and metrics](docs/GFA20-24.md).
+
+## Earlier benchmark · GFA12 — Glimmer 1.5 30B on 8 GiB RAM
 
 **24 consecutive model-committed tokens in 15.220 seconds — 1.576896 tokens/s — on a 2019 Intel MacBook Pro using only its CPU and internal SSD.**
 
@@ -12,7 +57,7 @@ That is approximately **83.1× the earliest recorded GLIMMER01 single-user throu
 
 The checkpoint is the original **Muse Glimmer 1.5 30B INT4 Q4_K** GGUF, 15,686,273,440 bytes (14.61 GiB), nearly twice the machine's installed memory. GFA12 does not replace, retrain, compress further or distribute those weights. It runs the complete 52-layer target model, evaluates causal positions in groups and commits only decisions made by the target.
 
-| Flagship metric | Recorded value |
+| Glimmer metric | Recorded value |
 |---|---:|
 | Peak measured committed generation | **1.576896 tokens/s** |
 | Tokens committed in the best pass | **24** |
@@ -191,7 +236,7 @@ bash scripts/gfa12.sh verify
 
 If the file is in `models/` or Downloads, the explicit environment variable is optional. Verify the checksum once before benchmarking; the timed runner deliberately does not repeat a full 15.7 GB hash on each arm. The recorded GFA12 run checked the model size but did not recompute the full hash in that run. The hash above is the required identity for fresh reproductions.
 
-### 6. Reproduce the flagship experiment
+### 6. Reproduce the Glimmer experiment
 
 Run the full **default** GFA12 comparison:
 
@@ -213,7 +258,7 @@ GFA12_FIXTURE=repeat GFA12_STEPS=3 GFA12_WIDTH=24 bash scripts/gfa12.sh run
 
 This caps committed output at the stock reference length and compares width 24, width 16 and width 1. The original width-24 capped pass evaluated 24 positions but committed just three, matching all 606,144 stock logit bits. The historical pilot used a stricter cumulative swap-out guard; the consolidated launcher uses the updated per-check guard and need not stop at the same point.
 
-A useful optional test of a less predictable prompt is supplied, but its results were not part of the flagship:
+A useful optional test of a less predictable prompt is supplied, but its results were measured separately from the Glimmer repeat benchmark.
 
 ```bash
 GFA12_FIXTURE=story GFA12_STEPS=3 GFA12_WIDTH=16 bash scripts/gfa12.sh run

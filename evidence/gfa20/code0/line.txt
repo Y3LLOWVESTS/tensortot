@@ -1,0 +1,1 @@
+limit 6t 0.1292 t/s 0.081 incl p=2 w=6 hit=4/6 control gate=128 q6=65 cache=48->48MiB served=95.93MiB kernel=0 wait=5.64s read=38.54GB rss=197MiB

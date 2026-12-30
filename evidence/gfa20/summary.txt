@@ -1,0 +1,8 @@
+ref128 | limit 256t 2.7396 t/s 2.114 incl p=2 w=128 hit=254/254 control gate=128 q6=130 cache=0->0MiB served=0.00MiB kernel=0 wait=7.01s read=38.69GB rss=220MiB
+cache48 | limit 256t 3.1186 t/s 2.231 incl p=1 w=256 hit=255/255 ref128=EXACT 1.138x/1.056x gate=64 q6=65 cache=48->48MiB served=47.98MiB kernel=0 wait=3.73s read=19.30GB rss=398MiB
+cache126 | limit 256t 3.2081 t/s 2.437 incl p=1 w=256 hit=255/255 ref128=EXACT 1.171x/1.153x gate=64 q6=65 cache=126->126MiB served=125.91MiB kernel=0 wait=3.11s read=19.22GB rss=350MiB
+cache384 | limit 256t 3.2068 t/s 2.397 incl p=1 w=256 hit=255/255 ref128=EXACT 1.171x/1.134x gate=64 q6=65 cache=384->384MiB served=367.22MiB kernel=0 wait=2.44s read=18.97GB rss=391MiB
+code0 | limit 6t 0.1292 t/s 0.081 incl p=2 w=6 hit=4/6 control gate=128 q6=65 cache=48->48MiB served=95.93MiB kernel=0 wait=5.64s read=38.54GB rss=197MiB
+code1 | limit 6t 0.1368 t/s 0.089 incl p=2 w=4 hit=4/4 code0=EXACT 1.059x/1.102x gate=128 q6=65 cache=48->48MiB served=89.58MiB kernel=0 wait=5.33s read=38.55GB rss=163MiB
+story0 | limit 6t 0.0444 t/s 0.038 incl p=6 w=1 hit=0/0 control gate=384 q6=0 cache=48->48MiB served=287.80MiB kernel=0 wait=16.48s read=115.62GB rss=120MiB
+story1 | limit 6t 0.0533 t/s 0.044 incl p=5 w=4 hit=1/6 story0=EXACT 1.199x/1.160x gate=320 q6=65 cache=48->48MiB served=239.57MiB kernel=0 wait=13.86s read=96.35GB rss=112MiB

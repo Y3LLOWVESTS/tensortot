@@ -26,7 +26,7 @@ static int64_t reads(){
     rusage_info_v2 r{};
     return proc_pid_rusage(getpid(),RUSAGE_INFO_V2,(rusage_info_t*)&r)?-1:int64_t(r.ri_diskio_bytesread);
 }
-static void guard(){
+static void guard(const char *phase="setup"){
     FILE *v=popen("/usr/bin/vm_stat","r");
     check(v,"vm_stat");
     long long n=-1;char line[256];
@@ -37,6 +37,7 @@ static void guard(){
     check(free_bytes>3ULL*1024*1024*1024,"low disk space");
     static long long start=n;
     const long long max_pages=free_bytes<4ULL*1024*1024*1024?65536:131072;
+    if(n<start || n-start>=max_pages)fprintf(stderr,"phase=%s swapout_delta_pages=%lld limit_pages=%lld\n",phase,n-start,max_pages);
     check(n>=start && n-start<max_pages,"system swap-out limit between calls");start=n;
     FILE *m=popen("/usr/bin/memory_pressure -Q","r");check(m,"memory pressure");int avail=-1;
     while(fgets(line,sizeof line,m))if(sscanf(line,"System-wide memory free percentage: %d",&avail)==1)break;

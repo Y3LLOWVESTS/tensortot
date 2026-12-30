@@ -1,0 +1,20 @@
+User: How do birds fly?
+Assistant: Birds use their wings to push air downward.
+User: What causes rain?
+Assistant: Rain forms when water droplets grow heavy enough to fall.
+User: What is a compass?
+Assistant: A compass points toward magnetic north.
+User: What makes a rainbow?
+Assistant: The colors appear when light passes through water droplets.
+User: Can you describe a lighthouse?
+Assistant: A lighthouse is a tower that helps sailors find their way.
+User: Tell me a fact about trees.
+Assistant: The leaves of a tree capture light from the sun.
+Once upon a time there was a little girl who loved to play outside. She had a little dog and a red ball.
+He looked around and saw a small bird on the ground. He picked it up and took it home.
+The man walked down the road and found a small box. He opened the box and found a letter inside.
+She went to the garden and found that the flowers had grown. She was very happy.
+fn add(x: i32, y: i32) -> i32 { x + y }
+fn twice(x: i32) -> i32 { x * 2 }
+fn increment(x: i32) -> i32 { x + 1 }
+fn product(x: i32, y: i32) -> i32 { x * y }

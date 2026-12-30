@@ -1,0 +1,17 @@
+20	ref128	repeat	256	128	0	1	1	-	1
+20	base256	repeat	256	256	0	1	0	ref128	0
+20	cache48	repeat	256	256	8	1	0	ref128	0
+20	cache126	repeat	256	256	21	1	0	ref128	0
+20	cache384	repeat	256	256	64	1	0	ref128	0
+21	kernels	screen	0	0	0	0	0	-	0
+21	promoted	repeat	256	auto	auto	1	0	ref128	0
+23	basis	offline	0	0	0	0	0	-	0
+24	code0	code	6	64	8	1	1	-	0
+24	code1	code	6	64	8	2	0	code0	0
+24	story0	story	6	64	8	1	1	-	0
+24	story1	story	6	64	8	2	0	story0	0
+24	chat0	chat	6	64	8	1	1	-	0
+24	chat1	chat	6	64	8	2	0	chat0	0
+22	long256	repeat	512	256	8	1	1	-	0
+22	long384	repeat	512	384	8	1	0	long256	0
+22	long512	repeat	512	512	8	1	0	long256	0

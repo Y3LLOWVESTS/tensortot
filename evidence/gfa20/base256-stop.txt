@@ -1,0 +1,6 @@
+fixture=repeat prompt_tokens=20 ctx=512 batch=256 ubatch=256
+mode=stream q4=384 q6=65 logical_B=19315891200
+round=1 committed=256/256
+phase=setup swapout_delta_pages=145579 limit_pages=131072
+GFA20-24 phase=final decode
+Inference stopped: system swap-out limit between calls

@@ -1,0 +1,19 @@
+GFA09 | 2 steps | eight independent greedy streams | stock-first | both
+Stock8 | round 1/2 | 54.32 cumulative s
+Stock8 | round 2/2 | 107.83 cumulative s
+Packed8 | round 1/2 | 47.75 cumulative s
+Packed8 | round 2/2 | 98.49 cumulative s
+Shared8 | round 1/2 | 49.98 cumulative s
+Shared8 | round 2/2 | 102.13 cumulative s
+Native dispatch | 834 Shared8 calls | 26688 exact dot checks
+Stock8  | 0.1484 aggregate tok/s | 0.0185 tok/s/stream | 107.83 s
+Shared8 | 0.1567 aggregate tok/s | 0.0196 tok/s/stream | 102.13 s | 1.056x Stock8
+Correctness | greedy IDs 15/16 | logit bits 2/3232768 | max abs 2.03932858 | native calls 834 | exact dot checks 26688
+First round | logit bits 0/1616384 | max abs 2.03932858
+FAIL | Stock8 comparison | not bitwise-identical native logits
+Packed8  | 0.1624 aggregate tok/s | 0.0203 tok/s/stream | 98.49 s
+Shared8 | 0.1567 aggregate tok/s | 0.0196 tok/s/stream | 102.13 s | 0.964x Packed8
+Correctness | greedy IDs 16/16 | logit bits 3232768/3232768 | max abs 0 | native calls 834 | exact dot checks 26688
+First round | logit bits 1616384/1616384 | max abs 0
+PASS | Packed8 comparison | bitwise-identical native logits
+GFA09 | COMPLETE | stock greedy FAIL | exact packed PASS | eight-stream throughput only

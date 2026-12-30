@@ -1,0 +1,4 @@
+GFA08 | steps=4 lanes=8 width=6656 | code-only replay
+Transitions | unchanged=0/624 delta_1_to_8=0 rebuild=624 changed_elements=155315
+Scales | bit_equal=0/624 | codes_and_scale_equal=0/624
+Combined predicted visits | 26624 / 212992 packed | 26624 shared8

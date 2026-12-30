@@ -1,0 +1,13 @@
+task	pass	method	width	decisions	calls	proposed	accepted	rollbacks	us	matching_prefix	matched
+rename	0	stock	1	32	32	0	0	0	171288	32	1
+rename	0	neighbor	8	32	4	28	28	0	100922	32	1
+rename	0	neighbor	16	32	2	30	30	0	94224	32	1
+rename	1	stock	1	32	32	0	0	0	191007	32	1
+rename	1	neighbor	8	32	4	28	28	0	103306	32	1
+rename	1	neighbor	16	32	2	30	30	0	90044	32	1
+product	0	stock	1	32	32	0	0	0	192336	32	1
+product	0	neighbor	8	32	20	28	12	3	217094	32	1
+product	0	neighbor	16	32	19	37	13	3	232639	32	1
+product	1	stock	1	32	32	0	0	0	174714	32	1
+product	1	neighbor	8	32	20	28	12	3	179983	32	1
+product	1	neighbor	16	32	19	37	13	3	202270	32	1

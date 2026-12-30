@@ -1,0 +1,20 @@
+WIDTH  | frame 2 | vs 8 separate Stock1 projections | FoldStock 1961/32768 | FoldPacked 32768/32768 | direct133 both orders PASS | pack 10218 us
+WIDTH  | frame 3 | vs 8 separate Stock1 projections | FoldStock 1579/32768 | FoldPacked 32768/32768 | direct133 both orders PASS | pack 4629 us
+WINDOW |  1 inputs | 4.082 ms | 1.00x cost | need 20.00 useful for 20x vs streamed one | Stock1 bits PASS
+WINDOW |  8 inputs | 4.146 ms | 1.01x cost | need 20.25 useful for 20x vs streamed one | Stock1 bits PASS
+WINDOW | 16 inputs | 5.722 ms | 1.43x cost | need 28.51 useful for 20x vs streamed one | Stock1 bits PASS
+WINDOW | 32 inputs | 9.087 ms | 2.32x cost | need 46.34 useful for 20x vs streamed one | Stock1 bits PASS
+SLICE  | direct133       mean 1.175 ms | vs resident 1.114x paired median 1.098x min
+SLICE  | direct133_one   mean 1.405 ms | vs packed8 1.069x paired median 1.024x min
+SLICE  | overlap         mean 5.256 ms | vs serial 1.141x paired median 1.127x min
+fixed_v1 tick=256 pair=-13324,-5132 rgb=00A0FFFF5F00 miss=discard limit=discard
+FIELDS | 3 held-out up slices | raw 718848 B | plain 581614 | phase 582315/scrambled 582311 | opposite 582766 | byte checks PASS
+PAIRS  | target B aligned/rotated | gate 583107/583119 | next layer 583099/583110 | reference adds 718848 B each
+DECODE | plain integer rANS 9109 us for 718848 B raw across three held-out slices
+SmolLM2 | stock vector path, greedy 32 decisions, mirrored, decode only
+TINY   | story  | stock 64 decisions | w8 2/2 replies 0/0 drafts 1.00 decisions/call 0.977x | w16 2/2 replies 0/0 drafts 1.00 decisions/call 0.987x | neighbor 2/2 replies 2/18 drafts 1.03/call 0.926x warm | prior 311077 us same positions 2/32
+TINY   | rename | stock 64 decisions | w8 2/2 replies 0/14 drafts 1.00 decisions/call 0.968x | w16 2/2 replies 0/30 drafts 1.00 decisions/call 0.888x | neighbor 2/2 replies 56/56 drafts 8.00/call 1.891x warm | prior 279621 us same positions 32/32
+TINY   | repeat | stock 64 decisions | w8 2/2 replies 28/42 drafts 1.78 decisions/call 0.986x | w16 2/2 replies 28/90 drafts 1.78 decisions/call 0.690x
+TINY   | product | stock 64 decisions | w8 2/2 replies 4/28 drafts 1.07 decisions/call 0.819x | w16 2/2 replies 4/46 drafts 1.07 decisions/call 0.750x | neighbor 2/2 replies 24/56 drafts 1.60/call 0.915x warm | prior 255731 us same positions 12/32
+SmolLM2 | stock tiled control on repeat, independent greedy reference
+TINY   | repeat | stock 64 decisions | w8 0/2 replies 42/92 drafts 2.91 decisions/call REJECT | w16 0/2 replies 44/126 drafts 3.20 decisions/call REJECT

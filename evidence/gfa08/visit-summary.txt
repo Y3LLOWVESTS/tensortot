@@ -1,0 +1,2 @@
+Combined | 87.50% fewer logical visits vs packed | 0.00% vs shared8
+Adaptive | 87.50% fewer logical visits vs packed | 0.00% vs shared8

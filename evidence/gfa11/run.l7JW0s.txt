@@ -1,0 +1,3 @@
+MAP  3 | stock1 385.2 ms | pre-resident 0 of 54757 | read 224288768 B | cold
+MAP 32 | stock1 393.3 ms | pre-resident 0 of 54757 | read 224309248 B | cold
+MAP  1 | stock1 387.5 ms | pre-resident 0 of 54757 | read 224292864 B | cold

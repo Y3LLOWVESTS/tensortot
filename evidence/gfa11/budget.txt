@@ -1,0 +1,9 @@
+Projection  8 | cold pairs 6/6 | full-use 14x 4/6, 20x 0/6 | all pairs need 9 and 13 useful
+Projection 16 | cold pairs 6/6 | full-use 14x 6/6, 20x 6/6 | all pairs need 9 and 13 useful
+Projection 24 | cold pairs 6/6 | full-use 14x 6/6, 20x 6/6 | all pairs need 9 and 13 useful
+FFN 2 vs adjacent 3 | 2.072x per pass | need 6.76/16 for 14x and 9.65/16 for 20x
+FFN 31 vs adjacent 32 | 2.174x per pass | need 6.44/16 for 14x and 9.20/16 for 20x
+FFN 0 vs adjacent 1 | 2.164x per pass | need 6.47/16 for 14x and 9.24/16 for 20x
+SmolLM2 rename | 16.00 decisions/call | 1.966x decode with prior available
+SmolLM2 product | 1.68 decisions/call | 0.844x decode with prior available
+Projection and FFN estimates exclude every other operator and proposal cost.

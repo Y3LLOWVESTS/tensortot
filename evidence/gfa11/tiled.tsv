@@ -1,0 +1,7 @@
+task	pass	method	width	decisions	calls	proposed	accepted	rollbacks	us	matching_prefix	matched
+repeat	0	stock	1	32	32	0	0	0	197781	32	1
+repeat	0	suffix	8	32	11	46	21	4	210135	23	0
+repeat	0	suffix	16	32	10	63	22	5	227159	23	0
+repeat	1	stock	1	32	32	0	0	0	201130	32	1
+repeat	1	suffix	8	32	11	46	21	4	207340	23	0
+repeat	1	suffix	16	32	10	63	22	5	235100	23	0

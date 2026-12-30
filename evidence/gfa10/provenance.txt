@@ -1,0 +1,9 @@
+model=/Users/mymac/Downloads/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf
+size=15686273440
+file_identity=16777224:40383102:1797959252
+full_hash=SKIP
+steps=2
+engine=/Users/mymac/Desktop/tensortot/build/gfa08/ollama-f15458bf676886a48e2d8792f8cf6735fae19794
+capture=/Users/mymac/Desktop/tensortot/runs/gfa08/capture.vnUtXQ
+chunk=0
+order=stock-first

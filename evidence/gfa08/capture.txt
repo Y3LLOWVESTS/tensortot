@@ -1,0 +1,5 @@
+Capture step 1/4
+Capture step 2/4
+Capture step 3/4
+Capture step 4/4
+CAPTURE PASS | 4 steps | eight independent teacher-forced sequences | gate/up bit-equal

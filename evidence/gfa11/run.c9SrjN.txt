@@ -1,0 +1,2 @@
+WIDE   | 18/18 zero resident | map1/read16 1.732x | full use 27.72x | 20x needs 11.54/16 | Stock1 PASS
+WIDE   | 18/18 zero resident | map1/read24 1.783x | full use 42.79x | 20x needs 11.22/24 | Stock1 PASS

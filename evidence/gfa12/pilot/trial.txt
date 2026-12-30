@@ -1,0 +1,6 @@
+Glimmer | repeat | 21 prompt tokens | one sequence | greedy CPU | 4 workers
+prefill_us=16080457
+prefill calls=417 weights_B=14911064064
+w24 round=1 evaluated=24 causal=24 committed=3 us=15367892 read_B=14918668288 calls=417 weights_B=14911064064 cumulative_ids=3/3 logit_bits=606144/606144
+w24 decisions=3 rounds=1 accepted_used=2 offered=23 decode_us=15367892 tok_s=0.195212 EXACT
+trial error stop after 512 MiB system swap-out growth

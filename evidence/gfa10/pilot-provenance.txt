@@ -1,0 +1,5 @@
+Output transcribed verbatim from the user's Terminal paste, December 29, 2026.
+Original standalone script: TensorTot_GFA10_Pilot.sh
+da664484861faaa49f82ef93199c313e90d7d5bf71c66d9042c448282cbca8f5  scripts/gfa10-pilot.sh
+Original sample: GFA08 capture.vnUtXQ, same pinned Glimmer checkpoint and GFA09 build.
+This was a one-worker projection pilot, not generated token throughput.

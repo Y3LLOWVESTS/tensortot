@@ -1,0 +1,3 @@
+FFN  2 | stock1 100.7 ms | stream16 185.9 ms | pre-resident 0/44773 of 54757 | 106496 outputs exact | timing descriptive only
+FFN 31 | stock1 101.4 ms | stream16 180.9 ms | pre-resident 0/44773 of 54757 | 106496 outputs exact | timing descriptive only
+FFN  0 | stock1 109.5 ms | stream16 179.1 ms | pre-resident 0/44773 of 54757 | 106496 outputs exact | timing descriptive only

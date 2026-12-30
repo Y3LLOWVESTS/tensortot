@@ -1,0 +1,12 @@
+mode=fresh
+Glimmer_identity=16777224:40383102:1797959252:15686273440 full_hash=skip
+rustc 1.96.1 (31fca3adb 2026-06-26)
+Apple clang version 17.0.0 (clang-1700.6.4.2)
+e9b3f222f56df1138ae65c97929b4d9d3a8f9b08064be5cc91c2f35d1c01a07c  scripts/gfa11.sh
+d6c971698c7bd33318cca49b389bd45a2cc6409e27cdcc473d1b484c803f70e9  native/gfa11/delivery.inc
+1da7dd21795196016e302ccddfe6cedaec378f7d42eebc00d510b0d9e4d86447  native/gfa11/draft.inc
+87c0d2baeaf962509bbd783fba2d5b81ddc39937b8902120c52ad4b511078703  native/gfa11/field.rs
+aad11839e1f575dabbc65e87c5761ef5c334af97308743df1ba53b83ea15f3a4  native/gfa11/probe.cpp
+9562fc65b3f4eca33de547987eb69b67856f10bdc87c514271468ed8129ba98a  native/gfa11/vision.rs
+d3b36e9b19276616f4a040d8cef3458f1a21ebb0cefb7f2bab91e6386989fb70  native/gfa11/width.inc
+9a5a59c847aa4de229742ccc29e8f6671db5df0b19d5ebbf5b7a663a6647cbe7  evidence/gfa11/baseline.sha256

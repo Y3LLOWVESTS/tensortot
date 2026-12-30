@@ -1,0 +1,17 @@
+Date 2026-12-29
+Host 15.7.7 x86_64
+rustc 1.96.1 (31fca3adb 2026-06-26)
+Apple clang version 17.0.0 (clang-1700.6.4.2)
+CPU 4 workers, n_ctx 256, n_batch 64, n_ubatch 64, n_seq_max 1
+GGML_CPU_TILED_MM=0 GGML_CPU_TILED_MM_FORCE=0
+Ollama f15458bf676886a48e2d8792f8cf6735fae19794
+llama.cpp b13448 3ea58b123c87a5a9f414fd9cd7476092655e6b8f with Ollama compatibility patch
+Model size 15686273440. Checkpoint hash not rerun.
+Local verification fingerprints only. Generated binaries, checkpoints and reference floats excluded.
+210fbe45454900c8c24db470ac8d8b790e08651438b7ad43649f8112b5a64041  libllama.dylib
+a5c059a8ea51e03cf3171aaadbdd6ceb19d308227c2f9f0c3a7bcdb2acfabac8  libggml.dylib
+58bca712ed3847d2aaf1a6185d8db579b2305f9b09fc5266bbf5d082b414088b  libggml-base.dylib
+a12befcce88de4d3bafe03dc7138dab8125402749dcb6e53405216142abcfb7e  libggml-cpu.dylib
+cf7289743eddc1cb4e5305ed07ae2d3d4c06c69d28f32a86b0c27e17e4b42c95  build/gfa12/libggml-cpu.1.dylib
+82bb8c31c49ff8986dc4dcf9677220539d101e9c3690acebff384d3f6e084b75  build/gfa12/trial
+4c4554aba710ba93cbf35267578610e09554937405e3d0820c6218e43087c179  runs/gfa12/pilot/ref.f32

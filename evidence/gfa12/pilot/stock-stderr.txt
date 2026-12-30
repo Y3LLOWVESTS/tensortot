@@ -1,0 +1,1 @@
+stock error stop after 512 MiB system swap-out growth

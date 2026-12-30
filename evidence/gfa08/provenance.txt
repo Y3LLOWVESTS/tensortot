@@ -1,0 +1,14 @@
+engine_kind=ollama
+engine_commit=f15458bf676886a48e2d8792f8cf6735fae19794
+model=/Users/mymac/Downloads/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf
+model_bytes=15686273440
+steps=4
+lanes=8
+capture=teacher_forced_cpu_layer0_gate_up
+quantizer=ggml_cpu_Q8_K
+de249e23838e0f87c0de6a7f476345c3b60cde7ff02bfeab0e0fc87169070ffc  native/gfa08/capture.cpp
+deeed6f36ac4fd741f24673db018273e885a573f72e6609922e93c3661af7c23  native/gfa08/prepare.rs
+4add69ce0ea9814d5472925ba0a5a1fa456e0978d5e484d121a17c5dbfc598c0  native/gfa08/CMakeLists.txt
+9fc5979d8e43f5ea9376b75f29a955c3f7edf94a57402f9ebda341fd84692ff3  scripts/gfa08.sh
+llama_cpp_pin=b13448
+340432a1c2eab9edce7a7985b4965fe2554745fa62bc738ee26536b83706b345  /Users/mymac/Desktop/tensortot/build/gfa08/ollama-f15458bf676886a48e2d8792f8cf6735fae19794/bin/gfa08-capture

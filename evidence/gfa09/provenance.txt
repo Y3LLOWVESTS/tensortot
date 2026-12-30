@@ -1,0 +1,12 @@
+model=/Users/mymac/Downloads/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf
+steps=2
+order=stock-first
+engine=/Users/mymac/Desktop/tensortot/build/gfa08/ollama-f15458bf676886a48e2d8792f8cf6735fae19794
+baseline=both
+9325cc2955e2f08c32d4891208b8ae37960c6e7a6ae58b4948551de7bf2940e2  /Users/mymac/Desktop/tensortot/native/gfa09/bench.cpp
+23277e4d156b8ad37642595dbbac111914a60462463f7aefdc8404ce0df04bad  /Users/mymac/Desktop/tensortot/native/gfa09/hook.inc
+18d488cb359310727064e5edba247404a83cc99d97fa663235e1b0b32553fa3a  /Users/mymac/Desktop/tensortot/native/gfa09/shared8.inc
+e8984a01f11461035e459bfc4b97a2aa035e3266613fcd1223089c08dbad5d32  scripts/gfa09.sh
+c9016ce970a7dd4375732bbee158f65a9faeec4d52b6416684424c4683fa7d68  /Users/mymac/Desktop/tensortot/build/gfa09/gfa09
+7ebc764232c800184ffffd1ca63e094e01ce96d96615ed796bacf0ed80d6f0fa  /Users/mymac/Desktop/tensortot/build/gfa09/libggml-cpu.1.dylib
+210fbe45454900c8c24db470ac8d8b790e08651438b7ad43649f8112b5a64041  /Users/mymac/Desktop/tensortot/build/gfa08/ollama-f15458bf676886a48e2d8792f8cf6735fae19794/bin/libllama.dylib

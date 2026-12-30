@@ -1,0 +1,11 @@
+GFA09 | compiling two CPU translation units; reusing GFA08 libraries
+pilot | 6656 uniform blocks | 26624 candidate visits vs 212992 Packed8 | Q8_K exact | 1 worker(s)
+Equal /8192 | Shared-Packed 8192 | FoldPacked-Packed 8192 | FoldStock-Stock 8192 | Packed-Stock 1010
+Stock8      us/4 frames | 6814.7 3108.4 3097.8
+Shared8     us/4 frames | 13821.0 1847.2 1878.8
+Packed8     us/4 frames | 3072.1 2633.3 2443.9
+FoldPacked  us/4 frames | 2692.3 1760.0 1526.0
+FoldStock   us/4 frames | 1766.2 1467.1 1329.8
+Packed8 / FoldPacked time | median 1.496x | min 1.141x
+Shared8 / FoldPacked time | median 1.231x | min 1.050x
+Stock8 / FoldStock time | median 2.330x | min 2.119x

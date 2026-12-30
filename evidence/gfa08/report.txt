@@ -1,0 +1,23 @@
+GFA07 | 8 lanes | 128 gate + 128 up | resident | combined slots 638976 B | cold start included
+external_i8 | 4 steps | changed 155315/159744 | keep/delta/full 0/0/624
+  packed      4046 us | 1.000x packed | 0.888x shared8 | 212992 block visits
+  shared8     3628 us | 1.125x packed | 1.000x shared8 | 26624 block visits
+  reuse       5343 us | 0.757x packed | 0.679x shared8 | 212992 block visits
+  combined    5766 us | 0.704x packed | 0.632x shared8 | 26624 block visits
+  adaptive    4965 us | 0.848x packed | 0.726x shared8 | 26624 block visits
+  PASS | 8192 bitwise scores per arm
+synthetic_sparse | 9 steps | changed 456/425984 | keep/delta/full 1608/48/8
+  packed      9014 us | 1.000x packed | 0.870x shared8 | 479232 block visits
+  shared8     7887 us | 1.149x packed | 1.000x shared8 | 59904 block visits
+  reuse       2689 us | 3.457x packed | 3.008x shared8 | 479232 block visits
+  combined    2720 us | 3.470x packed | 3.017x shared8 | 20992 block visits
+  adaptive    3034 us | 3.022x packed | 2.676x shared8 | 20992 block visits
+  PASS | 18432 bitwise scores per arm
+synthetic_mixed | 9 steps | changed 149240/425984 | keep/delta/full 624/312/728
+  packed      9147 us | 1.000x packed | 0.900x shared8 | 479232 block visits
+  shared8     8436 us | 1.110x packed | 1.000x shared8 | 59904 block visits
+  reuse       7638 us | 1.235x packed | 1.087x shared8 | 479232 block visits
+  combined    9092 us | 1.026x packed | 0.914x shared8 | 59904 block visits
+  adaptive    9092 us | 1.049x packed | 0.943x shared8 | 59904 block visits
+  PASS | 18432 bitwise scores per arm
+PASS | logical block visits only | no inference

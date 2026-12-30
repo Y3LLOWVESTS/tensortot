@@ -1,0 +1,15 @@
+Glimmer | repeat | 21 prompt tokens | one sequence | greedy CPU | 4 workers
+prefill_us=14771795
+prefill calls=417 weights_B=14911064064
+w24 round=1 evaluated=24 committed=24 us=15219770 read_B=14918811648 calls=417 weights_B=14911064064
+w24 decisions=24 rounds=1 accepted=23 decode_us=15219770 tok_s=1.576896 stock_ids=3/3 stock_logits=606144/606144 MATCH_CHECKED
+w16 round=1 evaluated=16 committed=16 us=15237293 read_B=14918946816 calls=417 weights_B=14911064064
+w16 decisions=16 rounds=1 accepted=15 decode_us=15237293 tok_s=1.050055 stock_ids=3/3 stock_logits=606144/606144 vs24_ids=16/16 vs24_logits=3232768/3232768 MATCH_CHECKED
+w8 round=1 evaluated=8 committed=8 us=16018619 read_B=14918942720 calls=417 weights_B=14911064064
+w8 round=2 evaluated=8 committed=8 us=14106153 read_B=14919405568 calls=417 weights_B=14911064064
+w8 round=3 evaluated=8 committed=8 us=14976639 read_B=14919413760 calls=417 weights_B=14911064064
+w8 decisions=24 rounds=3 accepted=21 decode_us=45101411 tok_s=0.532134 stock_ids=3/3 stock_logits=606144/606144 vs24_ids=24/24 vs24_logits=4849152/4849152 MATCH_CHECKED
+w1 round=1 evaluated=1 committed=1 us=15351808 read_B=14918459392 calls=417 weights_B=14911064064
+w1 round=2 evaluated=1 committed=1 us=14712205 read_B=14918590464 calls=417 weights_B=14911064064
+w1 round=3 evaluated=1 committed=1 us=13902520 read_B=14918754304 calls=417 weights_B=14911064064
+w1 decisions=3 rounds=3 accepted=0 decode_us=43966533 tok_s=0.068234 stock_ids=3/3 stock_logits=606144/606144 vs24_ids=3/3 vs24_logits=606144/606144 MATCH_CHECKED

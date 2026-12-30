@@ -1,0 +1,5 @@
+Glimmer | repeat | 21 prompt tokens | one sequence | greedy CPU | 4 workers
+prefill_us=58528801
+stock step=1 id=4242 us=48959636 read_B=14916710400
+stock step=2 id=10950 us=48173444 read_B=14916816896
+stock step=3 id=10394 us=47956189 read_B=14917455872

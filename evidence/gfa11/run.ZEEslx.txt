@@ -1,0 +1,1 @@
+FRESH  | 18/18 zero resident at check (18 windows) | map1/read1 1.886x | map1/read8 1.837x | 8 useful 14.69x | 20x needs 10.89/8 | 245760 Stock1 scores PASS

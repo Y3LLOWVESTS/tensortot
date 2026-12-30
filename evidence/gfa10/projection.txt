@@ -1,0 +1,8 @@
+GFA10 | integer/mixed fallback PASS | native Q8_K PASS | full layer0 up | 74760192 B read 94.09 ms | 4 workers
+Stock8     | 43.752 48.784 47.517 ms / 2 frames
+FoldRange  | 17.101 16.659 14.777 ms / 2 frames
+Fold128    | 17.444 17.349 14.454 ms / 2 frames
+FoldRange  | 2.928x median | 2.558x min
+Fold128    | 2.812x median | 2.508x min
+Exact | 319488/319488 scores per arm | visits 1038336/8306688 | uniform 1038336 | general 0
+SELECT chunk=0 speedup=2.928 min=2.558

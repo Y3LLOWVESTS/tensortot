@@ -1,0 +1,6 @@
+Round 1 | Stock first | Stock 48.519s | Fold 47.872s | 1.014x | exact 1616384 | visits 103549056 | CPU 40.62/31.86s | faults 3643061/3643049
+Round 2 | Fold first | Stock 47.957s | Fold 47.481s | 1.010x | exact 1616384 | visits 103549056 | CPU 41.02/31.75s | faults 3642980/3643053
+Stock8 | 0.1658 aggregate tok/s | 0.0207 per stream | 96.476s
+FoldStock | 0.1678 aggregate tok/s | 0.0210 per stream | 95.353s | 1.012x Stock8
+Glimmer inventory coverage | calls 834/834 | blocks 207098112/207098112 | FULL
+PASS | exact 16 IDs / 3232768 logits | 834 native calls | 207098112 logical visits vs 1656784896 independent | 100.00% uniform | speed gate not met | eight-stream only

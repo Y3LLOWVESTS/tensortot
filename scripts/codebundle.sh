@@ -28,7 +28,10 @@ count=0
             *.jq) lang=jq ;;
             *.sh|*.bash) lang=bash ;;
             *.c|*.h) lang=c ;;
-            *.cc|*.cpp|*.cxx|*.hpp|*.hh|*.hxx|*.inl|*.ipp) lang=cpp ;;
+            *.cc|*.cpp|*.cxx|*.hpp|*.hh|*.hxx|*.inl|*.ipp|*.inc) lang=cpp ;;
+            *.metal) lang=cpp ;;
+            *.swift) lang=swift ;;
+            *.wgsl) lang=wgsl ;;
             *.S|*.s|*.asm) lang=asm ;;
             *) continue ;;
         esac

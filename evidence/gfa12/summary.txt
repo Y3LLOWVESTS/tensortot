@@ -1,0 +1,11 @@
+GFA12 | Glimmer 1.5 30B Q4_K | one greedy sequence | repeating colors | decode only
+Stock CPU       3 tokens 145.089 s    0.020677 tok/s
+Stream one      3 tokens  43.967 s    0.068234 tok/s | 3.30x stock
+Window 24 cap   3 tokens  15.368 s    0.195212 tok/s | 9.44x stock
+Extended replay, same repeating prompt
+Window 8       24 tokens  45.101 s    0.532134 tok/s
+Window 16      16 tokens  15.237 s    1.050055 tok/s
+Window 24      24 tokens  15.220 s    1.576896 tok/s | 23/23 accepted
+All checked stock comparisons matched 3 IDs and 606144 logit values bitwise per arm.
+Window 8 and 24 agreed on 24 IDs and 4849152 bitwise logit values.
+The stock sample stopped after three tokens. There is no 24-token stock speedup measurement.

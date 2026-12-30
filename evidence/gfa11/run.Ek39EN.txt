@@ -1,0 +1,2 @@
+EDIT   | rename | prior 368653 us | w8 2/2 replies 56/56 drafts 8.00/call 1.774x warm | w16 2/2 replies 60/60 drafts 16.00/call 1.966x warm
+EDIT   | product | prior 272883 us | w8 2/2 replies 24/56 drafts 1.60/call 0.924x warm | w16 2/2 replies 26/74 drafts 1.68/call 0.844x warm

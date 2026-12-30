@@ -2995,3 +2995,372 @@ That would bring together several of our strongest research directions: determin
 
 ### END NOTES - DECEMBER 29 2026 - 15:10 CST
 
+### BEGIN NOTES - DECEMBER 29 2026 - 19:15 CST
+
+The **87.5% reduction in logical block visits** is significant because we have demonstrated that eight independent activation inputs can share a single traversal of the weight field without sacrificing mathematical correctness.
+
+However, accessing the weights and performing the calculations are two different costs. We have substantially reduced the former, but not yet the latter.
+
+## **1. Visualizing what we achieved**
+
+Imagine each colored square represents a block of model weights.
+
+### **Conventional packed operator**
+
+Each input independently traverses the same weights.
+
+Logical block visits
+
+# **212,992**
+
+Execution time
+
+# **4,046 µs**
+
+### **TensorTot Shared8 operator**
+
+All eight inputs share one weight traversal.
+
+Logical block visits
+
+# **26,624**
+
+Execution time
+
+# **3,628 µs**
+
+We eliminated **186,368 redundant logical block visits** while producing the same 8,192 bitwise-identical scores.
+
+## **2. Why haven't we achieved an 8× speed improvement?**
+
+Compare the reduction in work with the reduction in execution time.
+
+**Logical block visits**
+
+Conventional
+
+212,992
+
+TensorTot
+
+**26,624**
+
+## **87.50% reduction**
+
+**Execution time**
+
+Conventional
+
+4,046 µs
+
+TensorTot
+
+3,628 µs
+
+## **10.33% reduction**
+
+The reason is that we still need to calculate eight independent mathematical results.
+
+Consider a simplified weight vector:
+
+\\[ W=[2,4,6,8] \\]
+
+And two different activation vectors:
+
+\\[ X_1=[1,3,5,7] \\]
+
+\\[ X_2=[7,5,3,1] \\]
+
+We can load the weights once, but we still need to calculate:
+
+\\[ Y_1=2+12+30+56=100 \\]
+
+\\[ Y_2=14+20+18+8=60 \\]
+
+Sharing the weights does not automatically eliminate the multiplication and accumulation operations.
+
+| Operation                     | Conventional | Shared8            |
+| ----------------------------- | ------------ | ------------------ |
+| Logical weight traversals     | 8            | 1                  |
+| Independent activation inputs | 8            | 8                  |
+| Required output scores        | 8            | 8                  |
+| Dot-product arithmetic        | Full         | Still largely full |
+
+Additionally, modern CPUs cache recently accessed weights. Eight logical visits do not necessarily mean eight physical memory or SSD reads. This limits how much time eliminating those visits can save.
+
+## **3. What is our current bottleneck?**
+
+There are two distinct bottlenecks.
+
+Potential remaining bottlenecks
+
+Area improved by TensorTot
+
+**At the operator level:** arithmetic, quantization handling, SIMD execution and accumulation are likely consuming much of the remaining time.
+
+**At the full-model level:** SSD bandwidth and insufficient physical memory are likely major constraints. Your 30B model is almost twice the size of your entire physical RAM.
+
+We previously measured approximately 13.12 seconds just to sequentially read the model from the SSD, compared with approximately 52.7 seconds for a stock token generation measurement. These were separate experiments, so they do not establish an exact breakdown of inference time.
+
+GFA09 should give us a much better understanding of how these costs interact.
+
+## **4. How much acceleration is theoretically possible?**
+
+Amdahl's law describes why eliminating one type of work does not eliminate the entire execution cost.
+
+The following interactive calculator assumes that weight traversal becomes eight times faster while everything else remains unchanged.
+
+### **Potential acceleration calculator**
+
+Original time spent traversing weights
+
+## **50%**
+
+0%
+
+50%
+
+100%
+
+Theoretical speedup
+
+# **1.78×**
+
+Execution time reduction
+
+# **43.75%**
+
+Weight traversal
+
+Remaining computation
+
+Illustrative mathematical model, not a measured TensorTot performance prediction.
+
+## **5. Can we overcome the remaining bottleneck?**
+
+Potentially, yes. I see four major avenues.
+
+| Approach                            | Potential                                          | Status             |
+| ----------------------------------- | -------------------------------------------------- | ------------------ |
+| Shared weight traversal             | Reduce redundant weight access                     | Proven             |
+| Shared arithmetic                   | Reduce independent calculations                    | Unsolved           |
+| Direct compressed-field computation | Avoid materializing or decoding weights repeatedly | Experimental       |
+| Explicit SSD streaming              | Reduce memory pressure and inefficient paging      | Partially explored |
+
+The second approach is particularly interesting in relation to our original K8DNZ vision.
+
+Currently, we are effectively doing this:
+
+\\[ Y_1=WX_1,\quad Y_2=WX_2,\quad\ldots,\quad Y_8=WX_8 \\]
+
+We have learned to share \\(W\\).
+
+What if we could also identify a common mathematical component among the activation vectors?
+
+\\[ X_i=C+R_i \\]
+
+Then:
+
+\\[ Y_i=WC+WR_i \\]
+
+The common component \\(WC\\) would only need to be calculated once. If the residuals \\(R_i\\) could be represented inexpensively, we could potentially eliminate redundant arithmetic as well as redundant weight access.
+
+### **Potential next mathematical breakthrough**
+
+Hypothetical decomposition. The illustrated common-component proportions have not been demonstrated in real activations.
+
+This differs from GFA08's failed temporal reuse mechanism. We would not require activation values to remain unchanged; we would look for mathematical structure among changing values.
+
+The challenge is finding that structure cheaply, preserving quantization scales and maintaining numerical correctness. There is no guarantee that the residuals will be inexpensive enough.
+
+## **6. Our progress toward the larger objective**
+
+**Eliminate redundant weight traversals**
+
+87.5% logical reduction verified with real activations.
+
+**Preserve mathematical correctness**
+
+8,192 bitwise-identical scores per operator in GFA08.
+
+**Demonstrate native inference acceleration**
+
+GFA09 currently being tested.
+
+**Eliminate redundant arithmetic**
+
+Remaining mathematical research opportunity.
+
+**Achieve 10× end-to-end inference acceleration**
+
+Long-term objective, not yet demonstrated.
+
+**My assessment:** the 87.5% result is worth preserving. We have solved one part of the problem, but we haven't solved the entire computational problem.
+
+If we can combine shared weight traversal with shared arithmetic and efficient SSD streaming, we could achieve substantially greater acceleration. Before designing another experiment, however, I want to see the actual GFA09 tokens-per-second results. That will help us determine which bottleneck deserves our attention rather than continuing to optimize in isolation.
+
+### END NOTES - DECEMBER 29 2026 - 19:15 CST
+
+
+### BEGIN NOTES - DECEMBER 29 2026 - 20:50 CST
+
+# **TensorTot GFA12 — Results summary**
+
+**Yes. These experiments were performed on the actual, full Glimmer 1.5 30B Q4_K model**, not a smaller model, isolated tensor simulation or synthetic benchmark.
+
+The experiments measured consecutive token generation for a single sequence on your 2019 Intel MacBook Pro with 8 GB RAM.
+
+## **1. Major achievements**
+
+Peak measured token throughput
+
+# **1.5769 tok/s**
+
+Observed peak throughput ratio
+
+# **76.26×**
+
+Compared with short stock baseline
+
+Equal-length verified acceleration
+
+# **9.44×**
+
+Stock logit equivalence
+
+# **100%**
+
+606,144 checked values per arm
+
+Single-position acceleration
+
+# **3.30×**
+
+24-position proposal acceptance
+
+# **100%**
+
+23 of 23 proposals accepted
+
+## **2. Actual token generation performance**
+
+Measured tokens per second — higher is better
+
+Stock CPU
+
+**0.0207**
+
+TensorTot Stream1
+
+**0.0682**
+
+TensorTot Window24 (3-token cap)
+
+**0.1952**
+
+TensorTot Window8
+
+**0.5321**
+
+TensorTot Window16
+
+**1.0501**
+
+TensorTot Window24
+
+**1.5769**
+
+Measured decode throughput on Glimmer 1.5 30B. Generation lengths differ between configurations.
+
+| Configuration   | Tokens generated | Total time   | Seconds/token | Throughput ratio vs stock |
+| --------------- | ---------------- | ------------ | ------------- | ------------------------- |
+| Stock CPU       | 3                | 145.089 s    | 48.363        | 1.00×                     |
+| Stream1         | 3                | 43.967 s     | 14.656        | 3.30×                     |
+| Window24 capped | 3                | 15.368 s     | 5.123         | 9.44×                     |
+| Window8         | 24               | 45.101 s     | 1.879         | 25.73×                    |
+| Window16        | 16               | 15.237 s     | 0.952         | 50.78×                    |
+| **Window24**    | **24**           | **15.220 s** | **0.634**     | **76.26×**                |
+
+## **3. How significant is this improvement?**
+
+Stock Glimmer
+
+# **48.36 s**
+
+Time per token
+
+TensorTot GFA12 peak
+
+# **0.634 s**
+
+Average time per token
+
+At peak utilization, TensorTot generated **24 tokens in less than one-third of the time stock Glimmer required to generate a single token**.
+
+Furthermore, our single-position streaming architecture achieved 3.30× acceleration without relying on successful multi-token prediction. That is an important independent achievement.
+
+## **4. Mathematical correctness**
+
+| Verification                  | Result                                |
+| ----------------------------- | ------------------------------------- |
+| Stock token IDs               | 3/3 exact per checked arm             |
+| Stock logit values            | 606,144/606,144 exact per checked arm |
+| Window8 vs Window24 token IDs | 24/24 exact                           |
+| Window8 vs Window24 logits    | 4,849,152/4,849,152 exact             |
+| Window24 accepted proposals   | 23/23                                 |
+| Additional model quantization | None                                  |
+| Model size reduction required | None                                  |
+
+We achieved these results without further reducing the model's existing quantization precision.
+
+## **5. Original research targets**
+
+Original TensorTot target
+
+**10×**
+
+Revised primary target
+
+**14×**
+
+Stretch target
+
+**20×**
+
+GFA12 peak observed ratio
+
+**76.26×**
+
+Our peak observed throughput ratio exceeds all three original targets. However, the strictly matched three-token benchmark achieved 9.44×, and general-purpose generation has not yet been qualified.
+
+## **6. Important limitations**
+
+For scientific credibility, we need to preserve the following distinctions:
+
+- The prompt was a highly predictable repeating-colors sequence.
+- The stock benchmark stopped after three tokens.
+- There is no completed 24-token stock comparison.
+- The 76.26× figure is an observed throughput ratio across unequal generation lengths.
+- The 1.5769 tok/s result is actual measured generation throughput, not an estimate.
+- Prompt processing time is excluded.
+- Performance on ordinary conversational, mathematical and programming prompts remains unverified.
+
+## **7. Final assessment**
+
+**GFA12 represents our first major end-to-end inference breakthrough on Glimmer 1.5.**
+
+We progressed from optimizing isolated mathematical operations to generating consecutive tokens using the full 30-billion-parameter model.
+
+| Research milestone                      | Best result      |
+| --------------------------------------- | ---------------- |
+| GFA09 aggregate eight-stream throughput | 0.1624 tok/s     |
+| GFA10 aggregate eight-stream throughput | 0.1678 tok/s     |
+| **GFA12 single-stream peak throughput** | **1.5769 tok/s** |
+
+These earlier eight-stream results are included for historical context, not as directly comparable benchmarks.
+
+The most important next objective is preserving the 3.30× streaming improvement while developing a more capable candidate generator that can sustain high acceptance rates across ordinary prompts.
+
+We should lock in GFA12 as a major research milestone. **We have successfully run Glimmer 1.5 30B at over 1.5 tokens per second on an Intel laptop with only 8 GB of RAM under favorable generation conditions.**
+
+### END NOTES - DECEMBER 29 2026 - 20:50 CST
